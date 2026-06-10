@@ -171,7 +171,7 @@ const InstructorStatement: React.FC = () => {
                     <td><SourceBadge type={item.sourceType} /></td>
                     <td style={{ textAlign: 'right', fontWeight: 500 }}>{formatAmount(item.amount, item.currency)}</td>
                     <td style={{ textAlign: 'right', color: '#8B2335' }}>− {formatAmount(item.platformFee, item.currency)}</td>
-                    <td style={{ textAlign: 'right', fontWeight: 600, color: '#2D5F3F' }}>{formatAmount(item.netAmount, item.currency)}</td>
+                    <td style={{ textAlign: 'right', fontWeight: 600, color: '#2F6F8F' }}>{formatAmount(item.netAmount, item.currency)}</td>
                     <td><PayoutStatusBadge status={item.payoutStatus} /></td>
                     <td style={{ textAlign: 'center' }}>
                       <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="View details" onClick={() => openModal(item)}>
@@ -268,7 +268,7 @@ const InstructorStatement: React.FC = () => {
                   <tfoot>
                     <tr style={{ borderTop: '2px solid rgba(107, 29, 42, 0.1)', background: 'rgba(45, 95, 63, 0.04)' }}>
                       <th style={{ padding: '12px 16px', fontSize: 14, fontWeight: 700 }}>Net Amount (Your Earnings)</th>
-                      <th style={{ padding: '12px 16px', fontSize: 14, fontWeight: 700, textAlign: 'right', color: '#2D5F3F' }}>{formatAmount(selected.netAmount, selected.currency)}</th>
+                      <th style={{ padding: '12px 16px', fontSize: 14, fontWeight: 700, textAlign: 'right', color: '#2F6F8F' }}>{formatAmount(selected.netAmount, selected.currency)}</th>
                     </tr>
                   </tfoot>
                 </table>

@@ -10,7 +10,7 @@
  *     a. Refresh Redux user so subscriptionStatus / enrollments are up to date
  *     b. If sessionStorage has sl_checkout_queue (multi-course cart), redirect
  *        back to checkout so the next course can be paid
- *  4. Show SUCCESS / FAILED / TIMEOUT states with SARALÖWE brand styling
+ *  4. Show SUCCESS / FAILED / TIMEOUT states with E-leaders brand styling
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -250,7 +250,7 @@ const PaymentCallbackPage: React.FC = () => {
         <i className="isax isax-crown sl-pcb__icon" />
       </div>
       <div className="sl-pcb__script">Welcome to</div>
-      <h2 className="sl-pcb__title">SARALÖWE Academy</h2>
+      <h2 className="sl-pcb__title">E-leaders Academy</h2>
       <p className="sl-pcb__desc">
         Your <strong>{planLabel[planId] ?? planId}</strong> subscription is now active.
         You have full access to all courses{planId === 'yearly' ? ', Masterclasses,' : ''} and the community.
@@ -335,10 +335,10 @@ const PaymentCallbackPage: React.FC = () => {
       <div className="sl-pcb__logo-wrap">
         <img
           src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-          alt="SARALÖWE"
+          alt="E-leaders"
           className="sl-pcb__logo-img"
         />
-        <span className="sl-pcb__logo-text">SARALÖWE</span>
+        <span className="sl-pcb__logo-text">E-leaders</span>
       </div>
 
       {/* Main card */}

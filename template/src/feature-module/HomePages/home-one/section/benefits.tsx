@@ -28,7 +28,7 @@ const Benefits = () => {
             icon: 'isax isax-profile-2user',
             accent: 'forest',
             title: t('home.benefits.mentorship.title', 'Expert-Led Mentorship'),
-            text: t('home.benefits.mentorship.text', 'Our instructors are award-winning pastry artists with decades of couture experience. Receive personalised feedback on every project submission.'),
+            text: t('home.benefits.mentorship.text', 'Our instructors are award-winning apprenants with decades of couture experience. Receive personalised feedback on every project submission.'),
             link: t('home.benefits.mentorship.link', 'Meet instructors'),
             delay: 300,
         },
@@ -64,7 +64,7 @@ const Benefits = () => {
                             <div className="sl-ornament sl-ornament--left">
                                 <span className="sl-script" style={{ fontSize: '1.8rem' }}>{t('home.benefits.ornament', 'Why us')}</span>
                             </div>
-                            <h2 style={{ marginTop: '0.5rem' }}>{t('home.whyUs.title', 'Crafted for Aspiring Pastry Artists')}</h2>
+                            <h2 style={{ marginTop: '0.5rem' }}>{t('home.whyUs.title', 'Crafted for Aspiring apprenants')}</h2>
                             <p>
                                 {t('home.whyUs.subtitle', 'Everything you need to go from curious beginner to confident cake couturier — all in one beautifully designed academy.')}
                             </p>
@@ -85,17 +85,17 @@ const Benefits = () => {
                             {/* Outer gold frame */}
                             <div style={{
                                 position: 'absolute', inset: '-10px',
-                                border: '1px solid rgba(197,145,44,0.22)',
+                                border: '1px solid rgba(124,179,66,0.22)',
                                 pointerEvents: 'none',
                             }} />
 
                             <img
                                 src={`${process.env.PUBLIC_URL}/assets/img/Mockups/002.jpg`}
-                                alt={t('home.benefits.certificateAlt', 'SARALÖWE Academy Certificate')}
+                                alt={t('home.benefits.certificateAlt', 'E-leaders Academy Certificate')}
                                 style={{
                                     width: '100%',
                                     display: 'block',
-                                    boxShadow: '0 24px 64px rgba(101,28,50,0.18)',
+                                    boxShadow: '0 24px 64px rgba(24,24,24,0.18)',
                                 }}
                                 onError={(e) => { (e.target as HTMLImageElement).parentElement!.style.display = 'none' }}
                             />
@@ -111,7 +111,7 @@ const Benefits = () => {
                                 textTransform: 'uppercase',
                                 padding: '0.65rem 1.1rem',
                                 zIndex: 2,
-                                boxShadow: '0 8px 24px rgba(101,28,50,0.3)',
+                                boxShadow: '0 8px 24px rgba(24,24,24,0.3)',
                             }}>
                                 {t('home.benefits.industryRecognised', 'Industry Recognised')} ✦
                             </div>

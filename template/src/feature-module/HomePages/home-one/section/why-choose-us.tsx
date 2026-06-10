@@ -1,5 +1,5 @@
 /**
- * WhyChooseUs — SARALÖWE Academy
+ * WhyChooseUs — E-leaders Academy
  * ─────────────────────────────────────────────────────────────────────────────
  * Static brand statistics section — no API call, no 0+ counters.
  * Five pillars with outline SVG icons, count-up animation on scroll entry,
@@ -13,7 +13,7 @@ import { useCountUp } from '../hooks/useCountUp'
 import { useInView } from '../hooks/useInView'
 
 // ─── palette ──────────────────────────────────────────────────────────────────
-const MAROON = '#6B1D2A'
+const MAROON = '#4E7D2C'
 const GOLD   = '#C9A84C'
 const CREAM  = '#FAF6F0'
 
@@ -405,7 +405,7 @@ const WhyChooseUs: React.FC = () => {
               {t('whyChooseUs.ornament', 'By the numbers')}
             </div>
             <h2 className="sl-why2__title">
-              {t('whyChooseUs.title', 'Why SARALÖWE Stands Apart')}
+              {t('whyChooseUs.title', 'Why E-leaders Stands Apart')}
             </h2>
             {/* Ornamental clover / fleur */}
             <div className="sl-why2__ornament">

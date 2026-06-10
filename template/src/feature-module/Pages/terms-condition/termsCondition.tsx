@@ -4,9 +4,9 @@ import { all_routes } from '../../router/all_routes';
 import { useTranslation } from 'react-i18next';
 
 /* ─── Design tokens ──────────────────────────────────────────── */
-const GOLD   = '#C5973E';
-const GOLD_L = '#DEBB6B';
-const BURG   = '#651C32';
+const GOLD   = '#7CB342';
+const GOLD_L = '#A5D26B';
+const BURG   = '#4E7D2C';
 const BURG_D = '#8B2335';
 const IVORY  = '#F7F4EE';
 const DARK   = '#1A1614';
@@ -58,7 +58,7 @@ const sections = [
       <>
         <p style={bodyTxt}>Sara Cake Artist Academy provides:</p>
         <ul style={listStyle}>
-          {['Online courses (video + written content)', 'Live sessions (optional)', 'Community interaction (comments, sharing work)', 'Educational content related to pastry, cake design, and culinary science'].map((item, i) => (
+          {['Online courses (video + written content)', 'Live sessions (optional)', 'Community interaction (comments, sharing work)', 'Educational content related to pastry, formation, and culinary science'].map((item, i) => (
             <li key={i} style={listItem}><span style={dot} />{item}</li>
           ))}
         </ul>
@@ -170,7 +170,7 @@ const sections = [
           ].map((item, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 10, background: `rgba(197,145,62,0.06)`, border: `1px solid rgba(197,145,62,0.14)` }}>
               <i className={`fa-solid ${item.icon}`} style={{ color: GOLD, fontSize: 14 }} />
-              <span style={{ fontSize: 13, fontWeight: 600, color: '#2C1810' }}>{item.label}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#33373D' }}>{item.label}</span>
             </div>
           ))}
         </div>
@@ -353,12 +353,12 @@ const TermsCondition: React.FC = () => {
 
       {/* ── Table of contents ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '48px 24px 0' }}>
-        <div style={{ background: '#fff', borderRadius: 20, padding: '28px 32px', boxShadow: '0 4px 30px rgba(78,20,32,0.07)', border: '1px solid rgba(197,145,62,0.1)', marginBottom: 40 }}>
+        <div style={{ background: '#fff', borderRadius: 20, padding: '28px 32px', boxShadow: '0 4px 30px rgba(24,24,24,0.07)', border: '1px solid rgba(197,145,62,0.1)', marginBottom: 40 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: `linear-gradient(135deg,${BURG},${BURG_D})`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <i className="fa-solid fa-list" style={{ color: '#fff', fontSize: 14 }} />
             </div>
-            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 18, fontWeight: 800, color: '#2C1810', margin: 0 }}>Table of Contents</h3>
+            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 18, fontWeight: 800, color: '#33373D', margin: 0 }}>Table of Contents</h3>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '6px 20px' }}>
             {sections.map((s, i) => (
@@ -382,7 +382,7 @@ const TermsCondition: React.FC = () => {
                 background: '#fff',
                 borderRadius: 20,
                 overflow: 'hidden',
-                boxShadow: '0 2px 24px rgba(78,20,32,0.06)',
+                boxShadow: '0 2px 24px rgba(24,24,24,0.06)',
                 border: '1px solid rgba(197,145,62,0.1)',
               }}
             >
@@ -405,7 +405,7 @@ const TermsCondition: React.FC = () => {
                   <div style={{ fontSize: 11, fontWeight: 800, color: GOLD, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 3 }}>
                     Article {s.num}
                   </div>
-                  <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 800, color: '#2C1810', margin: 0 }}>
+                  <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 800, color: '#33373D', margin: 0 }}>
                     {s.title}
                   </h2>
                 </div>

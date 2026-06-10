@@ -9,9 +9,9 @@ const StudentRefferal: React.FC = () => {
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
 
   const statCards = [
-    { label: 'Net Earnings', value: '$0', sub: 'Earning this month', icon: 'isax-dollar-circle', color: '#2D5F3F', bg: 'rgba(45, 95, 63, 0.08)' },
+    { label: 'Net Earnings', value: '$0', sub: 'Earning this month', icon: 'isax-dollar-circle', color: '#2F6F8F', bg: 'rgba(45, 95, 63, 0.08)' },
     { label: 'Balance', value: '$0', sub: 'In the Wallet', icon: 'isax-wallet-2', color: 'var(--lx-primary)', bg: 'rgba(107, 29, 42, 0.06)' },
-    { label: 'No of Referrals', value: '0', sub: 'In this month', icon: 'isax-people', color: '#C5973E', bg: 'rgba(197, 151, 62, 0.08)' },
+    { label: 'No of Referrals', value: '0', sub: 'In this month', icon: 'isax-people', color: '#7CB342', bg: 'rgba(124, 179, 66, 0.08)' },
   ];
 
   const inputStyle: React.CSSProperties = {
@@ -68,12 +68,12 @@ const StudentRefferal: React.FC = () => {
             <input
               type="text"
               style={{ ...inputStyle, marginBottom: 14, background: 'rgba(107, 29, 42, 0.03)' }}
-              defaultValue={`https://SARALOWEcourse.com/refer/?refid=${referralCode}`}
+              defaultValue={`https://E-leaderscourse.com/refer/?refid=${referralCode}`}
               readOnly
             />
             <button
               className="lx-btn lx-btn-gold lx-btn-sm"
-              onClick={() => navigator.clipboard.writeText(`https://SARALOWEcourse.com/refer/?refid=${referralCode}`)}
+              onClick={() => navigator.clipboard.writeText(`https://E-leaderscourse.com/refer/?refid=${referralCode}`)}
             >
               Copy link
             </button>

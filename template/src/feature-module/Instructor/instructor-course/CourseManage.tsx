@@ -74,8 +74,8 @@ const RichToolbar: React.FC<RichToolbarProps> = ({ editorRef }) => {
   return (
     <div style={{
       display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2,
-      padding: '6px 10px', background: 'rgba(101,28,50,0.04)',
-      borderRadius: '8px 8px 0 0', border: '1.5px solid rgba(101,28,50,0.12)',
+      padding: '6px 10px', background: 'rgba(24,24,24,0.04)',
+      borderRadius: '8px 8px 0 0', border: '1.5px solid rgba(24,24,24,0.12)',
       borderBottom: 'none',
     }}>
       {btn('fa-bold',          'bold',          'Bold')}
@@ -714,8 +714,8 @@ const CourseManage: React.FC = () => {
               <div
                 style={{
                   padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  background: module.isExpanded ? 'rgba(101,28,50,0.03)' : 'transparent',
-                  borderBottom: module.isExpanded ? '1px solid rgba(101,28,50,0.07)' : 'none',
+                  background: module.isExpanded ? 'rgba(24,24,24,0.03)' : 'transparent',
+                  borderBottom: module.isExpanded ? '1px solid rgba(24,24,24,0.07)' : 'none',
                   transition: 'background 0.2s ease',
                 }}
               >
@@ -835,8 +835,8 @@ const CourseManage: React.FC = () => {
                               onClick={() => navigate(`${all_routes.instructorQuiz}?lessonId=${lesson.id}&courseId=${courseId}`)}
                               style={{
                                 fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4,
-                                background: 'rgba(197,151,62,0.10)', color: '#C5973E',
-                                border: '1px solid rgba(197,151,62,0.25)',
+                                background: 'rgba(124,179,66,0.10)', color: '#7CB342',
+                                border: '1px solid rgba(124,179,66,0.25)',
                               }}
                             >
                               <i className="isax isax-award" style={{ fontSize: 13 }} /> Manage Quiz
@@ -866,7 +866,7 @@ const CourseManage: React.FC = () => {
           <div style={{ marginBottom: 16 }}>
             <label style={labelStyle}>Module Title <span style={{ color: '#8B2335' }}>*</span></label>
             <input
-              type="text" style={inputStyle} placeholder="e.g., Introduction to Cake Design"
+              type="text" style={inputStyle} placeholder="e.g., Introduction to formation"
               value={moduleTitle} onChange={(e) => setModuleTitle(e.target.value)}
               required {...focusHandlers}
             />
@@ -966,16 +966,16 @@ const CourseManage: React.FC = () => {
               style={{
                 border: '2px dashed rgba(107, 29, 42, 0.12)', borderRadius: 'var(--lx-radius-sm)',
                 padding: '40px 24px', textAlign: 'center', cursor: 'pointer',
-                background: 'rgba(101,28,50,0.015)', transition: 'border-color 0.2s, background 0.2s',
+                background: 'rgba(24,24,24,0.015)', transition: 'border-color 0.2s, background 0.2s',
               }}
               onClick={() => fileInputRef.current?.click()}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(101,28,50,0.25)';
-                e.currentTarget.style.background = 'rgba(101,28,50,0.03)';
+                e.currentTarget.style.borderColor = 'rgba(24,24,24,0.25)';
+                e.currentTarget.style.background = 'rgba(24,24,24,0.03)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(101,28,50,0.12)';
-                e.currentTarget.style.background = 'rgba(101,28,50,0.015)';
+                e.currentTarget.style.borderColor = 'rgba(24,24,24,0.12)';
+                e.currentTarget.style.background = 'rgba(24,24,24,0.015)';
               }}
             >
               <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept="video/*" style={{ display: 'none' }} />
@@ -998,7 +998,7 @@ const CourseManage: React.FC = () => {
             {selectedFile && (
               <div style={{
                 marginTop: 16, padding: 14, borderRadius: 'var(--lx-radius-sm)',
-                background: 'rgba(101,28,50,0.02)', border: '1px solid rgba(101,28,50,0.06)',
+                background: 'rgba(24,24,24,0.02)', border: '1px solid rgba(24,24,24,0.06)',
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -1061,7 +1061,7 @@ const CourseManage: React.FC = () => {
             }}>
               <div style={{
                 height: '100%', borderRadius: 4,
-                background: 'linear-gradient(90deg, var(--lx-primary), #C5973E)',
+                background: 'linear-gradient(90deg, var(--lx-primary), #7CB342)',
                 width: `${uploadProgress}%`, transition: 'width 0.3s ease',
               }} />
             </div>
@@ -1110,7 +1110,7 @@ const CourseManage: React.FC = () => {
             {/* ─ Rich Text Editor ─ */}
             <div style={{ marginBottom: 24 }}>
               <label style={{ ...labelStyle, marginBottom: 8 }}>
-                <i className="fa-solid fa-pen-to-square" style={{ marginRight: 6, color: '#6B1D2A' }} />
+                <i className="fa-solid fa-pen-to-square" style={{ marginRight: 6, color: '#4E7D2C' }} />
                 Lesson Content
               </label>
 
@@ -1130,8 +1130,8 @@ const CourseManage: React.FC = () => {
                   background: '#fff', outline: 'none', overflowY: 'auto',
                   fontFamily: 'inherit',
                 }}
-                onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(101,28,50,0.30)'; }}
-                onBlur={(e)  => { e.currentTarget.style.borderColor = 'rgba(101,28,50,0.12)'; }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(24,24,24,0.30)'; }}
+                onBlur={(e)  => { e.currentTarget.style.borderColor = 'rgba(24,24,24,0.12)'; }}
               />
               <p style={{ fontSize: 11, color: 'var(--lx-text-muted)', marginTop: 4, marginBottom: 0 }}>
                 Tip: Select text and use the toolbar to format. Supports bold, headings, lists, code blocks & more.
@@ -1146,14 +1146,14 @@ const CourseManage: React.FC = () => {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <label style={{ ...labelStyle, margin: 0 }}>
-                  <i className="fa-solid fa-paperclip" style={{ marginRight: 6, color: '#6B1D2A' }} />
+                  <i className="fa-solid fa-paperclip" style={{ marginRight: 6, color: '#4E7D2C' }} />
                   Attachments &amp; Resources
                 </label>
                 <label style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6,
                   padding: '6px 14px', borderRadius: 8, cursor: uploadingResource ? 'wait' : 'pointer',
                   background: uploadingResource ? 'rgba(107,29,42,0.04)' : 'rgba(107,29,42,0.06)',
-                  color: '#6B1D2A', fontWeight: 600, fontSize: 12,
+                  color: '#4E7D2C', fontWeight: 600, fontSize: 12,
                   border: '1px solid rgba(107,29,42,0.12)',
                   opacity: uploadingResource ? 0.7 : 1,
                 }}>
@@ -1211,8 +1211,8 @@ const CourseManage: React.FC = () => {
                       <div key={res.id} style={{
                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                         padding: '10px 14px', borderRadius: 8, background: '#fff',
-                        border: '1px solid rgba(101,28,50,0.06)',
-                        boxShadow: '0 1px 4px rgba(101,28,50,0.05)',
+                        border: '1px solid rgba(24,24,24,0.06)',
+                        boxShadow: '0 1px 4px rgba(24,24,24,0.05)',
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
                           <i className={`fa-solid ${fi.icon}`} style={{ fontSize: 22, color: fi.color, flexShrink: 0 }} />
@@ -1221,7 +1221,7 @@ const CourseManage: React.FC = () => {
                               href={getFileUrl(res.url) ?? res.url}
                               target="_blank" rel="noopener noreferrer"
                               style={{
-                                fontSize: 13, fontWeight: 600, color: '#2C1810',
+                                fontSize: 13, fontWeight: 600, color: '#33373D',
                                 textDecoration: 'none', display: 'block',
                                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                               }}

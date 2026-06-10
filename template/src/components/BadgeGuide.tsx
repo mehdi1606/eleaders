@@ -109,7 +109,7 @@ const BadgeGuide: React.FC<Props> = ({
   const accentColor =
     current.type === 'badge'   ? current.badge.color :
     current.type === 'current' ? current.badge.color :
-    '#C5973E';
+    '#7CB342';
 
   /* ── render helpers ── */
   const renderSlide = () => {
@@ -123,7 +123,7 @@ const BadgeGuide: React.FC<Props> = ({
           </h3>
           <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 15, lineHeight: 1.7, marginBottom: 20 }}>
             {t('badgeGuide.intro.body',
-              'At SARALÖWE Academy, every course you complete earns you a higher chef rank. Discover all 7 student levels plus special badges for instructors and admins.'
+              'At E-leaders Academy, every course you complete earns you a higher chef rank. Discover all 7 student levels plus special badges for instructors and admins.'
             )}
           </p>
           {/* Mini preview strip */}

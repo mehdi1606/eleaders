@@ -1,5 +1,5 @@
 /**
- * SARALÖWE Academy — Badge System Configuration
+ * E-leaders Academy — Badge System Configuration
  *
  * Hierarchy (students, by completed courses):
  *   1  Apprentice         — 0  completed courses  (brand new)

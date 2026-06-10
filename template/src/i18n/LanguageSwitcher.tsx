@@ -53,8 +53,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'dark' })
   const btnStyle: React.CSSProperties = {
     display: 'flex', alignItems: 'center', gap: 8,
     padding: '6px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
-    background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(101,28,50,0.06)',
-    color: isDark ? 'rgba(255,255,255,0.75)' : '#2C1810',
+    background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(24,24,24,0.06)',
+    color: isDark ? 'rgba(255,255,255,0.75)' : '#33373D',
     fontSize: 13, fontWeight: 600,
     transition: 'all 0.2s ease',
     height: 38,
@@ -68,11 +68,11 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'dark' })
         title="Change language"
         onMouseEnter={e => {
           (e.currentTarget as HTMLButtonElement).style.background =
-            isDark ? 'rgba(255,255,255,0.15)' : 'rgba(101,28,50,0.12)';
+            isDark ? 'rgba(255,255,255,0.15)' : 'rgba(24,24,24,0.12)';
         }}
         onMouseLeave={e => {
           (e.currentTarget as HTMLButtonElement).style.background =
-            isDark ? 'rgba(255,255,255,0.08)' : 'rgba(101,28,50,0.06)';
+            isDark ? 'rgba(255,255,255,0.08)' : 'rgba(24,24,24,0.06)';
         }}
       >
         <Flag countryCode={currentLang.countryCode} size={22} />
@@ -90,7 +90,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'dark' })
           background: '#fff',
           borderRadius: 10, overflow: 'hidden',
           boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
-          border: '1px solid rgba(101,28,50,0.08)',
+          border: '1px solid rgba(24,24,24,0.08)',
           zIndex: 9999,
           animation: 'fadeInDown 0.15s ease',
         }}>
@@ -103,8 +103,8 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'dark' })
                 style={{
                   width: '100%', display: 'flex', alignItems: 'center', gap: 12,
                   padding: '11px 16px', border: 'none', cursor: 'pointer', textAlign: 'left',
-                  background: isActive ? 'rgba(197,151,62,0.08)' : 'transparent',
-                  borderLeft: isActive ? '3px solid #C5973E' : '3px solid transparent',
+                  background: isActive ? 'rgba(124,179,66,0.08)' : 'transparent',
+                  borderLeft: isActive ? '3px solid #7CB342' : '3px solid transparent',
                   transition: 'all 0.15s',
                 }}
                 onMouseEnter={e => {
@@ -118,13 +118,13 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'dark' })
               >
                 <Flag countryCode={lang.countryCode} size={28} />
                 <div style={{ textAlign: 'left', flex: 1 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#2C1810', lineHeight: 1.2 }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: '#33373D', lineHeight: 1.2 }}>
                     {lang.native}
                   </div>
                   <div style={{ fontSize: 11, color: '#9A8080', lineHeight: 1.3 }}>{lang.label}</div>
                 </div>
                 {isActive && (
-                  <i className="isax isax-tick-circle" style={{ color: '#C5973E', fontSize: 16, flexShrink: 0 }} />
+                  <i className="isax isax-tick-circle" style={{ color: '#7CB342', fontSize: 16, flexShrink: 0 }} />
                 )}
               </button>
             );

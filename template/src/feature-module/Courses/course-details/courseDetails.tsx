@@ -49,8 +49,8 @@ function parseSocialLinks(raw?: string): Record<string, string> {
 }
 
 const StarBar = ({ pct }: { pct: number }) => (
-  <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'rgba(197,145,44,0.12)', overflow: 'hidden' }}>
-    <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg,#C5973E,#DEBB6B)', borderRadius: 3 }} />
+  <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'rgba(124,179,66,0.12)', overflow: 'hidden' }}>
+    <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg,#7CB342,#A5D26B)', borderRadius: 3 }} />
   </div>
 );
 
@@ -191,7 +191,7 @@ const CourseDetails = () => {
 
   /* loading */
   if (loading) return (
-    <div style={{ background: '#F2EFE8', minHeight: '100vh' }}>
+    <div style={{ background: '#F5F6F8', minHeight: '100vh' }}>
       <div style={{ background: 'linear-gradient(135deg,#1a0a0f 0%,#2d1018 60%,#3a1420 100%)', height: 320 }} />
       <div style={{ textAlign: 'center', paddingTop: 120 }}>
         <Spin size="large" />
@@ -201,14 +201,14 @@ const CourseDetails = () => {
   );
 
   if (!course) return (
-    <div style={{ background: '#F2EFE8', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ background: '#F5F6F8', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center' }}>
         <i className="isax isax-book" style={{ fontSize: 72, color: 'rgba(107,29,42,0.15)', display: 'block', marginBottom: 20 }} />
-        <h3 style={{ fontFamily: "'Playfair Display',serif", color: '#2C1810', marginBottom: 8 }}>{t('courses.list.noCoursesFound', 'No courses found')}</h3>
+        <h3 style={{ fontFamily: "'Playfair Display',serif", color: '#33373D', marginBottom: 8 }}>{t('courses.list.noCoursesFound', 'No courses found')}</h3>
         <p style={{ color: '#9A8080', marginBottom: 24 }}>{t('courseDetails.courseNotFound', 'This course does not exist or has been removed.')}</p>
         <Link to={route.courseGrid} style={{
           display: 'inline-block', padding: '12px 28px', borderRadius: 10, fontWeight: 700,
-          background: 'linear-gradient(135deg,#651C32,#8B2335)', color: '#fff', textDecoration: 'none',
+          background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff', textDecoration: 'none',
         }}>{t('student.dashboard.browseCourses', 'Browse Courses')}</Link>
       </div>
     </div>
@@ -244,7 +244,7 @@ const CourseDetails = () => {
 
   /* ===== RENDER ===== */
   return (
-    <div style={{ background: '#F2EFE8', minHeight: '100vh' }}>
+    <div style={{ background: '#F5F6F8', minHeight: '100vh' }}>
 
       {/* HERO */}
       <div style={{
@@ -275,7 +275,7 @@ const CourseDetails = () => {
               {c.category?.name && (
                 <span style={{
                   background: 'linear-gradient(135deg,rgba(197,145,62,0.25),rgba(197,145,62,0.12))',
-                  color: '#DEBB6B', fontSize: 11, fontWeight: 800, padding: '4px 14px',
+                  color: '#A5D26B', fontSize: 11, fontWeight: 800, padding: '4px 14px',
                   borderRadius: 20, border: '1px solid rgba(197,145,62,0.25)',
                   letterSpacing: '0.05em', textTransform: 'uppercase',
                 }}>
@@ -327,10 +327,10 @@ const CourseDetails = () => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 22 }}>
-              <span style={{ fontSize: 22, fontWeight: 800, color: '#DEBB6B', lineHeight: 1 }}>
+              <span style={{ fontSize: 22, fontWeight: 800, color: '#A5D26B', lineHeight: 1 }}>
                 {c.ratingAverage?.toFixed(1)}
               </span>
-              <Rate disabled value={c.ratingAverage} allowHalf style={{ fontSize: 15, color: '#C5973E' }} />
+              <Rate disabled value={c.ratingAverage} allowHalf style={{ fontSize: 15, color: '#7CB342' }} />
               <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 13 }}>({c.ratingCount} reviews)</span>
             </div>
 
@@ -345,7 +345,7 @@ const CourseDetails = () => {
                 <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: 11, marginBottom: 2 }}>Created by</div>
                 <button
                   onClick={() => setActiveTab('instructor')}
-                  style={{ background: 'none', border: 'none', padding: 0, color: '#DEBB6B', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}
+                  style={{ background: 'none', border: 'none', padding: 0, color: '#A5D26B', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}
                 >
                   {c.instructor?.fullName}
                 </button>
@@ -375,12 +375,12 @@ const CourseDetails = () => {
                     boxShadow: '0 4px 30px rgba(0,0,0,0.35)',
                     transition: 'transform 0.2s',
                   }}>
-                    <i className="fa-solid fa-play" style={{ fontSize: 24, color: '#651C32', marginLeft: 4 }} />
+                    <i className="fa-solid fa-play" style={{ fontSize: 24, color: '#4E7D2C', marginLeft: 4 }} />
                   </div>
                 </div>
               )}
               {isMasterclass && (
-                <div style={{ position: 'absolute', top: 16, left: 16, background: 'linear-gradient(135deg,#C5973E,#DEBB6B)', color: '#fff', fontWeight: 800, fontSize: 11, padding: '4px 14px', borderRadius: 20, letterSpacing: '0.06em' }}>
+                <div style={{ position: 'absolute', top: 16, left: 16, background: 'linear-gradient(135deg,#7CB342,#A5D26B)', color: '#fff', fontWeight: 800, fontSize: 11, padding: '4px 14px', borderRadius: 20, letterSpacing: '0.06em' }}>
                   MASTERCLASS
                 </div>
               )}
@@ -390,12 +390,12 @@ const CourseDetails = () => {
         </div>
 
         <svg viewBox="0 0 1440 40" style={{ display: 'block', marginBottom: -1 }} preserveAspectRatio="none">
-          <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" fill="#F2EFE8" />
+          <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" fill="#F5F6F8" />
         </svg>
       </div>
 
       {/* BODY */}
-      <div style={{ background: '#F2EFE8', paddingBottom: 80 }}>
+      <div style={{ background: '#F5F6F8', paddingBottom: 80 }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '48px 24px 0', display: 'grid', gridTemplateColumns: 'minmax(0,1fr) min(360px,34%)', gap: 32, alignItems: 'start' }}>
 
           {/* LEFT: Tabs */}
@@ -405,8 +405,8 @@ const CourseDetails = () => {
             <div style={{
               display: 'flex', gap: 4, marginBottom: 32,
               background: '#fff', borderRadius: 14, padding: 6,
-              boxShadow: '0 2px 20px rgba(78,20,32,0.06)',
-              border: '1px solid rgba(197,145,44,0.1)',
+              boxShadow: '0 2px 20px rgba(24,24,24,0.06)',
+              border: '1px solid rgba(124,179,66,0.1)',
             }}>
               {TABS.map((tab) => (
                 <button
@@ -416,9 +416,9 @@ const CourseDetails = () => {
                     flex: 1, padding: '10px 8px', border: 'none', cursor: 'pointer',
                     fontWeight: 700, fontSize: 13, textTransform: 'capitalize',
                     borderRadius: 10, transition: 'all 0.22s ease',
-                    background: activeTab === tab ? 'linear-gradient(135deg,#651C32,#8B2335)' : 'transparent',
+                    background: activeTab === tab ? 'linear-gradient(135deg,#4E7D2C,#8B2335)' : 'transparent',
                     color: activeTab === tab ? '#fff' : '#7A6060',
-                    boxShadow: activeTab === tab ? '0 4px 14px rgba(101,28,50,0.25)' : 'none',
+                    boxShadow: activeTab === tab ? '0 4px 14px rgba(24,24,24,0.25)' : 'none',
                   }}
                 >
                   {tab}
@@ -426,7 +426,7 @@ const CourseDetails = () => {
                     <span style={{
                       marginLeft: 5, fontSize: 10, fontWeight: 800,
                       background: activeTab === tab ? 'rgba(255,255,255,0.25)' : 'rgba(107,29,42,0.08)',
-                      color: activeTab === tab ? '#fff' : '#6B1D2A',
+                      color: activeTab === tab ? '#fff' : '#4E7D2C',
                       padding: '1px 6px', borderRadius: 10,
                     }}>
                       {c.ratingCount}
@@ -471,7 +471,7 @@ const CourseDetails = () => {
                     <ul style={{ paddingLeft: 0, listStyle: 'none', margin: 0 }}>
                       {c.requirements!.split('\n').filter((r) => r.trim()).map((req, i) => (
                         <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 10, color: '#4b5563', fontSize: 14 }}>
-                          <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#C5973E', flexShrink: 0, marginTop: 7 }} />
+                          <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#7CB342', flexShrink: 0, marginTop: 7 }} />
                           {req.trim()}
                         </li>
                       ))}
@@ -485,7 +485,7 @@ const CourseDetails = () => {
                     <ul style={{ paddingLeft: 0, listStyle: 'none', margin: 0 }}>
                       {c.targetAudience!.split('\n').filter((line) => line.trim()).map((line, i) => (
                         <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 10, color: '#4b5563', fontSize: 14 }}>
-                          <i className="fa-solid fa-user-check" style={{ color: '#651C32', fontSize: 13, marginTop: 2, flexShrink: 0 }} />
+                          <i className="fa-solid fa-user-check" style={{ color: '#4E7D2C', fontSize: 13, marginTop: 2, flexShrink: 0 }} />
                           {line.trim()}
                         </li>
                       ))}
@@ -502,8 +502,8 @@ const CourseDetails = () => {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
                     <SectionTitle noMargin>{t('courses.details.curriculum', 'Curriculum')}</SectionTitle>
                     <div style={{ display: 'flex', gap: 16, fontSize: 13, color: '#9A8080' }}>
-                      <span><i className="fa-solid fa-layer-group" style={{ color: '#C5973E', marginRight: 4 }} />{curriculum.length} modules</span>
-                      <span><i className="fa-solid fa-book-open" style={{ color: '#651C32', marginRight: 4 }} />{totalLessons} lessons</span>
+                      <span><i className="fa-solid fa-layer-group" style={{ color: '#7CB342', marginRight: 4 }} />{curriculum.length} modules</span>
+                      <span><i className="fa-solid fa-book-open" style={{ color: '#4E7D2C', marginRight: 4 }} />{totalLessons} lessons</span>
                       <span><i className="fa-solid fa-clock" style={{ color: '#10B981', marginRight: 4 }} />{fmtSecDuration(totalDurSec)}</span>
                     </div>
                   </div>
@@ -526,15 +526,15 @@ const CourseDetails = () => {
                               <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '4px 0' }}>
                                 <div style={{
                                   width: 34, height: 34, borderRadius: 10,
-                                  background: 'linear-gradient(135deg,rgba(101,28,50,0.1),rgba(101,28,50,0.05))',
-                                  border: '1px solid rgba(101,28,50,0.12)',
+                                  background: 'linear-gradient(135deg,rgba(24,24,24,0.1),rgba(24,24,24,0.05))',
+                                  border: '1px solid rgba(24,24,24,0.12)',
                                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                  fontSize: 13, fontWeight: 800, color: '#651C32', flexShrink: 0,
+                                  fontSize: 13, fontWeight: 800, color: '#4E7D2C', flexShrink: 0,
                                 }}>
                                   {mi + 1}
                                 </div>
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                  <div style={{ fontWeight: 700, color: '#2C1810', fontSize: 14, marginBottom: 2 }}>{mod.title}</div>
+                                  <div style={{ fontWeight: 700, color: '#33373D', fontSize: 14, marginBottom: 2 }}>{mod.title}</div>
                                   <div style={{ fontSize: 12, color: '#9A8080' }}>
                                     {(mod.lessons?.length ?? 0)} lessons
                                     {mod.totalDurationSeconds ? ` · ${fmtSecDuration(mod.totalDurationSeconds)}` : ''}
@@ -555,8 +555,8 @@ const CourseDetails = () => {
                                 <div key={lesson.id} style={{
                                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                                   padding: '10px 20px',
-                                  borderTop: li === 0 ? '1px solid rgba(197,145,44,0.08)' : 'none',
-                                  borderBottom: '1px solid rgba(197,145,44,0.06)',
+                                  borderTop: li === 0 ? '1px solid rgba(124,179,66,0.08)' : 'none',
+                                  borderBottom: '1px solid rgba(124,179,66,0.06)',
                                   background: li % 2 === 0 ? 'rgba(242,239,232,0.4)' : 'transparent',
                                 }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
@@ -604,8 +604,8 @@ const CourseDetails = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <div style={{
                   ...cardStyle,
-                  background: 'linear-gradient(135deg,rgba(101,28,50,0.03) 0%,#fff 50%)',
-                  border: '1px solid rgba(101,28,50,0.08)',
+                  background: 'linear-gradient(135deg,rgba(24,24,24,0.03) 0%,#fff 50%)',
+                  border: '1px solid rgba(24,24,24,0.08)',
                 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' }}>
                     <BadgeAvatar
@@ -616,7 +616,7 @@ const CourseDetails = () => {
                     />
 
                     <div style={{ flex: 1, minWidth: 200 }}>
-                      <h4 style={{ fontFamily: "'Playfair Display',serif", fontSize: 22, fontWeight: 800, color: '#2C1810', marginBottom: 4 }}>
+                      <h4 style={{ fontFamily: "'Playfair Display',serif", fontSize: 22, fontWeight: 800, color: '#33373D', marginBottom: 4 }}>
                         {instructor?.fullName ?? c.instructor?.fullName}
                       </h4>
                       {c.instructor?.headline && (
@@ -632,7 +632,7 @@ const CourseDetails = () => {
                           <div key={s.label} style={{ textAlign: 'center' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 5, justifyContent: 'center' }}>
                               <i className={`fa-solid ${s.icon}`} style={{ color: s.color, fontSize: 13 }} />
-                              <strong style={{ color: '#2C1810', fontSize: 16 }}>{s.val}</strong>
+                              <strong style={{ color: '#33373D', fontSize: 16 }}>{s.val}</strong>
                             </div>
                             <div style={{ color: '#9A8080', fontSize: 11 }}>{s.label}</div>
                           </div>
@@ -643,7 +643,7 @@ const CourseDetails = () => {
                           {Object.entries(socialLinks).map(([platform, url]) => {
                             if (!url) return null;
                             const icons: Record<string, string>  = { facebook: 'fa-facebook', twitter: 'fa-twitter', linkedin: 'fa-linkedin', youtube: 'fa-youtube', instagram: 'fa-instagram', website: 'fa-globe' };
-                            const colors: Record<string, string> = { facebook: '#1877F2', twitter: '#1DA1F2', linkedin: '#0A66C2', youtube: '#FF0000', instagram: '#E1306C', website: '#651C32' };
+                            const colors: Record<string, string> = { facebook: '#1877F2', twitter: '#1DA1F2', linkedin: '#0A66C2', youtube: '#FF0000', instagram: '#E1306C', website: '#4E7D2C' };
                             return (
                               <a key={platform} href={url} target="_blank" rel="noopener noreferrer"
                                 style={{
@@ -680,17 +680,17 @@ const CourseDetails = () => {
                   <div style={{ ...cardStyle, background: 'linear-gradient(135deg,rgba(197,145,62,0.04) 0%,#fff 60%)', border: '1px solid rgba(197,145,62,0.12)' }}>
                     <div style={{ display: 'flex', gap: 32, alignItems: 'center', flexWrap: 'wrap' }}>
                       <div style={{ textAlign: 'center', minWidth: 90 }}>
-                        <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 60, fontWeight: 800, color: '#2C1810', lineHeight: 1 }}>
+                        <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 60, fontWeight: 800, color: '#33373D', lineHeight: 1 }}>
                           {c.ratingAverage.toFixed(1)}
                         </div>
-                        <Rate disabled value={c.ratingAverage} allowHalf style={{ fontSize: 15, color: '#C5973E' }} />
+                        <Rate disabled value={c.ratingAverage} allowHalf style={{ fontSize: 15, color: '#7CB342' }} />
                         <div style={{ fontSize: 12, color: '#9A8080', marginTop: 6 }}>{t('courses.details.rating', 'Rating')}</div>
                       </div>
                       <div style={{ flex: 1, minWidth: 200 }}>
                         {ratingDist.map((d) => (
                           <div key={d.star} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                             <span style={{ fontSize: 12, color: '#7A6060', width: 8, textAlign: 'right' }}>{d.star}</span>
-                            <i className="fa-solid fa-star" style={{ fontSize: 11, color: '#C5973E' }} />
+                            <i className="fa-solid fa-star" style={{ fontSize: 11, color: '#7CB342' }} />
                             <StarBar pct={d.pct} />
                             <span style={{ fontSize: 11, color: '#9ca3af', width: 32, textAlign: 'right' }}>{d.pct}%</span>
                           </div>
@@ -704,7 +704,7 @@ const CourseDetails = () => {
                   <div style={cardStyle}>
                     <SectionTitle>{userReview ? t('courseDetails.updateReview', 'Update Your Review') : t('courseDetails.writeReview', 'Write a Review')}</SectionTitle>
                     <div style={{ marginBottom: 14 }}>
-                      <Rate value={reviewRating} onChange={setReviewRating} style={{ fontSize: 26, color: '#C5973E' }} />
+                      <Rate value={reviewRating} onChange={setReviewRating} style={{ fontSize: 26, color: '#7CB342' }} />
                     </div>
                     <textarea
                       rows={4} value={reviewComment}
@@ -712,7 +712,7 @@ const CourseDetails = () => {
                       placeholder={t('courseDetails.reviewPlaceholder', 'Share your experience with this course...')}
                       style={{
                         width: '100%', padding: '12px 16px', borderRadius: 10, fontSize: 14,
-                        border: '1.5px solid rgba(197,145,44,0.18)', outline: 'none',
+                        border: '1.5px solid rgba(124,179,66,0.18)', outline: 'none',
                         resize: 'vertical', background: '#FAFAF8', color: '#374151', lineHeight: 1.7,
                         fontFamily: 'inherit',
                       }}
@@ -720,10 +720,10 @@ const CourseDetails = () => {
                     <button onClick={handleSubmitReview} disabled={submittingRev || reviewRating === 0}
                       style={{
                         marginTop: 12, padding: '10px 28px', borderRadius: 10, border: 'none',
-                        background: reviewRating === 0 ? 'rgba(107,29,42,0.08)' : 'linear-gradient(135deg,#651C32,#8B2335)',
+                        background: reviewRating === 0 ? 'rgba(107,29,42,0.08)' : 'linear-gradient(135deg,#4E7D2C,#8B2335)',
                         color: reviewRating === 0 ? '#9ca3af' : '#fff',
                         fontWeight: 700, fontSize: 14, cursor: reviewRating === 0 ? 'not-allowed' : 'pointer',
-                        boxShadow: reviewRating > 0 ? '0 4px 14px rgba(101,28,50,0.25)' : 'none',
+                        boxShadow: reviewRating > 0 ? '0 4px 14px rgba(24,24,24,0.25)' : 'none',
                       }}>
                       {submittingRev ? <Spin size="small" /> : userReview ? t('courseDetails.updateReview', 'Update Review') : t('student.reviews.submitReview', 'Submit Review')}
                     </button>
@@ -740,7 +740,7 @@ const CourseDetails = () => {
                     {reviews.map((rev, idx) => (
                       <div key={rev.id} style={{
                         display: 'flex', gap: 16, padding: '18px 0',
-                        borderBottom: idx < reviews.length - 1 ? '1px solid rgba(197,145,44,0.08)' : 'none',
+                        borderBottom: idx < reviews.length - 1 ? '1px solid rgba(124,179,66,0.08)' : 'none',
                       }}>
                         <BadgeAvatar
                           avatarUrl={getFileUrl(rev.user?.avatarUrl) ?? undefined}
@@ -750,11 +750,11 @@ const CourseDetails = () => {
                         />
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-                            <strong style={{ fontSize: 14, color: '#2C1810' }}>{rev.user?.fullName}</strong>
+                            <strong style={{ fontSize: 14, color: '#33373D' }}>{rev.user?.fullName}</strong>
                             {rev.isOwner && (
-                              <span style={{ fontSize: 10, fontWeight: 800, background: 'rgba(101,28,50,0.08)', color: '#651C32', padding: '1px 8px', borderRadius: 10 }}>You</span>
+                              <span style={{ fontSize: 10, fontWeight: 800, background: 'rgba(24,24,24,0.08)', color: '#4E7D2C', padding: '1px 8px', borderRadius: 10 }}>You</span>
                             )}
-                            <Rate disabled value={rev.rating} style={{ fontSize: 12, color: '#C5973E' }} />
+                            <Rate disabled value={rev.rating} style={{ fontSize: 12, color: '#7CB342' }} />
                             <span style={{ fontSize: 11, color: '#9ca3af' }}>{timeAgo(rev.createdAt)}</span>
                           </div>
                           <p style={{ margin: 0, fontSize: 14, color: '#4b5563', lineHeight: 1.75 }}>{rev.comment}</p>
@@ -772,20 +772,20 @@ const CourseDetails = () => {
             <div style={{ position: 'sticky', top: 100 }}>
               <div style={{
                 background: '#fff', borderRadius: 20, overflow: 'hidden',
-                boxShadow: '0 12px 60px rgba(78,20,32,0.12)',
-                border: '1px solid rgba(197,145,44,0.12)',
+                boxShadow: '0 12px 60px rgba(24,24,24,0.12)',
+                border: '1px solid rgba(124,179,66,0.12)',
               }}>
 
                 {/* Price / status header */}
                 <div style={{
                   padding: '24px 22px 20px',
-                  borderBottom: '1px solid rgba(197,145,44,0.08)',
+                  borderBottom: '1px solid rgba(124,179,66,0.08)',
                   background: c.isEnrolled
                     ? 'linear-gradient(145deg,#064e3b 0%,#065f46 60%,#047857 100%)'
                     : isInstructor
                     ? 'linear-gradient(145deg,#1e3a8a 0%,#1d4ed8 100%)'
                     : isAdmin
-                    ? 'linear-gradient(145deg,#3b0a15 0%,#651C32 100%)'
+                    ? 'linear-gradient(145deg,#3b0a15 0%,#4E7D2C 100%)'
                     : 'linear-gradient(145deg,rgba(197,145,62,0.06),rgba(197,145,62,0.01))',
                 }}>
                   {c.isEnrolled ? (
@@ -842,19 +842,19 @@ const CourseDetails = () => {
                     </div>
                   ) : isAdmin ? (
                     <div>
-                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(101,28,50,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                        <i className="fa-solid fa-shield-halved" style={{ fontSize: 24, color: '#651C32' }} />
+                      <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(24,24,24,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
+                        <i className="fa-solid fa-shield-halved" style={{ fontSize: 24, color: '#4E7D2C' }} />
                       </div>
-                      <div style={{ fontSize: 17, fontWeight: 800, color: '#651C32' }}>Admin Access</div>
+                      <div style={{ fontSize: 17, fontWeight: 800, color: '#4E7D2C' }}>Admin Access</div>
                       <p style={{ fontSize: 12, color: '#9A8080', margin: '6px 0 0' }}>Full access — no payment required</p>
                     </div>
                   ) : isPlan ? (
                     hasActiveSub ? (
                       <div>
                         <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(197,145,62,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                          <i className="fa-solid fa-crown" style={{ fontSize: 24, color: '#C5973E' }} />
+                          <i className="fa-solid fa-crown" style={{ fontSize: 24, color: '#7CB342' }} />
                         </div>
-                        <div style={{ fontSize: 16, fontWeight: 800, color: '#C5973E' }}>Included in your Plan</div>
+                        <div style={{ fontSize: 16, fontWeight: 800, color: '#7CB342' }}>Included in your Plan</div>
                         <p style={{ fontSize: 12, color: '#9A8080', margin: '6px 0 0' }}>Access with your active subscription</p>
                       </div>
                     ) : (
@@ -875,7 +875,7 @@ const CourseDetails = () => {
                     ) : (
                       <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 12, marginBottom: 6 }}>
-                          <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#2C1810' }}>{c.price}</span>
+                          <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#33373D' }}>{c.price}</span>
                           <span style={{ fontSize: 16, fontWeight: 600, color: '#9A8080' }}>MAD</span>
                           {hasDiscount && (
                             <del style={{ fontSize: 16, color: '#c4b5b5' }}>{c.originalPrice} MAD</del>
@@ -891,7 +891,7 @@ const CourseDetails = () => {
                   ) : (
                     !c.requiresPurchase
                       ? <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 40, fontWeight: 800, color: '#10B981' }}>Free</span>
-                      : <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#2C1810' }}>{c.price} MAD</span>
+                      : <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#33373D' }}>{c.price} MAD</span>
                   )}
                 </div>
 
@@ -922,8 +922,8 @@ const CourseDetails = () => {
                     <button onClick={handleEnroll} disabled={enrolling} style={{
                       width: '100%', padding: '14px 20px', borderRadius: 12, border: 'none',
                       fontWeight: 800, fontSize: 15, cursor: enrolling ? 'not-allowed' : 'pointer',
-                      background: 'linear-gradient(135deg,#651C32,#8B2335)', color: '#fff',
-                      boxShadow: '0 6px 20px rgba(101,28,50,0.28)', marginBottom: 10,
+                      background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff',
+                      boxShadow: '0 6px 20px rgba(24,24,24,0.28)', marginBottom: 10,
                       opacity: enrolling ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                     }}>
                       {enrolling ? <Spin size="small" /> : <i className="fa-solid fa-shield-halved" />}
@@ -934,8 +934,8 @@ const CourseDetails = () => {
                       <button onClick={handleEnroll} disabled={enrolling} style={{
                         width: '100%', padding: '14px 20px', borderRadius: 12, border: 'none',
                         fontWeight: 800, fontSize: 15, cursor: enrolling ? 'not-allowed' : 'pointer',
-                        background: 'linear-gradient(135deg,#C5912C,#A67825)', color: '#fff',
-                        boxShadow: '0 6px 20px rgba(197,145,44,0.3)', marginBottom: 10,
+                        background: 'linear-gradient(135deg,#7CB342,#A67825)', color: '#fff',
+                        boxShadow: '0 6px 20px rgba(124,179,66,0.3)', marginBottom: 10,
                         opacity: enrolling ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                       }}>
                         {enrolling ? <Spin size="small" /> : <i className="fa-solid fa-graduation-cap" />}
@@ -947,8 +947,8 @@ const CourseDetails = () => {
                           <Link to={route.login} style={{
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                             width: '100%', padding: '13px 16px', borderRadius: 12, fontWeight: 800, fontSize: 14, boxSizing: 'border-box' as const,
-                            background: 'linear-gradient(135deg,#651C32,#8B2335)', color: '#fff', textDecoration: 'none',
-                            boxShadow: '0 6px 20px rgba(101,28,50,0.28)', marginBottom: 10,
+                            background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff', textDecoration: 'none',
+                            boxShadow: '0 6px 20px rgba(24,24,24,0.28)', marginBottom: 10,
                           }}>
                             <i className="fa-solid fa-right-to-bracket" />Login to Enroll
                           </Link>
@@ -956,8 +956,8 @@ const CourseDetails = () => {
                           <Link to={route.pricingPlan} style={{
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                             width: '100%', padding: '13px 16px', borderRadius: 12, fontWeight: 800, fontSize: 14, boxSizing: 'border-box' as const,
-                            background: 'linear-gradient(135deg,#C5912C,#A67825)', color: '#fff', textDecoration: 'none',
-                            boxShadow: '0 6px 20px rgba(197,145,44,0.3)', marginBottom: 10,
+                            background: 'linear-gradient(135deg,#7CB342,#A67825)', color: '#fff', textDecoration: 'none',
+                            boxShadow: '0 6px 20px rgba(124,179,66,0.3)', marginBottom: 10,
                           }}>
                             <i className="fa-solid fa-crown" />Subscribe to Access
                           </Link>
@@ -973,8 +973,8 @@ const CourseDetails = () => {
                         <Link to={route.login} style={{
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                           width: '100%', padding: '13px 16px', borderRadius: 12, fontWeight: 800, fontSize: 14, boxSizing: 'border-box' as const,
-                          background: 'linear-gradient(135deg,#651C32,#8B2335)', color: '#fff', textDecoration: 'none',
-                          boxShadow: '0 6px 20px rgba(101,28,50,0.28)', marginBottom: 10,
+                          background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff', textDecoration: 'none',
+                          boxShadow: '0 6px 20px rgba(24,24,24,0.28)', marginBottom: 10,
                         }}>
                           <i className="fa-solid fa-right-to-bracket" />Login to Enroll
                         </Link>
@@ -982,8 +982,8 @@ const CourseDetails = () => {
                         <button onClick={handleEnroll} disabled={enrolling} style={{
                           width: '100%', padding: '14px 20px', borderRadius: 12, border: 'none',
                           fontWeight: 800, fontSize: 15, cursor: enrolling ? 'not-allowed' : 'pointer',
-                          background: 'linear-gradient(135deg,#651C32,#8B2335)', color: '#fff',
-                          boxShadow: '0 6px 20px rgba(101,28,50,0.28)', marginBottom: 10,
+                          background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff',
+                          boxShadow: '0 6px 20px rgba(24,24,24,0.28)', marginBottom: 10,
                           opacity: enrolling ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                         }}>
                           {enrolling ? <Spin size="small" /> : <i className="fa-solid fa-graduation-cap" />}
@@ -993,10 +993,10 @@ const CourseDetails = () => {
                       {c.requiresPurchase && isAuthenticated && (
                         <button onClick={handleAddToCart} disabled={inCart} style={{
                           width: '100%', padding: '11px 16px', borderRadius: 12, boxSizing: 'border-box' as const,
-                          border: `1.5px solid ${inCart ? 'rgba(16,185,129,0.25)' : 'rgba(101,28,50,0.15)'}`,
+                          border: `1.5px solid ${inCart ? 'rgba(16,185,129,0.25)' : 'rgba(24,24,24,0.15)'}`,
                           fontWeight: 700, fontSize: 14, cursor: inCart ? 'default' : 'pointer',
-                          background: inCart ? 'rgba(16,185,129,0.05)' : 'rgba(101,28,50,0.03)',
-                          color: inCart ? '#10B981' : '#651C32', marginBottom: 10,
+                          background: inCart ? 'rgba(16,185,129,0.05)' : 'rgba(24,24,24,0.03)',
+                          color: inCart ? '#10B981' : '#4E7D2C', marginBottom: 10,
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                         }}>
                           {inCart
@@ -1011,7 +1011,7 @@ const CourseDetails = () => {
                   {!isInstructor && (
                     <button onClick={handleWishlist} disabled={wishlistBusy} style={{
                       width: '100%', padding: '11px 16px', borderRadius: 12,
-                      border: `1.5px solid ${c.isWishlisted ? 'rgba(239,68,68,0.25)' : 'rgba(197,145,44,0.15)'}`,
+                      border: `1.5px solid ${c.isWishlisted ? 'rgba(239,68,68,0.25)' : 'rgba(124,179,66,0.15)'}`,
                       fontWeight: 600, fontSize: 13, cursor: 'pointer',
                       background: c.isWishlisted ? 'rgba(239,68,68,0.04)' : 'transparent',
                       color: c.isWishlisted ? '#EF4444' : '#7A6060',
@@ -1026,8 +1026,8 @@ const CourseDetails = () => {
 
                 {/* Course includes */}
                 <div style={{ padding: '0 18px 20px' }}>
-                  <div style={{ height: 1, background: 'rgba(197,145,44,0.08)', marginBottom: 20 }} />
-                  <h6 style={{ fontWeight: 800, color: '#2C1810', marginBottom: 14, fontSize: 14, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <div style={{ height: 1, background: 'rgba(124,179,66,0.08)', marginBottom: 20 }} />
+                  <h6 style={{ fontWeight: 800, color: '#33373D', marginBottom: 14, fontSize: 14, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     {t('courses.details.courseIncludes', 'This course includes')}
                   </h6>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -1037,9 +1037,9 @@ const CourseDetails = () => {
                       ...(quizLessons > 0 ? [{ icon: 'fa-circle-question', color: '#F59E0B', text: `${quizLessons} quiz${quizLessons > 1 ? 'zes' : ''}` }] : []),
                       { icon: 'fa-signal',         color: '#8B5CF6', text: levelLabel(c.level) },
                       { icon: 'fa-globe',          color: '#10B981', text: c.language ?? 'English' },
-                      { icon: 'fa-infinity',       color: '#C5973E', text: t('courses.details.fullLifetimeAccess', 'Full lifetime access') },
-                      { icon: 'fa-mobile-screen',  color: '#651C32', text: t('courses.details.accessOnMobile', 'Access on mobile and desktop') },
-                      { icon: 'fa-certificate',    color: '#C5973E', text: t('courses.details.certificate', 'Certificate of completion') },
+                      { icon: 'fa-infinity',       color: '#7CB342', text: t('courses.details.fullLifetimeAccess', 'Full lifetime access') },
+                      { icon: 'fa-mobile-screen',  color: '#4E7D2C', text: t('courses.details.accessOnMobile', 'Access on mobile and desktop') },
+                      { icon: 'fa-certificate',    color: '#7CB342', text: t('courses.details.certificate', 'Certificate of completion') },
                     ].map((item) => (
                       <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: '#4b5563' }}>
                         <div style={{ width: 30, height: 30, borderRadius: 8, flexShrink: 0, background: `${item.color}12`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1051,14 +1051,14 @@ const CourseDetails = () => {
                   </div>
 
                   {c.tags?.trim() && (
-                    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid rgba(197,145,44,0.08)' }}>
+                    <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid rgba(124,179,66,0.08)' }}>
                       <div style={{ fontSize: 11, fontWeight: 800, color: '#9A8080', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{t('courseDetails.tags', 'Tags')}</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                         {c.tags!.split(',').filter((tag) => tag.trim()).map((tag, i) => (
                           <span key={i} style={{
-                            background: 'rgba(101,28,50,0.05)', color: '#651C32',
+                            background: 'rgba(24,24,24,0.05)', color: '#4E7D2C',
                             fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 20,
-                            border: '1px solid rgba(101,28,50,0.1)',
+                            border: '1px solid rgba(24,24,24,0.1)',
                           }}>
                             {tag.trim()}
                           </span>
@@ -1067,7 +1067,7 @@ const CourseDetails = () => {
                     </div>
                   )}
 
-                  <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid rgba(197,145,44,0.08)', textAlign: 'center' }}>
+                  <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid rgba(124,179,66,0.08)', textAlign: 'center' }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: '#9A8080', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>{t('common.share', 'Share')}</div>
                     <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
                       {[
@@ -1106,8 +1106,8 @@ const cardStyle: React.CSSProperties = {
   background: '#fff',
   borderRadius: 16,
   padding: 28,
-  boxShadow: '0 2px 20px rgba(78,20,32,0.06)',
-  border: '1px solid rgba(197,145,44,0.1)',
+  boxShadow: '0 2px 20px rgba(24,24,24,0.06)',
+  border: '1px solid rgba(124,179,66,0.1)',
   overflow: 'hidden',
   wordBreak: 'break-word',
   overflowWrap: 'break-word',
@@ -1117,10 +1117,10 @@ const SectionTitle: React.FC<{ children: React.ReactNode; accent?: boolean; noMa
   <h3 style={{
     fontFamily: "'Playfair Display',serif",
     fontSize: 18, fontWeight: 800,
-    color: accent ? '#C5973E' : '#2C1810',
+    color: accent ? '#7CB342' : '#33373D',
     marginBottom: noMargin ? 0 : 16,
     paddingBottom: noMargin ? 0 : 12,
-    borderBottom: noMargin ? 'none' : '1px solid rgba(197,145,44,0.1)',
+    borderBottom: noMargin ? 'none' : '1px solid rgba(124,179,66,0.1)',
   }}>
     {children}
   </h3>

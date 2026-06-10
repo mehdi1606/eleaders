@@ -284,13 +284,13 @@ const CommunityPostDetail: React.FC = () => {
           {/* Challenge header strip */}
           {isChallenge && (
             <div style={{
-              background: 'linear-gradient(90deg, #4E1420 0%, #7A2240 100%)',
+              background: 'linear-gradient(90deg, #181818 0%, #7A2240 100%)',
               padding: '10px 24px',
               display: 'flex', alignItems: 'center', gap: 8,
               borderRadius: '8px 8px 0 0',
             }}>
-              <i className="isax isax-crown" style={{ color: '#C5912C', fontSize: 16 }} />
-              <span style={{ color: '#DEBB6B', fontWeight: 700, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              <i className="isax isax-crown" style={{ color: '#7CB342', fontSize: 16 }} />
+              <span style={{ color: '#A5D26B', fontWeight: 700, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                 {t('community.challenge', 'Challenge')}
               </span>
               <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, marginLeft: 4 }}>
@@ -302,7 +302,7 @@ const CommunityPostDetail: React.FC = () => {
           <div className="card-body p-4">
             <div className="mb-3 d-flex align-items-center gap-2">
               {isChallenge ? (
-                <span className="badge rounded-pill px-3 fs-12 text-white" style={{ background: '#4E1420' }}>
+                <span className="badge rounded-pill px-3 fs-12 text-white" style={{ background: '#181818' }}>
                   <i className="isax isax-crown me-1" style={{ fontSize: 10 }} />
                   {TYPE_LABELS[post.postType]}
                 </span>
@@ -373,12 +373,12 @@ const CommunityPostDetail: React.FC = () => {
               <div style={{
                 display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16,
                 padding: '10px 14px', borderRadius: 10,
-                background: 'linear-gradient(135deg, rgba(78,20,32,0.06) 0%, rgba(78,20,32,0.03) 100%)',
-                border: '1px solid rgba(78,20,32,0.12)',
+                background: 'linear-gradient(135deg, rgba(24,24,24,0.06) 0%, rgba(24,24,24,0.03) 100%)',
+                border: '1px solid rgba(24,24,24,0.12)',
               }}>
-                <i className="isax isax-crown" style={{ color: '#C5912C', fontSize: 18 }} />
+                <i className="isax isax-crown" style={{ color: '#7CB342', fontSize: 18 }} />
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 13, color: '#4E1420' }}>
+                  <div style={{ fontWeight: 700, fontSize: 13, color: '#181818' }}>
                     {t('community.yourChallengeResponse', 'Your Challenge Response')}
                   </div>
                   <div style={{ fontSize: 12, color: '#9B7B50' }}>
@@ -429,7 +429,7 @@ const CommunityPostDetail: React.FC = () => {
                       if (!e.target.checked) removeAchievementFile();
                     }}
                   />
-                  <span style={{ fontSize: 13, fontWeight: 600, color: '#C5912C' }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: '#7CB342' }}>
                     🏆 {t('community.attachAchievement', 'Attach your achievement to this response')}
                   </span>
                 </label>
@@ -439,12 +439,12 @@ const CommunityPostDetail: React.FC = () => {
                     marginTop: 12,
                     padding: '14px 16px',
                     borderRadius: 12,
-                    background: 'linear-gradient(135deg, rgba(197,145,44,0.08) 0%, rgba(197,145,44,0.04) 100%)',
-                    border: '1.5px solid rgba(197,145,44,0.3)',
+                    background: 'linear-gradient(135deg, rgba(124,179,66,0.08) 0%, rgba(124,179,66,0.04) 100%)',
+                    border: '1.5px solid rgba(124,179,66,0.3)',
                   }}>
                     {/* achievement description */}
                     <div className="mb-3">
-                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#4E1420' }}>
+                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#181818' }}>
                         Achievement description <span className="text-muted fw-normal">(optional)</span>
                       </label>
                       <input
@@ -462,7 +462,7 @@ const CommunityPostDetail: React.FC = () => {
 
                     {/* icon picker */}
                     <div className="mb-3">
-                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#4E1420' }}>
+                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#181818' }}>
                         Choose an icon
                       </label>
                       <div className="d-flex flex-wrap gap-2">
@@ -476,10 +476,10 @@ const CommunityPostDetail: React.FC = () => {
                               width: 40, height: 40, borderRadius: 8, border: 'none', cursor: 'pointer',
                               fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center',
                               background: selectedAchievementIcon === icon
-                                ? 'rgba(197,145,44,0.3)'
+                                ? 'rgba(124,179,66,0.3)'
                                 : 'rgba(255,255,255,0.8)',
                               outline: selectedAchievementIcon === icon
-                                ? '2px solid #C5912C'
+                                ? '2px solid #7CB342'
                                 : '1.5px solid rgba(0,0,0,0.08)',
                               transition: 'all 0.15s',
                             }}
@@ -492,7 +492,7 @@ const CommunityPostDetail: React.FC = () => {
 
                     {/* file upload */}
                     <div className="mb-2">
-                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#4E1420' }}>
+                      <label className="form-label fw-semibold" style={{ fontSize: 13, color: '#181818' }}>
                         Upload proof <span className="text-muted fw-normal">(image or PDF, optional)</span>
                       </label>
 
@@ -501,10 +501,10 @@ const CommunityPostDetail: React.FC = () => {
                         <div style={{
                           display: 'flex', alignItems: 'center', gap: 10,
                           padding: '8px 12px', borderRadius: 8,
-                          background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(197,145,44,0.3)',
+                          background: 'rgba(255,255,255,0.8)', border: '1px solid rgba(124,179,66,0.3)',
                         }}>
                           {achievementFile.type === 'application/pdf' ? (
-                            <i className="isax isax-document-text fs-24" style={{ color: '#C5912C' }} />
+                            <i className="isax isax-document-text fs-24" style={{ color: '#7CB342' }} />
                           ) : (
                             <img
                               src={achievementFileUrl || URL.createObjectURL(achievementFile)}
@@ -513,7 +513,7 @@ const CommunityPostDetail: React.FC = () => {
                             />
                           )}
                           <div className="flex-grow-1">
-                            <div style={{ fontSize: 12, fontWeight: 600, color: '#4E1420' }}>
+                            <div style={{ fontSize: 12, fontWeight: 600, color: '#181818' }}>
                               {achievementFile.name}
                             </div>
                             <div style={{ fontSize: 11, color: '#9B7B50' }}>
@@ -559,7 +559,7 @@ const CommunityPostDetail: React.FC = () => {
             {isChallenge && currentUserAlreadyHasAchievement && (
               <div className="mb-3 d-flex align-items-center gap-2" style={{
                 padding: '8px 12px', borderRadius: 8,
-                background: 'rgba(197,145,44,0.08)', border: '1px solid rgba(197,145,44,0.25)',
+                background: 'rgba(124,179,66,0.08)', border: '1px solid rgba(124,179,66,0.25)',
                 fontSize: 13, color: '#9B7B50',
               }}>
                 <span style={{ fontSize: 16 }}>🏆</span>
@@ -598,8 +598,8 @@ const CommunityPostDetail: React.FC = () => {
                     <div style={{
                       marginBottom: 10,
                       padding: '10px 14px', borderRadius: 10,
-                      background: 'linear-gradient(90deg, rgba(197,145,44,0.12) 0%, rgba(197,145,44,0.06) 100%)',
-                      border: '1px solid rgba(197,145,44,0.3)',
+                      background: 'linear-gradient(90deg, rgba(124,179,66,0.12) 0%, rgba(124,179,66,0.06) 100%)',
+                      border: '1px solid rgba(124,179,66,0.3)',
                     }}>
                       {/* icon + text row */}
                       {comment.achievementText && (
@@ -617,7 +617,7 @@ const CommunityPostDetail: React.FC = () => {
                         return isPdf ? (
                           <a href={url} target="_blank" rel="noopener noreferrer"
                             className="d-flex align-items-center gap-2 text-decoration-none"
-                            style={{ fontSize: 13, color: '#C5912C', fontWeight: 600 }}>
+                            style={{ fontSize: 13, color: '#7CB342', fontWeight: 600 }}>
                             <i className="isax isax-document-text fs-18" />
                             View PDF attachment
                           </a>

@@ -20,7 +20,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
   <>
     {Array.from({ length: 5 }, (_, i) => (
       <i key={i} className="fa-solid fa-star" style={{
-        color: i < Math.floor(rating) ? '#C5912C' : 'rgba(197,145,44,0.2)',
+        color: i < Math.floor(rating) ? '#7CB342' : 'rgba(124,179,66,0.2)',
         fontSize: '0.65rem',
       }} />
     ))}
@@ -75,11 +75,11 @@ const MasterclassCard: React.FC<{
         background: '#fff',
         borderRadius: 16,
         overflow: 'hidden',
-        border: '1px solid rgba(197,145,44,0.15)',
-        boxShadow: '0 4px 20px rgba(78,20,32,0.07)',
+        border: '1px solid rgba(124,179,66,0.15)',
+        boxShadow: '0 4px 20px rgba(24,24,24,0.07)',
         transition: 'box-shadow 0.3s ease',
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 12px 40px rgba(78,20,32,0.14)'; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 12px 40px rgba(24,24,24,0.14)'; }}
     >
       {/* Thumbnail */}
       <Link
@@ -101,19 +101,19 @@ const MasterclassCard: React.FC<{
         {/* Gradient overlay */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(to top, rgba(78,20,32,0.55) 0%, transparent 50%)',
+          background: 'linear-gradient(to top, rgba(24,24,24,0.55) 0%, transparent 50%)',
           pointerEvents: 'none',
         }} />
 
         {/* Crown badge */}
         <span style={{
           position: 'absolute', top: 12, left: 12,
-          background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-          color: '#4E1420', fontSize: '0.58rem', fontWeight: 800,
+          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+          color: '#181818', fontSize: '0.58rem', fontWeight: 800,
           letterSpacing: '0.12em', textTransform: 'uppercase',
           padding: '4px 10px', borderRadius: 20,
           display: 'flex', alignItems: 'center', gap: 4,
-          boxShadow: '0 2px 8px rgba(197,145,44,0.4)',
+          boxShadow: '0 2px 8px rgba(124,179,66,0.4)',
         }}>
           <i className="isax isax-crown" style={{ fontSize: 10 }} /> Masterclass
         </span>
@@ -122,7 +122,7 @@ const MasterclassCard: React.FC<{
         {discounted && (
           <span style={{
             position: 'absolute', top: 12, right: 12,
-            background: '#651C32', color: '#fff',
+            background: '#4E7D2C', color: '#fff',
             fontSize: '0.6rem', fontWeight: 700,
             padding: '3px 8px', borderRadius: 20,
           }}>
@@ -163,7 +163,7 @@ const MasterclassCard: React.FC<{
           <span style={{
             marginLeft: 'auto',
             fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-            color: '#9A6F1A', background: 'rgba(197,145,44,0.1)',
+            color: '#9A6F1A', background: 'rgba(124,179,66,0.1)',
             padding: '2px 8px', borderRadius: 10,
           }}>
             {course.level?.replace('_', ' ') || 'All Levels'}
@@ -174,7 +174,7 @@ const MasterclassCard: React.FC<{
         <h3 style={{
           fontFamily: '"Playfair Display", serif',
           fontSize: '1rem', fontWeight: 700,
-          color: '#4E1420', lineHeight: 1.4,
+          color: '#181818', lineHeight: 1.4,
           marginBottom: '0.5rem', flex: 1,
           display: '-webkit-box', WebkitLineClamp: 2,
           WebkitBoxOrient: 'vertical', overflow: 'hidden',
@@ -187,21 +187,21 @@ const MasterclassCard: React.FC<{
         {/* Gold divider */}
         <div style={{
           height: 1, margin: '0.65rem 0',
-          background: 'linear-gradient(90deg, #C5912C 0%, rgba(197,145,44,0.1) 100%)',
+          background: 'linear-gradient(90deg, #7CB342 0%, rgba(124,179,66,0.1) 100%)',
         }} />
 
         {/* Stats */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '0.9rem' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
             <Stars rating={course.ratingAverage ?? 0} />
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#C5912C', marginLeft: 3 }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#7CB342', marginLeft: 3 }}>
               {(course.ratingAverage ?? 0).toFixed(1)}
             </span>
             <span style={{ fontSize: '0.65rem', color: 'rgba(58,30,32,0.4)' }}>
               ({course.ratingCount ?? 0})
             </span>
           </span>
-          <span style={{ color: 'rgba(197,145,44,0.4)', fontSize: '0.55rem' }}>✦</span>
+          <span style={{ color: 'rgba(124,179,66,0.4)', fontSize: '0.55rem' }}>✦</span>
           <span style={{ fontSize: '0.7rem', color: 'rgba(58,30,32,0.5)', display: 'flex', alignItems: 'center', gap: 4 }}>
             <i className="isax isax-video-play" style={{ fontSize: 12 }} />
             {course.lessonsCount ?? 0} {t('masterclass.lessons')}
@@ -217,7 +217,7 @@ const MasterclassCard: React.FC<{
                 <i className="fa-solid fa-check-circle" /> {t('common.enrolled')}
               </span>
             ) : isStaff ? (
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#651C32', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#4E7D2C', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <i className="fa-solid fa-shield-halved" style={{ fontSize: 10 }} /> {t('masterclass.freeAccess')}
               </span>
             ) : !course.requiresPurchase || (course.price ?? 0) === 0 ? (
@@ -226,7 +226,7 @@ const MasterclassCard: React.FC<{
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
                 <span style={{
                   fontFamily: '"Playfair Display", serif',
-                  fontSize: '1.15rem', fontWeight: 800, color: '#4E1420',
+                  fontSize: '1.15rem', fontWeight: 800, color: '#181818',
                 }}>
                   {course.price} MAD
                 </span>
@@ -246,8 +246,8 @@ const MasterclassCard: React.FC<{
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 600,
                 textDecoration: 'none',
-                background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-                color: '#4E1420', boxShadow: '0 2px 8px rgba(197,145,44,0.3)',
+                background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+                color: '#181818', boxShadow: '0 2px 8px rgba(124,179,66,0.3)',
                 display: 'flex', alignItems: 'center', gap: 4,
               }}
             >
@@ -260,8 +260,8 @@ const MasterclassCard: React.FC<{
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 600,
                 textDecoration: 'none',
-                background: 'linear-gradient(135deg, #651C32 0%, #8B2335 100%)',
-                color: '#fff', boxShadow: '0 2px 8px rgba(101,28,50,0.25)',
+                background: 'linear-gradient(135deg, #4E7D2C 0%, #8B2335 100%)',
+                color: '#fff', boxShadow: '0 2px 8px rgba(24,24,24,0.25)',
                 display: 'flex', alignItems: 'center', gap: 4,
               }}
             >
@@ -273,8 +273,8 @@ const MasterclassCard: React.FC<{
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 600,
                 textDecoration: 'none',
-                background: 'rgba(101,28,50,0.06)',
-                color: '#651C32', border: '1px solid rgba(101,28,50,0.2)',
+                background: 'rgba(24,24,24,0.06)',
+                color: '#4E7D2C', border: '1px solid rgba(24,24,24,0.2)',
                 display: 'flex', alignItems: 'center', gap: 4,
               }}
             >
@@ -286,13 +286,13 @@ const MasterclassCard: React.FC<{
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 600,
                 border: 'none', cursor: 'pointer',
-                background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
-                color: '#fff', boxShadow: '0 2px 8px rgba(78,20,32,0.2)',
+                background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
+                color: '#fff', boxShadow: '0 2px 8px rgba(24,24,24,0.2)',
                 display: 'flex', alignItems: 'center', gap: 4,
                 transition: 'all 0.2s ease',
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)'; e.currentTarget.style.color = '#4E1420'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)'; e.currentTarget.style.color = '#fff'; }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)'; e.currentTarget.style.color = '#181818'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)'; e.currentTarget.style.color = '#fff'; }}
             >
               <i className="isax isax-bag-add" style={{ fontSize: 13 }} /> {t('masterclass.enrollBtn')}
             </button>
@@ -419,7 +419,7 @@ const MasterclassPage: React.FC = () => {
     <>
       {/* ── Hero ── */}
       <div style={{
-        background: 'linear-gradient(135deg, #2C1106 0%, #4E1420 40%, #3A1A10 100%)',
+        background: 'linear-gradient(135deg, #2C1106 0%, #181818 40%, #3A1A10 100%)',
         position: 'relative', overflow: 'hidden',
         padding: '80px 0 60px',
       }}>
@@ -439,7 +439,7 @@ const MasterclassPage: React.FC = () => {
         {/* Gold accent lines */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 3,
-          background: 'linear-gradient(90deg, transparent 0%, #C5912C 30%, #DEBB6B 50%, #C5912C 70%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, #7CB342 30%, #A5D26B 50%, #7CB342 70%, transparent 100%)',
         }} />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
@@ -449,7 +449,7 @@ const MasterclassPage: React.FC = () => {
               <span style={{
                 fontFamily: '"Playfair Display", serif',
                 fontStyle: 'italic', fontSize: '1.8rem',
-                color: '#C5912C', opacity: 0.85,
+                color: '#7CB342', opacity: 0.85,
               }}>
                 {t('masterclass.script')}
               </span>
@@ -460,10 +460,10 @@ const MasterclassPage: React.FC = () => {
               <span style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: 56, height: 56, borderRadius: '50%',
-                background: 'linear-gradient(135deg, rgba(197,145,44,0.15) 0%, rgba(197,145,44,0.05) 100%)',
-                border: '1px solid rgba(197,145,44,0.3)',
+                background: 'linear-gradient(135deg, rgba(124,179,66,0.15) 0%, rgba(124,179,66,0.05) 100%)',
+                border: '1px solid rgba(124,179,66,0.3)',
               }}>
-                <i className="isax isax-crown" style={{ fontSize: 26, color: '#C5912C' }} />
+                <i className="isax isax-crown" style={{ fontSize: 26, color: '#7CB342' }} />
               </span>
             </div>
 
@@ -489,7 +489,7 @@ const MasterclassPage: React.FC = () => {
               style={{
                 display: 'flex', alignItems: 'center', maxWidth: 520, margin: '0 auto 1.5rem',
                 background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(197,145,44,0.25)', borderRadius: 40,
+                border: '1px solid rgba(124,179,66,0.25)', borderRadius: 40,
                 padding: '6px 6px 6px 20px',
               }}
             >
@@ -505,9 +505,9 @@ const MasterclassPage: React.FC = () => {
                 }}
               />
               <button type="submit" style={{
-                background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
+                background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
                 border: 'none', borderRadius: 30, padding: '8px 20px',
-                color: '#4E1420', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
+                color: '#181818', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
               }}>
                 {t('masterclass.search')}
               </button>
@@ -518,7 +518,7 @@ const MasterclassPage: React.FC = () => {
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
               fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)',
             }}>
-              <Link to={route.homeone} style={{ color: 'rgba(197,145,44,0.7)', textDecoration: 'none' }}>{t('nav.home')}</Link>
+              <Link to={route.homeone} style={{ color: 'rgba(124,179,66,0.7)', textDecoration: 'none' }}>{t('nav.home')}</Link>
               <span style={{ fontSize: '0.5rem' }}>✦</span>
               <span style={{ color: 'rgba(255,255,255,0.6)' }}>{t('masterclass.title')}</span>
             </nav>
@@ -528,7 +528,7 @@ const MasterclassPage: React.FC = () => {
         {/* Bottom divider */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: 1,
-          background: 'linear-gradient(90deg, transparent 0%, rgba(197,145,44,0.3) 50%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(124,179,66,0.3) 50%, transparent 100%)',
         }} />
       </div>
 
@@ -549,7 +549,7 @@ const MasterclassPage: React.FC = () => {
               style={{
                 display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: '2.5rem',
                 paddingBottom: '1.5rem',
-                borderBottom: '1px solid rgba(197,145,44,0.12)',
+                borderBottom: '1px solid rgba(124,179,66,0.12)',
               }}
             >
               {/* "All" tab */}
@@ -560,12 +560,12 @@ const MasterclassPage: React.FC = () => {
                   fontSize: '0.72rem', fontWeight: 600,
                   letterSpacing: '0.12em', textTransform: 'uppercase',
                   border: activeTab === 'all'
-                    ? '1.5px solid #C5912C'
-                    : '1.5px solid rgba(197,145,44,0.2)',
+                    ? '1.5px solid #7CB342'
+                    : '1.5px solid rgba(124,179,66,0.2)',
                   background: activeTab === 'all'
-                    ? 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)'
+                    ? 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)'
                     : 'transparent',
-                  color: activeTab === 'all' ? '#C5912C' : 'rgba(78,20,32,0.55)',
+                  color: activeTab === 'all' ? '#7CB342' : 'rgba(24,24,24,0.55)',
                   borderRadius: 30, cursor: 'pointer',
                   transition: 'all 0.25s ease',
                   display: 'flex', alignItems: 'center', gap: 6,
@@ -576,8 +576,8 @@ const MasterclassPage: React.FC = () => {
                 {totalElements > 0 && (
                   <span style={{
                     fontSize: '0.58rem', fontWeight: 700,
-                    background: activeTab === 'all' ? 'rgba(197,145,44,0.2)' : 'rgba(197,145,44,0.08)',
-                    color: '#C5912C', padding: '1px 6px', borderRadius: 20,
+                    background: activeTab === 'all' ? 'rgba(124,179,66,0.2)' : 'rgba(124,179,66,0.08)',
+                    color: '#7CB342', padding: '1px 6px', borderRadius: 20,
                   }}>
                     {totalElements}
                   </span>
@@ -593,12 +593,12 @@ const MasterclassPage: React.FC = () => {
                     fontSize: '0.72rem', fontWeight: 600,
                     letterSpacing: '0.12em', textTransform: 'uppercase',
                     border: activeTab === cat.id
-                      ? '1.5px solid #C5912C'
-                      : '1.5px solid rgba(197,145,44,0.2)',
+                      ? '1.5px solid #7CB342'
+                      : '1.5px solid rgba(124,179,66,0.2)',
                     background: activeTab === cat.id
-                      ? 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)'
+                      ? 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)'
                       : 'transparent',
-                    color: activeTab === cat.id ? '#C5912C' : 'rgba(78,20,32,0.55)',
+                    color: activeTab === cat.id ? '#7CB342' : 'rgba(24,24,24,0.55)',
                     borderRadius: 30, cursor: 'pointer',
                     transition: 'all 0.25s ease',
                   }}
@@ -623,7 +623,7 @@ const MasterclassPage: React.FC = () => {
                 <button
                   onClick={() => setSearchQuery('')}
                   style={{
-                    background: 'none', border: '1px solid rgba(197,145,44,0.3)',
+                    background: 'none', border: '1px solid rgba(124,179,66,0.3)',
                     borderRadius: 20, padding: '5px 14px', cursor: 'pointer',
                     fontSize: '0.7rem', color: '#9A6F1A',
                   }}
@@ -649,7 +649,7 @@ const MasterclassPage: React.FC = () => {
                   {searchQuery ? t('masterclass.noResults') : t('masterclass.comingSoon')}
                 </span>
               </div>
-              <i className="isax isax-crown sl-cl-empty__icon" style={{ color: '#C5912C' }} />
+              <i className="isax isax-crown sl-cl-empty__icon" style={{ color: '#7CB342' }} />
               <h4 className="sl-cl-empty__title">
                 {searchQuery
                   ? t('courseCategory.noMasterclassesYet')
@@ -723,11 +723,11 @@ const MasterclassPage: React.FC = () => {
               data-aos="fade-up" data-aos-duration="700"
               style={{
                 marginTop: '4rem', padding: '2.5rem 2rem', borderRadius: 20, textAlign: 'center',
-                background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
-                border: '1px solid rgba(197,145,44,0.2)',
+                background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
+                border: '1px solid rgba(124,179,66,0.2)',
               }}
             >
-              <i className="isax isax-book-1" style={{ fontSize: 36, color: 'rgba(197,145,44,0.6)', marginBottom: 12, display: 'block' }} />
+              <i className="isax isax-book-1" style={{ fontSize: 36, color: 'rgba(124,179,66,0.6)', marginBottom: 12, display: 'block' }} />
               <h4 style={{ fontFamily: '"Playfair Display", serif', color: '#fff', marginBottom: 8 }}>
                 {t('masterclass.ctaTitle')}
               </h4>

@@ -269,8 +269,8 @@ public class CertificateServiceImpl implements CertificateService {
                 .setFixedPosition(0, H - 72f, W)
                 .setTextAlignment(TextAlignment.CENTER));
 
-        // "SARALÖWE" — large display
-        canvas.add(new Paragraph("SARALÖWE")
+        // "E-leaders" — large display
+        canvas.add(new Paragraph("E-leaders")
                 .setFont(cinzelFont).setFontColor(WHITE)
                 .setFontSize(46f).setBold().setCharacterSpacing(4f)
                 .setFixedPosition(0, H - 128f, W)
@@ -290,8 +290,8 @@ public class CertificateServiceImpl implements CertificateService {
                 .setFixedPosition(0, H - 278f, W)
                 .setTextAlignment(TextAlignment.CENTER));
 
-        // "ISSUED BY   SARALÖWE ACADEMY" — small caps with wider spacing
-        canvas.add(new Paragraph("ISSUED BY   SARALÖWE ACADEMY")
+        // "ISSUED BY   E-leaders ACADEMY" — small caps with wider spacing
+        canvas.add(new Paragraph("ISSUED BY   E-leaders ACADEMY")
                 .setFont(cinzelFont).setFontColor(CRIMSON)
                 .setFontSize(9.5f).setCharacterSpacing(2.5f)
                 .setFixedPosition(0, H - 296f, W)
@@ -435,7 +435,7 @@ public class CertificateServiceImpl implements CertificateService {
                 .stroke();
 
         // Seal text
-        canvas.add(new Paragraph("SARALÖWE")
+        canvas.add(new Paragraph("E-leaders")
                 .setFont(cinzelFont).setFontColor(CRIMSON)
                 .setFontSize(9f).setBold().setCharacterSpacing(1.2f)
                 .setFixedPosition(sealCX - sealR + 4f, sealCY + 5f, (sealR - 4f) * 2f)

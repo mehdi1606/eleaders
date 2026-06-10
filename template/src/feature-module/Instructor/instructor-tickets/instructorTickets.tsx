@@ -468,7 +468,7 @@ const InstructorTickets = () => {
                 <div style={{
                   padding: '10px 16px', borderRadius: 'var(--lx-radius-sm)',
                   background: 'rgba(45, 95, 63, 0.06)', border: '1px solid rgba(45, 95, 63, 0.12)',
-                  color: '#2D5F3F', fontSize: 14, textAlign: 'center',
+                  color: '#2F6F8F', fontSize: 14, textAlign: 'center',
                 }}>
                   <i className="isax isax-tick-circle" style={{ marginRight: 6 }} />
                   Ticket closed.

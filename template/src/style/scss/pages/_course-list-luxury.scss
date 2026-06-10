@@ -1,5 +1,5 @@
 // ============================================================================
-// SARALÖWE Academy — Course List Page (Luxury)
+// E-leaders Academy — Course List Page (Luxury)
 // Mirrors the homepage design system exactly:
 //   Colors · Typography · Interactions · Spacing · Toile patterns
 // ============================================================================
@@ -129,7 +129,7 @@
     }
 
     span:last-child { color: var(--sl-gold); }
-    span:not(:last-child) { color: rgba(197,145,44,0.45); font-size: 0.5rem; }
+    span:not(:last-child) { color: rgba(124,179,66,0.45); font-size: 0.5rem; }
   }
 }
 
@@ -153,7 +153,7 @@
   &__header {
     margin-bottom: 0.5rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(101,28,50,0.1);
+    border-bottom: 1px solid rgba(24,24,24,0.1);
   }
 
   &__header-row {
@@ -191,7 +191,7 @@
 
 // ── Filter group (accordion) ──────────────────────────────────────────────────
 .sl-cl-filter-group {
-  border-bottom: 1px solid rgba(101,28,50,0.08);
+  border-bottom: 1px solid rgba(24,24,24,0.08);
   padding: 0;
   overflow: hidden;
 
@@ -253,7 +253,7 @@
   &__box {
     width: 16px;
     height: 16px;
-    border: 1.5px solid rgba(101,28,50,0.3);
+    border: 1.5px solid rgba(24,24,24,0.3);
     background: #fff;
     flex-shrink: 0;
     position: relative;
@@ -283,8 +283,8 @@
   &__count {
     font-family: var(--sl-font-body);
     font-size: 0.62rem;
-    color: rgba(101,28,50,0.4);
-    background: rgba(101,28,50,0.06);
+    color: rgba(24,24,24,0.4);
+    background: rgba(24,24,24,0.06);
     padding: 0.1rem 0.45rem;
     flex-shrink: 0;
   }
@@ -296,14 +296,14 @@
 .sl-cl-filter-empty {
   font-family: var(--sl-font-body);
   font-size: 0.78rem;
-  color: rgba(101,28,50,0.4);
+  color: rgba(24,24,24,0.4);
   font-style: italic;
   margin: 0;
 }
 
 // ── Price slider overrides ────────────────────────────────────────────────────
 .sl-cl-price-slider {
-  .ant-slider-rail         { background: rgba(101,28,50,0.1); }
+  .ant-slider-rail         { background: rgba(24,24,24,0.1); }
   .ant-slider-track        { background: var(--sl-burgundy); }
   .ant-slider-handle       { border-color: var(--sl-gold) !important; background: var(--sl-gold); }
   .ant-slider-handle:hover { border-color: var(--sl-burg-dk) !important; }
@@ -331,7 +331,7 @@
   padding: 1rem 1.5rem;
   background: #fff;
   border-top: 3px solid var(--sl-gold);
-  box-shadow: 0 4px 20px rgba(101,28,50,0.06);
+  box-shadow: 0 4px 20px rgba(24,24,24,0.06);
 
   &__results {
     font-family: var(--sl-font-body);
@@ -357,7 +357,7 @@
   &__btn {
     width: 36px; height: 36px;
     background: #fff;
-    border: 1px solid rgba(101,28,50,0.12);
+    border: 1px solid rgba(24,24,24,0.12);
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     font-size: 1rem;
@@ -390,7 +390,7 @@
   select {
     appearance: none;
     background: #fff;
-    border: 1px solid rgba(101,28,50,0.12);
+    border: 1px solid rgba(24,24,24,0.12);
     font-family: var(--sl-font-body);
     font-size: 0.75rem;
     color: var(--sl-burgundy);
@@ -428,8 +428,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(101,28,50,0.07);
-  border: 1px solid rgba(101,28,50,0.15);
+  background: rgba(24,24,24,0.07);
+  border: 1px solid rgba(24,24,24,0.15);
   color: var(--sl-burgundy);
   font-family: var(--sl-font-body);
   font-size: 0.68rem;
@@ -452,7 +452,7 @@
 
   &--clear {
     background: none;
-    border: 1px solid rgba(101,28,50,0.3);
+    border: 1px solid rgba(24,24,24,0.3);
     cursor: pointer;
     color: rgba(58,30,32,0.5);
     font-size: 0.62rem;
@@ -510,7 +510,7 @@
   }
 
   &:hover {
-    box-shadow: 0 20px 56px rgba(101,28,50,0.13);
+    box-shadow: 0 20px 56px rgba(24,24,24,0.13);
     &::after  { width: 100%; }
     &::before { left: 160%; }
   }
@@ -520,8 +520,8 @@
     position: absolute;
     top: 0.75rem; right: 0.75rem;
     width: 1.25rem; height: 1.25rem;
-    border-top: 1px solid rgba(197,145,44,0.35);
-    border-right: 1px solid rgba(197,145,44,0.35);
+    border-top: 1px solid rgba(124,179,66,0.35);
+    border-right: 1px solid rgba(124,179,66,0.35);
     pointer-events: none;
   }
 
@@ -639,7 +639,7 @@
       width: 28px; height: 28px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid rgba(197,145,44,0.3);
+      border: 1.5px solid rgba(124,179,66,0.3);
     }
 
     span {
@@ -720,7 +720,7 @@
   }
 
   &__sep {
-    color: rgba(197,145,44,0.4);
+    color: rgba(124,179,66,0.4);
     font-size: 0.5rem;
   }
 
@@ -740,7 +740,7 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 1rem;
-    border-top: 1px solid rgba(101,28,50,0.07);
+    border-top: 1px solid rgba(24,24,24,0.07);
     flex-wrap: wrap;
     gap: 0.75rem;
   }
@@ -848,7 +848,7 @@
 
   &__icon {
     font-size: 3.5rem;
-    color: rgba(101,28,50,0.18);
+    color: rgba(24,24,24,0.18);
     display: block;
     margin: 1rem auto 1.5rem;
   }
@@ -884,7 +884,7 @@
   &__arrow {
     width: 40px; height: 40px;
     background: #fff;
-    border: 1px solid rgba(101,28,50,0.14);
+    border: 1px solid rgba(24,24,24,0.14);
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     color: var(--sl-burgundy);
@@ -906,7 +906,7 @@
   &__page {
     width: 40px; height: 40px;
     background: #fff;
-    border: 1px solid rgba(101,28,50,0.14);
+    border: 1px solid rgba(24,24,24,0.14);
     cursor: pointer;
     font-family: var(--sl-font-body);
     font-size: 0.78rem;
@@ -915,7 +915,7 @@
     transition: all 0.3s ease;
 
     &:hover {
-      background: rgba(101,28,50,0.06);
+      background: rgba(24,24,24,0.06);
       border-color: var(--sl-burgundy);
     }
 
@@ -930,7 +930,7 @@
         content: '';
         position: absolute;
         inset: 0;
-        box-shadow: 0 0 0 3px rgba(197,145,44,0.25);
+        box-shadow: 0 0 0 3px rgba(124,179,66,0.25);
       }
     }
   }
@@ -950,7 +950,7 @@
 .sl-cl-filter-group .ant-slider {
   margin: 0.5rem 0.3rem;
 
-  .ant-slider-rail   { background: rgba(101,28,50,0.1); height: 3px; }
+  .ant-slider-rail   { background: rgba(24,24,24,0.1); height: 3px; }
   .ant-slider-track  { background: var(--sl-burgundy);  height: 3px; }
 
   .ant-slider-handle {
@@ -963,7 +963,7 @@
     &:hover, &:focus {
       background: var(--sl-burg-dk);
       border-color: var(--sl-burg-dk);
-      box-shadow: 0 0 0 4px rgba(197,145,44,0.18);
+      box-shadow: 0 0 0 4px rgba(124,179,66,0.18);
     }
   }
 

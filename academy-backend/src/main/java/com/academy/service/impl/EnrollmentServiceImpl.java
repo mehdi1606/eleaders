@@ -66,18 +66,11 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
     @Override
     public boolean hasAccess(User user, Course course) {
-        // Admin and instructors always have full access — no subscription or purchase needed
+        // Free platform: staff always; everyone else needs an active enrollment record.
         if (user.getRole() == UserRole.ADMIN || user.getRole() == UserRole.INSTRUCTOR) {
             return true;
         }
 
-        // PLAN course: an active subscription is enough (even without an explicit enrollment record)
-        if (com.academy.entity.enums.CourseType.PLAN.equals(course.getCourseType())
-                && user.hasActiveSubscription()) {
-            return true;
-        }
-
-        // MASTERCLASS / purchased courses: access through enrollment record only
         return enrollmentRepository.findByUserAndCourse(user, course)
                 .map(CourseEnrollment::isAccessible)
                 .orElse(false);
@@ -95,44 +88,10 @@ public class EnrollmentServiceImpl implements EnrollmentService {
         User user = getCurrentUser();
         Course course = courseService.findById(courseId);
 
-        // ── Admin / Instructor: instant free access, no checks ──────────────
-        if (user.getRole() == UserRole.ADMIN || user.getRole() == UserRole.INSTRUCTOR) {
-            if (isEnrolled(user, course)) {
-                return EnrollmentResponse.fromEntity(getEnrollment(user, course));
-            }
-            return EnrollmentResponse.fromEntity(
-                    createEnrollment(user, course, EnrollmentType.FREE, null)
-            );
-        }
-
-        // ── Student duplicate-enroll guard ───────────────────────────────────
+        // Free platform — enrolling is always free and idempotent.
         if (isEnrolled(user, course)) {
-            throw new BadRequestException("You are already enrolled in this course");
+            return EnrollmentResponse.fromEntity(getEnrollment(user, course));
         }
-
-        // ── PLAN course: subscription required ───────────────────────────────
-        if (com.academy.entity.enums.CourseType.PLAN.equals(course.getCourseType())
-                || course.getCourseType() == null) {           // treat NULL as PLAN (legacy)
-            if (!user.hasActiveSubscription()) {
-                throw new ForbiddenException("An active subscription is required to access plan courses. Please subscribe first.");
-            }
-            return EnrollmentResponse.fromEntity(
-                    createEnrollment(user, course, EnrollmentType.SUBSCRIPTION, user.getSubscriptionEndDate())
-            );
-        }
-
-        // ── MASTERCLASS course: purchase required ────────────────────────────
-        if (com.academy.entity.enums.CourseType.MASTERCLASS.equals(course.getCourseType())) {
-            if (course.getRequiresPurchase()) {
-                throw new ForbiddenException("This masterclass requires individual purchase. Please buy it first.");
-            }
-            // Free masterclass (price = 0)
-            return EnrollmentResponse.fromEntity(
-                    createEnrollment(user, course, EnrollmentType.FREE, null)
-            );
-        }
-
-        // ── Fallback: free enroll ─────────────────────────────────────────────
         return EnrollmentResponse.fromEntity(
                 createEnrollment(user, course, EnrollmentType.FREE, null)
         );

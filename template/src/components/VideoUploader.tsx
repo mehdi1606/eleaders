@@ -1,5 +1,5 @@
 /**
- * VideoUploader — SARALÖWE Academy
+ * VideoUploader — E-leaders Academy
  *
  * Replaces MuxVideoUploader.  Uploads video files directly to
  *   POST /api/v1/videos/{lessonId}/upload

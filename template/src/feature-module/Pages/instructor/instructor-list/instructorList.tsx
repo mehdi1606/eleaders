@@ -338,7 +338,7 @@ const InstructorList: React.FC = () => {
         position: 'relative', overflow: 'hidden',
       }}>
         {/* Decorative orbs */}
-        <div style={{ position: 'absolute', top: -50, right: -50, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(197,145,44,.18) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -50, right: -50, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,179,66,.18) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: -40, left: '25%', width: 180, height: 180, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24 }}>
@@ -362,7 +362,7 @@ const InstructorList: React.FC = () => {
                 { n: bannedCount,   lbl: t('instructorPages.list.banned') },
               ].map(({ n, lbl }) => (
                 <div key={lbl} style={{
-                  background: 'rgba(255,255,255,.1)', border: '1px solid rgba(197,145,44,.3)',
+                  background: 'rgba(255,255,255,.1)', border: '1px solid rgba(124,179,66,.3)',
                   borderRadius: 10, padding: '10px 20px', textAlign: 'center', minWidth: 90,
                   backdropFilter: 'blur(8px)',
                 }}>
@@ -381,7 +381,7 @@ const InstructorList: React.FC = () => {
               className="instr-search"
               style={{
                 width: '100%', background: 'rgba(255,255,255,.12)',
-                border: '1px solid rgba(197,145,44,.35)', borderRadius: 9,
+                border: '1px solid rgba(124,179,66,.35)', borderRadius: 9,
                 color: '#fff', padding: '10px 14px 10px 38px', fontSize: 14,
                 transition: 'border-color .2s',
               }}

@@ -93,7 +93,7 @@ const Featureinstructor = () => {
           font-family: 'Playfair Display', Georgia, serif;
           font-size: 22px;
           font-weight: 800;
-          color: #C5973E;
+          color: #7CB342;
           line-height: 1;
           margin-bottom: 6px;
         }
@@ -131,8 +131,8 @@ const Featureinstructor = () => {
 
         /* ── RTL overrides ───────────────────────────────────────── */
         [dir="rtl"] .sl-instr-quote {
-          border-left: 1px solid rgba(197,151,62,0.28) !important;
-          border-right: 4px solid #C5973E !important;
+          border-left: 1px solid rgba(124,179,66,0.28) !important;
+          border-right: 4px solid #7CB342 !important;
           border-radius: 12px 0 0 12px !important;
         }
         [dir="rtl"] .sl-instr-medal {
@@ -163,7 +163,7 @@ const Featureinstructor = () => {
                 <div style={{
                   position: 'absolute', inset: -10,
                   borderRadius: '50%',
-                  border: '1.5px solid rgba(197,151,62,0.35)',
+                  border: '1.5px solid rgba(124,179,66,0.35)',
                 }} />
                 {/* Circle */}
                 <div
@@ -171,7 +171,7 @@ const Featureinstructor = () => {
                   style={{
                     borderRadius: '50%',
                     overflow: 'hidden',
-                    border: '5px solid rgba(197,151,62,0.55)',
+                    border: '5px solid rgba(124,179,66,0.55)',
                     boxShadow: '0 0 0 12px rgba(92,18,40,0.6), 0 24px 64px rgba(0,0,0,0.5)',
                     background: '#3a0c1a',
                   }}
@@ -186,7 +186,7 @@ const Featureinstructor = () => {
                 <div className="sl-instr-medal" style={{
                   position: 'absolute', bottom: 16, right: 16,
                   width: 52, height: 52, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 100%)',
+                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
                   border: '3px solid #5C1228',
                   boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -201,7 +201,7 @@ const Featureinstructor = () => {
               <p style={{
                 fontFamily: "'Cinzel','Trajan Pro',Georgia,serif",
                 fontSize: 12, letterSpacing: '0.3em',
-                color: '#C5973E', marginBottom: 10,
+                color: '#7CB342', marginBottom: 10,
                 fontWeight: 600, textTransform: 'uppercase',
               }}>
                 {t('home.instructor.meetTheAuthor', 'Meet The Author')}
@@ -216,7 +216,7 @@ const Featureinstructor = () => {
                 }}
               >
                 <span style={{ color: '#fff' }}>Sara </span>
-                <span style={{ color: '#C5973E' }}>Alöwe</span>
+                <span style={{ color: '#7CB342' }}>Alöwe</span>
               </h2>
 
               <div
@@ -227,7 +227,7 @@ const Featureinstructor = () => {
                 }}
               >
                 <p style={{ margin: '0 0 14px' }}>
-                  {t('home.instructor.bio1', 'Sara Alöwe is a cake designer and passionate instructor, known for her attention to detail and artistic approach to pastry. After many requests from her students, she compiled her expertise into a three-volume collection featuring 30 innovative cake recipes for modern cake design.')}
+                  {t('home.instructor.bio1', 'Sara Alöwe is a formationer and passionate instructor, known for her attention to detail and artistic approach to pastry. After many requests from her students, she compiled her expertise into a three-volume collection featuring 30 innovative cake recipes for modern formation.')}
                 </p>
                 <p style={{ margin: 0 }}>
                   {t('home.instructor.bio2', 'Cupcake Evolution – 10 Innovative Cake Recipes is the first volume in this series, dedicated to stability, creativity, and excellence in contemporary pastry.')}
@@ -241,14 +241,14 @@ const Featureinstructor = () => {
                     key={i}
                     style={{
                       background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(197,151,62,0.22)',
+                      border: '1px solid rgba(124,179,66,0.22)',
                       borderRadius: 14,
                       padding: '16px 8px',
                       textAlign: 'center',
                       backdropFilter: 'blur(6px)',
                     }}
                   >
-                    <i className={s.icon} style={{ fontSize: 20, color: '#C5973E', display: 'block', marginBottom: 8 }} />
+                    <i className={s.icon} style={{ fontSize: 20, color: '#7CB342', display: 'block', marginBottom: 8 }} />
                     <div className="sl-instr-stat-val">{s.value}</div>
                     <div style={{
                       color: 'rgba(255,235,240,0.7)',
@@ -264,8 +264,8 @@ const Featureinstructor = () => {
               {/* Quote */}
               <div className="sl-instr-quote" style={{
                 background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(197,151,62,0.28)',
-                borderLeft: '4px solid #C5973E',
+                border: '1px solid rgba(124,179,66,0.28)',
+                borderLeft: '4px solid #7CB342',
                 borderRadius: '0 12px 12px 0',
                 padding: '20px 24px',
                 backdropFilter: 'blur(8px)',
@@ -279,10 +279,10 @@ const Featureinstructor = () => {
                   {t('home.instructor.quote', '"Alchemy is not magic… it\'s the science of natural ingredients, carefully balanced to create stability and beauty in cakes."')}
                 </p>
                 <p style={{
-                  color: '#C5973E', fontSize: 13,
+                  color: '#7CB342', fontSize: 13,
                   fontWeight: 600, margin: 0, letterSpacing: '0.04em',
                 }}>
-                  {t('home.instructor.quoteAuthor', '— Saralöwe')}
+                  {t('home.instructor.quoteAuthor', '— E-leaders')}
                 </p>
               </div>
             </div>

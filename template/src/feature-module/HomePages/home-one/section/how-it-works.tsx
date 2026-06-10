@@ -30,7 +30,7 @@ const Howitworks = () => {
             num: '04',
             icon: 'isax isax-medal-star',
             title: t('home.howItWorks.step4.title', 'Earn Your Certificate'),
-            text: t('home.howItWorks.step4.text', 'Complete all modules and assessments to receive your industry-recognised SARALÖWE Academy certificate.'),
+            text: t('home.howItWorks.step4.text', 'Complete all modules and assessments to receive your industry-recognised E-leaders Academy certificate.'),
         },
     ]
     return (
@@ -80,7 +80,7 @@ const Howitworks = () => {
                             </div>
                             <h2 className="light" style={{ marginTop: '0.5rem' }}>{t('home.howItWorks.title', 'From Curious to Couture')}</h2>
                             <p className="light">
-                                {t('home.howItWorks.subtitle', 'Four simple steps stand between you and a world-class cake design education.')}
+                                {t('home.howItWorks.subtitle', 'Four simple steps stand between you and a world-class la formation.')}
                             </p>
                         </div>
 
@@ -97,15 +97,15 @@ const Howitworks = () => {
                                         gap: '1.25rem',
                                         paddingBottom: i < steps.length - 1 ? '1.75rem' : 0,
                                         marginBottom: i < steps.length - 1 ? '1.75rem' : 0,
-                                        borderBottom: i < steps.length - 1 ? '1px solid rgba(197,145,44,0.12)' : 'none',
+                                        borderBottom: i < steps.length - 1 ? '1px solid rgba(124,179,66,0.12)' : 'none',
                                     }}
                                 >
                                     {/* Step number circle */}
                                     <div style={{
                                         width: 52, height: 52, flexShrink: 0,
                                         borderRadius: '50%',
-                                        background: 'rgba(197,145,44,0.12)',
-                                        border: '1px solid rgba(197,145,44,0.35)',
+                                        background: 'rgba(124,179,66,0.12)',
+                                        border: '1px solid rgba(124,179,66,0.35)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         flexDirection: 'column',
                                     }}>
@@ -186,7 +186,7 @@ const Howitworks = () => {
                             {/* Primary: storefront */}
                             <img
                                 src={`${process.env.PUBLIC_URL}/assets/img/Mockups/003.jpg`}
-                                alt={t('home.howItWorks.imageAlt', 'SARALÖWE Academy — Couture Pastry')}
+                                alt={t('home.howItWorks.imageAlt', 'E-leaders Academy — formation de haut niveau')}
                                 style={{
                                     width: '100%',
                                     display: 'block',
@@ -209,7 +209,7 @@ const Howitworks = () => {
                                     width: 130,
                                     borderRadius: '50%',
                                     overflow: 'hidden',
-                                    border: '3px solid rgba(197,145,44,0.35)',
+                                    border: '3px solid rgba(124,179,66,0.35)',
                                     boxShadow: '0 8px 28px rgba(74,20,37,0.5)',
                                     zIndex: 3,
                                 }}

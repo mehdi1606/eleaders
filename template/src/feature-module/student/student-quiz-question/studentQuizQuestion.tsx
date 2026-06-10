@@ -332,9 +332,9 @@ const StudentQuizQuestion = () => {
       <div style={{
         width: 80, height: 80, borderRadius: '50%', margin: '0 auto 20px',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: 'rgba(197,151,62,0.12)', border: '3px solid rgba(197,151,62,0.3)',
+        background: 'rgba(124,179,66,0.12)', border: '3px solid rgba(124,179,66,0.3)',
       }}>
-        <i className="isax isax-warning-2" style={{ fontSize: 40, color: '#C5973E' }} />
+        <i className="isax isax-warning-2" style={{ fontSize: 40, color: '#7CB342' }} />
       </div>
       <h3 style={{ fontSize: 22, fontWeight: 800, color: '#8B2335', marginBottom: 12 }}>Quiz Terminated</h3>
       <p style={{ color: 'var(--lx-text-muted)', fontSize: 14, marginBottom: 6 }}>
@@ -371,21 +371,21 @@ const StudentQuizQuestion = () => {
         label: 'Points Earned',
         value: score,
         icon: 'isax-star',
-        color: passed ? '#2D5F3F' : '#8B2335',
+        color: passed ? '#2F6F8F' : '#8B2335',
         bg: passed ? 'rgba(45,95,63,0.07)' : 'rgba(139,35,53,0.07)',
       },
       {
         label: 'Total Points',
         value: totalPts,
         icon: 'isax-chart',
-        color: '#C5973E',
-        bg: 'rgba(197,151,62,0.08)',
+        color: '#7CB342',
+        bg: 'rgba(124,179,66,0.08)',
       },
       {
         label: 'Your Score',
         value: `${pct}%`,
         icon: 'isax-percentage-square',
-        color: passed ? '#2D5F3F' : '#8B2335',
+        color: passed ? '#2F6F8F' : '#8B2335',
         bg: passed ? 'rgba(45,95,63,0.07)' : 'rgba(139,35,53,0.07)',
       },
     ];
@@ -402,12 +402,12 @@ const StudentQuizQuestion = () => {
           }}>
             <i
               className={`isax ${passed ? 'isax-tick-circle' : 'isax-close-circle'}`}
-              style={{ fontSize: 44, color: passed ? '#2D5F3F' : '#8B2335' }}
+              style={{ fontSize: 44, color: passed ? '#2F6F8F' : '#8B2335' }}
             />
           </div>
           <h3 style={{
             fontSize: 26, fontWeight: 800, margin: '0 0 8px',
-            color: passed ? '#2D5F3F' : '#8B2335',
+            color: passed ? '#2F6F8F' : '#8B2335',
           }}>
             {passed ? '🎉 You Passed!' : 'Not Passed'}
           </h3>
@@ -458,7 +458,7 @@ const StudentQuizQuestion = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
             <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--lx-text)' }}>Your Score</span>
             <span style={{ fontSize: 13, color: 'var(--lx-text-muted)' }}>
-              Passing threshold: <strong style={{ color: passed ? '#2D5F3F' : '#8B2335' }}>{quiz.passingScore}%</strong>
+              Passing threshold: <strong style={{ color: passed ? '#2F6F8F' : '#8B2335' }}>{quiz.passingScore}%</strong>
             </span>
           </div>
           {/* Track */}
@@ -478,8 +478,8 @@ const StudentQuizQuestion = () => {
               height: '100%', borderRadius: 7,
               width: `${Math.min(pct, 100)}%`,
               background: passed
-                ? 'linear-gradient(90deg,#2D5F3F,#4CAF50)'
-                : 'linear-gradient(90deg,#8B2335,#C5973E)',
+                ? 'linear-gradient(90deg,#2F6F8F,#4CAF50)'
+                : 'linear-gradient(90deg,#8B2335,#7CB342)',
               transition: 'width 0.6s ease',
               position: 'relative', zIndex: 1,
             }} />
@@ -488,7 +488,7 @@ const StudentQuizQuestion = () => {
             <span style={{ fontSize: 12, color: 'var(--lx-text-muted)' }}>0%</span>
             <span style={{
               fontSize: 13, fontWeight: 700,
-              color: passed ? '#2D5F3F' : '#8B2335',
+              color: passed ? '#2F6F8F' : '#8B2335',
             }}>
               {pct}%
             </span>

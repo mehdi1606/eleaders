@@ -1,5 +1,5 @@
 /**
- * SARALÖWE Academy — Secure Course Checkout
+ * E-leaders Academy — Secure Course Checkout
  *
  * Replaced the fake payment simulation with real CMI Chaabi gateway.
  *
@@ -23,9 +23,9 @@ import PaymentBadges from '../../common/PaymentBadges';
 import { paymentService } from '../../../services/api/payment.service';
 
 /* ── Design tokens ── */
-const GOLD   = '#C5973E';
-const GOLD_L = '#DEBB6B';
-const BURG   = '#651C32';
+const GOLD   = '#7CB342';
+const GOLD_L = '#A5D26B';
+const BURG   = '#4E7D2C';
 const BURG_D = '#8B2335';
 const IVORY  = '#F7F4EE';
 const DARK   = '#1A1614';
@@ -322,7 +322,7 @@ const CourseCheckout = () => {
                         {items.length > 1 && (
                           <div style={{
                             marginTop: 10, padding: '8px 12px',
-                            background: `rgba(197,151,62,0.08)`, borderRadius: 8,
+                            background: `rgba(124,179,66,0.08)`, borderRadius: 8,
                             fontSize: 12, color: '#8B6914',
                             display: 'flex', alignItems: 'center', gap: 6,
                           }}>
@@ -445,7 +445,7 @@ const CourseCheckout = () => {
                         color: '#fff', border: 'none',
                         borderRadius: 14, cursor: processing ? 'not-allowed' : 'pointer',
                         fontSize: 15, fontWeight: 700,
-                        boxShadow: processing ? 'none' : `0 6px 20px rgba(101,28,50,0.35)`,
+                        boxShadow: processing ? 'none' : `0 6px 20px rgba(24,24,24,0.35)`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
                         transition: 'all .2s',
                         letterSpacing: 0.4,
@@ -473,9 +473,9 @@ const CourseCheckout = () => {
                     {/* Terms note */}
                     <p style={{ margin: '12px 0 0', fontSize: 11, color: '#aaa', textAlign: 'center', lineHeight: 1.5 }}>
                       {t('courseCheckout.byCompleting', 'By completing your purchase, you agree to our')}{' '}
-                      <Link to="/terms" style={{ color: GOLD }}>{t('courseCheckout.termsOfService', 'Terms of Service')}</Link>{' '}
+                      <Link to={route.termsConditions} style={{ color: GOLD }}>{t('courseCheckout.termsOfService', 'Terms of Service')}</Link>{' '}
                       {t('courseCheckout.and', 'and')}{' '}
-                      <Link to="/privacy" style={{ color: GOLD }}>{t('courseCheckout.privacyPolicy', 'Privacy Policy')}</Link>.
+                      <Link to={route.privacyPolicy} style={{ color: GOLD }}>{t('courseCheckout.privacyPolicy', 'Privacy Policy')}</Link>.
                     </p>
                   </div>
                 </div>

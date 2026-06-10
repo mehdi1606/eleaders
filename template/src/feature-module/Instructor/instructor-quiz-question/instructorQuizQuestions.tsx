@@ -83,7 +83,7 @@ const InstructorQuizQuestions: React.FC = () => {
                   <i className="isax isax-message-question" style={{ color: 'var(--lx-primary)' }} /> 25 {t('instructor.quiz.questions', 'Questions')}
                 </span>
                 <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  <i className="isax isax-clock" style={{ color: '#C5973E' }} /> 30 {t('instructor.quiz.minutes', 'Minutes')}
+                  <i className="isax isax-clock" style={{ color: '#7CB342' }} /> 30 {t('instructor.quiz.minutes', 'Minutes')}
                 </span>
               </div>
             </div>
@@ -153,15 +153,15 @@ const InstructorQuizQuestions: React.FC = () => {
                   >
                     <div style={{
                       width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
-                      border: `2px solid ${choice.isCorrect ? '#2D5F3F' : 'rgba(107, 29, 42, 0.2)'}`,
+                      border: `2px solid ${choice.isCorrect ? '#2F6F8F' : 'rgba(107, 29, 42, 0.2)'}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
                       {choice.isCorrect && (
-                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2D5F3F' }} />
+                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#2F6F8F' }} />
                       )}
                     </div>
                     <span style={{
-                      fontSize: 14, color: choice.isCorrect ? '#2D5F3F' : 'var(--lx-text-mid)',
+                      fontSize: 14, color: choice.isCorrect ? '#2F6F8F' : 'var(--lx-text-mid)',
                       fontWeight: choice.isCorrect ? 600 : 400,
                     }}>
                       {choice.text}
@@ -231,14 +231,14 @@ const InstructorQuizQuestions: React.FC = () => {
                       onClick={() => toggleCorrect(idx)}
                       style={{
                         background: 'none', border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 500,
-                        color: choice.isCorrect ? '#2D5F3F' : 'var(--lx-text-muted)',
+                        color: choice.isCorrect ? '#2F6F8F' : 'var(--lx-text-muted)',
                         display: 'flex', alignItems: 'center', gap: 4,
                       }}
                     >
                       <div style={{
                         width: 14, height: 14, borderRadius: 3,
-                        border: `1.5px solid ${choice.isCorrect ? '#2D5F3F' : 'rgba(107, 29, 42, 0.2)'}`,
-                        background: choice.isCorrect ? '#2D5F3F' : 'transparent',
+                        border: `1.5px solid ${choice.isCorrect ? '#2F6F8F' : 'rgba(107, 29, 42, 0.2)'}`,
+                        background: choice.isCorrect ? '#2F6F8F' : 'transparent',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                       }}>
                         {choice.isCorrect && <span style={{ color: '#fff', fontSize: 10, lineHeight: 1 }}>✓</span>}

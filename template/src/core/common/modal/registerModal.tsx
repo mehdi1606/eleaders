@@ -102,40 +102,10 @@ const RegisterModal = () => {
       return;
     }
 
-    try {
-      await dispatch(
-        register({
-          fullName: formData.fullName,
-          email: formData.email,
-          password: formData.password,
-          phone: formData.phone || undefined,
-        })
-      ).unwrap();
-
-      // Close modal
-      closeModal();
-
-      // Reset form
-      setFormData({
-        fullName: '',
-        email: '',
-        phone: '',
-        password: '',
-        confirmPassword: '',
-        agreeToTerms: false,
-      });
-
-      // Show success message and redirect to login page
-      message.success('Registration successful! Please check your email to verify your account.');
-      navigate(routes.login, {
-        state: {
-          registrationSuccess: true,
-          email: formData.email
-        }
-      });
-    } catch {
-      // Error is handled by Redux
-    }
+    // Registration now requires date of birth + prefecture, which don't fit this
+    // quick modal — send the user to the full registration page (email prefilled).
+    closeModal();
+    navigate(routes.register, { state: { email: formData.email } });
   };
 
   return (

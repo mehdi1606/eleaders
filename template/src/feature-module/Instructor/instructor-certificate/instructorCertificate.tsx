@@ -110,10 +110,10 @@ const InstructorCertificate = () => {
       {/* ── Info banner ────────────────────────────────────────────────────── */}
       <div style={{
         padding: '14px 18px', borderRadius: 'var(--lx-radius)',
-        background: 'rgba(197, 151, 62, 0.06)', border: '1px solid rgba(197, 151, 62, 0.18)',
+        background: 'rgba(124, 179, 66, 0.06)', border: '1px solid rgba(124, 179, 66, 0.18)',
         marginBottom: 20, display: 'flex', alignItems: 'flex-start', gap: 10,
       }}>
-        <i className="isax isax-medal-star" style={{ color: '#C5973E', fontSize: 20, marginTop: 1, flexShrink: 0 }} />
+        <i className="isax isax-medal-star" style={{ color: '#7CB342', fontSize: 20, marginTop: 1, flexShrink: 0 }} />
         <div style={{ fontSize: 13.5, color: 'var(--lx-text-mid)', lineHeight: 1.6 }}>
           <strong style={{ color: 'var(--lx-text)' }}>Automatic generation:</strong> When a student completes 100% of
           your course, a personalized certificate is automatically generated with their name, course name,
@@ -230,7 +230,7 @@ const InstructorCertificate = () => {
                 background: 'rgba(252,248,240,0.8)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <i className="isax isax-medal-star" style={{ fontSize: 22, color: '#C5973E' }} />
+                  <i className="isax isax-medal-star" style={{ fontSize: 22, color: '#7CB342' }} />
                   <h5 style={{ fontWeight: 700, color: '#4B121C', margin: 0, fontSize: 16 }}>Certificate of Completion</h5>
                 </div>
                 <button onClick={() => setSelected(null)} style={{
@@ -255,7 +255,7 @@ const InstructorCertificate = () => {
                   <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                     {[72, 60, 48].map((h, i) => (
                       <div key={i} style={{
-                        width: 10, height: h, background: '#C5973E',
+                        width: 10, height: h, background: '#7CB342',
                         borderRadius: '0 0 4px 4px',
                       }} />
                     ))}
@@ -263,14 +263,14 @@ const InstructorCertificate = () => {
 
                   {/* Academy name */}
                   <div style={{ textAlign: 'center' }}>
-                    <p style={{ color: '#C5973E', fontWeight: 800, fontSize: 13, letterSpacing: 3, margin: 0 }}>SARALOWE</p>
+                    <p style={{ color: '#7CB342', fontWeight: 800, fontSize: 13, letterSpacing: 3, margin: 0 }}>E-leaders</p>
                     <p style={{ color: 'rgba(245,235,200,0.7)', fontSize: 9, letterSpacing: 4, margin: '2px 0 0' }}>ACADEMY</p>
                   </div>
 
                   {/* Medal */}
                   <div style={{
                     width: 60, height: 60, borderRadius: '50%',
-                    background: 'radial-gradient(circle at 35% 35%, #FFE082, #C5973E)',
+                    background: 'radial-gradient(circle at 35% 35%, #FFE082, #7CB342)',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.35)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}>
@@ -288,11 +288,11 @@ const InstructorCertificate = () => {
                   {/* Double border */}
                   <div style={{
                     position: 'absolute', inset: 8,
-                    border: '1.5px solid #C5973E', borderRadius: 6, pointerEvents: 'none',
+                    border: '1.5px solid #7CB342', borderRadius: 6, pointerEvents: 'none',
                   }} />
                   <div style={{
                     position: 'absolute', inset: 13,
-                    border: '0.5px solid rgba(197,151,62,0.35)', borderRadius: 4, pointerEvents: 'none',
+                    border: '0.5px solid rgba(124,179,66,0.35)', borderRadius: 4, pointerEvents: 'none',
                   }} />
 
                   <div style={{ position: 'relative', textAlign: 'center', paddingTop: 8 }}>
@@ -301,7 +301,7 @@ const InstructorCertificate = () => {
                       letterSpacing: 5, margin: 0, textTransform: 'uppercase',
                     }}>CERTIFICATE</p>
                     <p style={{
-                      fontSize: 11, color: '#C5973E', letterSpacing: 4,
+                      fontSize: 11, color: '#7CB342', letterSpacing: 4,
                       textTransform: 'uppercase', margin: '2px 0 16px',
                     }}>OF COMPLETION</p>
 
@@ -311,12 +311,12 @@ const InstructorCertificate = () => {
 
                     <p style={{
                       fontSize: 26, fontWeight: 700, fontStyle: 'italic',
-                      color: '#6B1D2A', margin: '0 0 2px', lineHeight: 1.2,
+                      color: '#4E7D2C', margin: '0 0 2px', lineHeight: 1.2,
                     }}>
                       {selected.studentName}
                     </p>
                     <div style={{
-                      height: 1.5, background: 'linear-gradient(90deg, transparent, #C5973E, transparent)',
+                      height: 1.5, background: 'linear-gradient(90deg, transparent, #7CB342, transparent)',
                       margin: '6px auto 12px', width: '60%',
                     }} />
 
@@ -330,7 +330,7 @@ const InstructorCertificate = () => {
                       {selected.courseTitle}
                     </p>
                     <p style={{ fontSize: 11, color: '#9e7a7a', margin: 0 }}>
-                      Completed on&nbsp;<strong style={{ color: '#6B1D2A' }}>
+                      Completed on&nbsp;<strong style={{ color: '#4E7D2C' }}>
                         {formatDate(selected.completionDate || selected.issuedAt)}
                       </strong>
                     </p>
@@ -346,7 +346,7 @@ const InstructorCertificate = () => {
                       { name: 'Saralowe Academy', role: 'Academy Director' },
                     ].map((sig, i) => (
                       <div key={i} style={{ textAlign: 'center', minWidth: 120 }}>
-                        <div style={{ height: 1, background: '#6B1D2A', marginBottom: 4 }} />
+                        <div style={{ height: 1, background: '#4E7D2C', marginBottom: 4 }} />
                         <p style={{ fontSize: 11, fontWeight: 700, color: '#4B121C', margin: 0 }}>{sig.name}</p>
                         <p style={{ fontSize: 9, color: '#9e7a7a', letterSpacing: 1, margin: 0 }}>{sig.role.toUpperCase()}</p>
                       </div>
@@ -358,7 +358,7 @@ const InstructorCertificate = () => {
                     position: 'relative', textAlign: 'center',
                     fontSize: 9, color: '#b0948a', margin: '10px 0 0', letterSpacing: 1,
                   }}>
-                    Certificate No: <strong style={{ color: '#6B1D2A' }}>{selected.certificateNumber}</strong>
+                    Certificate No: <strong style={{ color: '#4E7D2C' }}>{selected.certificateNumber}</strong>
                   </p>
                 </div>
               </div>

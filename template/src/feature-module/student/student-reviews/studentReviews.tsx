@@ -17,7 +17,7 @@ const renderStars = (rating: number, interactive = false, onSet?: (n: number) =>
         onClick={interactive && onSet ? () => onSet(star) : undefined}
         style={{
           fontSize: interactive ? 20 : 14,
-          color: star <= rating ? '#C5973E' : 'rgba(107, 29, 42, 0.12)',
+          color: star <= rating ? '#7CB342' : 'rgba(107, 29, 42, 0.12)',
           cursor: interactive ? 'pointer' : 'default',
         }}
       />
@@ -161,7 +161,7 @@ const StudentReviews = () => {
                 </span>
                 {review.isVerifiedPurchase && (
                   <span style={{
-                    fontSize: 12, color: '#2D5F3F', background: 'rgba(45, 95, 63, 0.08)',
+                    fontSize: 12, color: '#2F6F8F', background: 'rgba(45, 95, 63, 0.08)',
                     padding: '3px 10px', borderRadius: 20, marginLeft: 6,
                   }}>
                     <i className="fa-solid fa-check-circle me-1" /> Verified

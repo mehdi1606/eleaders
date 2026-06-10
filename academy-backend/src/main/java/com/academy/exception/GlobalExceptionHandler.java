@@ -110,16 +110,6 @@ public class GlobalExceptionHandler {
                 request);
     }
 
-    @ExceptionHandler(PaymentException.class)
-    public ResponseEntity<ApiResponse<Void>> handlePayment(
-            PaymentException ex, HttpServletRequest request) {
-        log.error("Payment error [{}]: {}", request.getRequestURI(), ex.getMessage());
-        return build(HttpStatus.PAYMENT_REQUIRED,
-                ex.getMessage(),
-                ErrorCode.PAYMENT_FAILED,
-                request);
-    }
-
     @ExceptionHandler(RateLimitException.class)
     public ResponseEntity<ApiResponse<Void>> handleRateLimit(
             RateLimitException ex, HttpServletRequest request) {

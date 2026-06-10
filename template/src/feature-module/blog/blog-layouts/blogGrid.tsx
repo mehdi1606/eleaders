@@ -24,11 +24,11 @@ function timeAgo(dateStr: string, lang: string): string {
 
 // Gold-tone brand palette for post types
 const TYPE_COLORS: Record<PostType, { bg: string; text: string }> = {
-  DISCUSSION:   { bg: 'rgba(101,28,50,0.08)',   text: 'var(--sl-burgundy)' },
+  DISCUSSION:   { bg: 'rgba(24,24,24,0.08)',   text: 'var(--sl-burgundy)' },
   QUESTION:     { bg: 'rgba(29,60,52,0.10)',     text: 'var(--sl-forest)'  },
-  ANNOUNCEMENT: { bg: 'rgba(197,145,44,0.12)',   text: 'var(--sl-gold)'    },
-  SHOWCASE:     { bg: 'rgba(101,28,50,0.06)',    text: 'var(--sl-crimson)' },
-  CHALLENGE:    { bg: 'rgba(78,20,32,0.10)',     text: 'var(--sl-burgundy)' },
+  ANNOUNCEMENT: { bg: 'rgba(124,179,66,0.12)',   text: 'var(--sl-gold)'    },
+  SHOWCASE:     { bg: 'rgba(24,24,24,0.06)',    text: 'var(--sl-crimson)' },
+  CHALLENGE:    { bg: 'rgba(24,24,24,0.10)',     text: 'var(--sl-burgundy)' },
 };
 
 const ALL_TYPES: PostType[] = ['DISCUSSION', 'QUESTION', 'ANNOUNCEMENT', 'SHOWCASE', 'CHALLENGE'];
@@ -55,11 +55,11 @@ const PostModal: React.FC<{
   const textRef = useRef<HTMLTextAreaElement>(null);
 
   const TYPE_COLORS: Record<PostType, { bg: string; text: string }> = {
-    DISCUSSION:   { bg: 'rgba(101,28,50,0.08)', text: 'var(--sl-burgundy)' },
+    DISCUSSION:   { bg: 'rgba(24,24,24,0.08)', text: 'var(--sl-burgundy)' },
     QUESTION:     { bg: 'rgba(29,60,52,0.10)',  text: 'var(--sl-forest)'  },
-    ANNOUNCEMENT: { bg: 'rgba(197,145,44,0.12)', text: 'var(--sl-gold)'   },
-    SHOWCASE:     { bg: 'rgba(101,28,50,0.06)',  text: 'var(--sl-crimson)' },
-    CHALLENGE:    { bg: 'rgba(78,20,32,0.10)',   text: 'var(--sl-burgundy)' },
+    ANNOUNCEMENT: { bg: 'rgba(124,179,66,0.12)', text: 'var(--sl-gold)'   },
+    SHOWCASE:     { bg: 'rgba(24,24,24,0.06)',  text: 'var(--sl-crimson)' },
+    CHALLENGE:    { bg: 'rgba(24,24,24,0.10)',   text: 'var(--sl-burgundy)' },
   };
   const TYPE_LABELS: Record<PostType, string> = {
     DISCUSSION:   t('community.type.DISCUSSION'),
@@ -163,26 +163,26 @@ const PostModal: React.FC<{
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div style={{
-        background: 'var(--sl-ivory, #F2EFE8)',
+        background: 'var(--sl-ivory, #F5F6F8)',
         width: '100%', maxWidth: 780,
         maxHeight: '92vh',
         display: 'flex', flexDirection: 'column',
         boxShadow: '0 40px 100px rgba(30,5,15,0.45)',
-        border: '1px solid rgba(197,145,44,0.2)',
+        border: '1px solid rgba(124,179,66,0.2)',
         animation: 'slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1)',
         overflowY: 'auto',
       }}>
         {/* ── Gold top bar ── */}
         <div style={{
           height: 3, flexShrink: 0,
-          background: 'linear-gradient(90deg, transparent 0%, #C5912C 30%, #DEBB6B 50%, #C5912C 70%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, #7CB342 30%, #A5D26B 50%, #7CB342 70%, transparent 100%)',
         }} />
 
         {/* ── Header ── */}
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '1.25rem 1.75rem 1rem',
-          borderBottom: '1px solid rgba(197,145,44,0.12)',
+          borderBottom: '1px solid rgba(124,179,66,0.12)',
           flexShrink: 0,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -198,7 +198,7 @@ const PostModal: React.FC<{
             )}
             {post?.isPinned && (
               <span style={{
-                background: 'rgba(197,145,44,0.12)', color: 'var(--sl-gold)',
+                background: 'rgba(124,179,66,0.12)', color: 'var(--sl-gold)',
                 fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em',
                 textTransform: 'uppercase', padding: '0.3rem 0.8rem',
                 fontFamily: 'var(--sl-font-body)',
@@ -212,13 +212,13 @@ const PostModal: React.FC<{
           <button
             onClick={onClose}
             style={{
-              background: 'rgba(101,28,50,0.06)', border: '1px solid rgba(101,28,50,0.15)',
+              background: 'rgba(24,24,24,0.06)', border: '1px solid rgba(24,24,24,0.15)',
               width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', color: 'rgba(101,28,50,0.6)', fontSize: 16, flexShrink: 0,
+              cursor: 'pointer', color: 'rgba(24,24,24,0.6)', fontSize: 16, flexShrink: 0,
               transition: 'all 0.2s',
             }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(101,28,50,0.12)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(101,28,50,0.06)'; }}
+            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(24,24,24,0.12)'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(24,24,24,0.06)'; }}
           >
             <i className="isax isax-close-circle" />
           </button>
@@ -230,7 +230,7 @@ const PostModal: React.FC<{
             <Spin size="large" />
           </div>
         ) : !post ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: 'rgba(101,28,50,0.5)', fontFamily: 'var(--sl-font-body)' }}>
+          <div style={{ padding: '3rem', textAlign: 'center', color: 'rgba(24,24,24,0.5)', fontFamily: 'var(--sl-font-body)' }}>
             {t('community.noPost')}
           </div>
         ) : (
@@ -258,7 +258,7 @@ const PostModal: React.FC<{
                 <p style={{ margin: 0, fontFamily: 'var(--sl-font-body)', fontWeight: 600, fontSize: '0.85rem', color: 'var(--sl-burgundy)' }}>
                   {post.userName}
                 </p>
-                <p style={{ margin: 0, fontFamily: 'var(--sl-font-body)', fontSize: '0.72rem', color: 'rgba(101,28,50,0.5)' }}>
+                <p style={{ margin: 0, fontFamily: 'var(--sl-font-body)', fontSize: '0.72rem', color: 'rgba(24,24,24,0.5)' }}>
                   {formatDate(post.createdAt)}
                   {post.isEdited && <span style={{ marginLeft: 6, fontSize: '0.65rem' }}>· {t('community.edited')}</span>}
                 </p>
@@ -273,7 +273,7 @@ const PostModal: React.FC<{
                   position: 'relative', overflow: 'hidden',
                   borderRadius: 0, maxHeight: 380,
                   background: '#000',
-                  border: '1px solid rgba(197,145,44,0.15)',
+                  border: '1px solid rgba(124,179,66,0.15)',
                 }}>
                   <img
                     src={getFileUrl(images[activeImg]) ?? images[activeImg]}
@@ -317,7 +317,7 @@ const PostModal: React.FC<{
                         onClick={() => setActiveImg(i)}
                         style={{
                           width: 52, height: 52, cursor: 'pointer',
-                          border: activeImg === i ? '2px solid #C5912C' : '2px solid transparent',
+                          border: activeImg === i ? '2px solid #7CB342' : '2px solid transparent',
                           overflow: 'hidden', flexShrink: 0,
                           opacity: activeImg === i ? 1 : 0.65,
                           transition: 'all 0.2s',
@@ -349,8 +349,8 @@ const PostModal: React.FC<{
             {/* Stats + like button */}
             <div style={{
               display: 'flex', alignItems: 'center', gap: 16,
-              padding: '1rem 0', borderTop: '1px solid rgba(197,145,44,0.12)',
-              borderBottom: '1px solid rgba(197,145,44,0.12)',
+              padding: '1rem 0', borderTop: '1px solid rgba(124,179,66,0.12)',
+              borderBottom: '1px solid rgba(124,179,66,0.12)',
               marginBottom: '1.75rem', flexWrap: 'wrap',
             }}>
               <button
@@ -358,20 +358,20 @@ const PostModal: React.FC<{
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   background: post.isLikedByCurrentUser ? 'rgba(180,30,50,0.08)' : 'transparent',
-                  border: post.isLikedByCurrentUser ? '1px solid rgba(180,30,50,0.25)' : '1px solid rgba(101,28,50,0.15)',
+                  border: post.isLikedByCurrentUser ? '1px solid rgba(180,30,50,0.25)' : '1px solid rgba(24,24,24,0.15)',
                   padding: '6px 14px', cursor: isAuthenticated ? 'pointer' : 'default',
                   fontFamily: 'var(--sl-font-body)', fontSize: '0.78rem', fontWeight: 600,
-                  color: post.isLikedByCurrentUser ? '#B41E32' : 'rgba(101,28,50,0.6)',
+                  color: post.isLikedByCurrentUser ? '#B41E32' : 'rgba(24,24,24,0.6)',
                   transition: 'all 0.2s',
                 }}
               >
                 <i className={post.isLikedByCurrentUser ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
                 {post.likesCount} {t('community.like')}
               </button>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--sl-font-body)', fontSize: '0.78rem', color: 'rgba(101,28,50,0.5)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--sl-font-body)', fontSize: '0.78rem', color: 'rgba(24,24,24,0.5)' }}>
                 <i className="isax isax-message-2" /> {post.commentsCount} {t('community.reply')}
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--sl-font-body)', fontSize: '0.78rem', color: 'rgba(101,28,50,0.5)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'var(--sl-font-body)', fontSize: '0.78rem', color: 'rgba(24,24,24,0.5)' }}>
                 <i className="isax isax-eye" /> {post.viewsCount}
               </span>
             </div>
@@ -379,7 +379,7 @@ const PostModal: React.FC<{
             {/* ── Add comment ── */}
             {isAuthenticated && (
               <div style={{ marginBottom: '1.75rem' }}>
-                <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.55)', marginBottom: 8 }}>
+                <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.55)', marginBottom: 8 }}>
                   {t('community.addComment')}
                 </p>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -399,7 +399,7 @@ const PostModal: React.FC<{
                       onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitComment(); } }}
                       style={{
                         width: '100%', padding: '10px 14px', resize: 'none',
-                        border: '1px solid rgba(101,28,50,0.18)',
+                        border: '1px solid rgba(24,24,24,0.18)',
                         background: '#fff', outline: 'none',
                         fontFamily: 'var(--sl-font-body)', fontSize: '0.85rem',
                         color: 'var(--sl-burgundy)', lineHeight: 1.5,
@@ -421,14 +421,14 @@ const PostModal: React.FC<{
 
             {/* ── Comments list ── */}
             <div>
-              <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.55)', marginBottom: '1rem' }}>
+              <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.55)', marginBottom: '1rem' }}>
                 {t('community.reply')} · {post.commentsCount}
               </p>
 
               {cmtLoading && cmtPage === 0 ? (
                 <div style={{ display: 'flex', justifyContent: 'center', padding: '2rem' }}><Spin /></div>
               ) : comments.length === 0 ? (
-                <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.85rem', color: 'rgba(101,28,50,0.4)', textAlign: 'center', padding: '1.5rem 0' }}>
+                <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.85rem', color: 'rgba(24,24,24,0.4)', textAlign: 'center', padding: '1.5rem 0' }}>
                   {t('community.noCommentsYet')}
                 </p>
               ) : (
@@ -439,7 +439,7 @@ const PostModal: React.FC<{
                       <div key={c.id} style={{
                         display: 'flex', gap: 10,
                         padding: '1rem',
-                        background: '#fff', border: '1px solid rgba(197,145,44,0.1)',
+                        background: '#fff', border: '1px solid rgba(124,179,66,0.1)',
                       }}>
                         <BadgeAvatar
                           avatarUrl={cAvatar ?? undefined}
@@ -453,7 +453,7 @@ const PostModal: React.FC<{
                               {c.userName}
                             </span>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                              <span style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.65rem', color: 'rgba(101,28,50,0.4)' }}>
+                              <span style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.65rem', color: 'rgba(24,24,24,0.4)' }}>
                                 {timeAgo(c.createdAt, i18n.language)}
                               </span>
                               <button
@@ -462,7 +462,7 @@ const PostModal: React.FC<{
                                   background: 'none', border: 'none', padding: 0, cursor: 'pointer',
                                   display: 'flex', alignItems: 'center', gap: 4,
                                   fontFamily: 'var(--sl-font-body)', fontSize: '0.7rem',
-                                  color: c.isLikedByCurrentUser ? '#B41E32' : 'rgba(101,28,50,0.45)',
+                                  color: c.isLikedByCurrentUser ? '#B41E32' : 'rgba(24,24,24,0.45)',
                                 }}
                               >
                                 <i className={c.isLikedByCurrentUser ? 'fa-solid fa-heart' : 'fa-regular fa-heart'} />
@@ -487,7 +487,7 @@ const PostModal: React.FC<{
                     onClick={loadMoreComments}
                     disabled={cmtLoading}
                     style={{
-                      background: 'transparent', border: '1px solid rgba(197,145,44,0.3)',
+                      background: 'transparent', border: '1px solid rgba(124,179,66,0.3)',
                       padding: '8px 24px', cursor: 'pointer', fontFamily: 'var(--sl-font-body)',
                       fontSize: '0.72rem', color: '#9A6F1A',
                     }}
@@ -569,7 +569,7 @@ const PostCard: React.FC<{
           </span>
           {post.isPinned && (
             <span style={{
-              background: 'rgba(197,145,44,0.12)', color: 'var(--sl-gold)',
+              background: 'rgba(124,179,66,0.12)', color: 'var(--sl-gold)',
               fontFamily: 'var(--sl-font-body)',
               fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em',
               textTransform: 'uppercase', padding: '0.28rem 0.75rem',
@@ -909,9 +909,9 @@ const BlogGrid = () => {
                   padding: '6px 18px',
                   fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem',
                   fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase',
-                  border: !activeType ? '1px solid var(--sl-gold)' : '1px solid rgba(101,28,50,0.15)',
+                  border: !activeType ? '1px solid var(--sl-gold)' : '1px solid rgba(24,24,24,0.15)',
                   background: !activeType ? 'var(--sl-burgundy)' : 'transparent',
-                  color: !activeType ? 'var(--sl-gold)' : 'rgba(101,28,50,0.6)',
+                  color: !activeType ? 'var(--sl-gold)' : 'rgba(24,24,24,0.6)',
                   cursor: 'pointer', transition: 'all 0.2s',
                 }}
               >
@@ -925,9 +925,9 @@ const BlogGrid = () => {
                     padding: '6px 18px',
                     fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem',
                     fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase',
-                    border: activeType === btype ? '1px solid var(--sl-gold)' : '1px solid rgba(101,28,50,0.15)',
+                    border: activeType === btype ? '1px solid var(--sl-gold)' : '1px solid rgba(24,24,24,0.15)',
                     background: activeType === btype ? 'var(--sl-burgundy)' : 'transparent',
-                    color: activeType === btype ? 'var(--sl-gold)' : 'rgba(101,28,50,0.6)',
+                    color: activeType === btype ? 'var(--sl-gold)' : 'rgba(24,24,24,0.6)',
                     cursor: 'pointer', transition: 'all 0.2s',
                   }}
                 >
@@ -1041,7 +1041,7 @@ const BlogGrid = () => {
             style={{
               background: '#fff', borderRadius: 20,
               maxWidth: 420, width: '100%',
-              boxShadow: '0 24px 80px rgba(78,20,32,0.25)',
+              boxShadow: '0 24px 80px rgba(24,24,24,0.25)',
               overflow: 'hidden',
               animation: 'fadeInDown 0.25s ease',
             }}
@@ -1049,7 +1049,7 @@ const BlogGrid = () => {
           >
             {/* Burgundy header */}
             <div style={{
-              background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
+              background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
               padding: '28px 28px 24px', textAlign: 'center', position: 'relative',
             }}>
               <button
@@ -1067,16 +1067,16 @@ const BlogGrid = () => {
 
               <div style={{
                 width: 64, height: 64, borderRadius: '50%', margin: '0 auto 16px',
-                background: 'rgba(197,145,44,0.15)',
-                border: '2px solid rgba(197,145,44,0.35)',
+                background: 'rgba(124,179,66,0.15)',
+                border: '2px solid rgba(124,179,66,0.35)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <i className="isax isax-lock-1" style={{ fontSize: 28, color: '#C5912C' }} />
+                <i className="isax isax-lock-1" style={{ fontSize: 28, color: '#7CB342' }} />
               </div>
 
               <div style={{
                 fontFamily: '"Pinyon Script", cursive',
-                fontSize: '1.2rem', color: 'rgba(197,145,44,0.8)', marginBottom: 6,
+                fontSize: '1.2rem', color: 'rgba(124,179,66,0.8)', marginBottom: 6,
               }}>
                 {t('community.membersOnly')}
               </div>
@@ -1118,11 +1118,11 @@ const BlogGrid = () => {
                 onClick={() => { setShowUpgradePrompt(false); navigate(route.pricingPlan); }}
                 style={{
                   width: '100%', padding: '13px',
-                  background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 50%, #C5912C 100%)',
-                  color: '#4E1420', border: 'none', borderRadius: 12,
+                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                  color: '#181818', border: 'none', borderRadius: 12,
                   fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                  boxShadow: '0 4px 16px rgba(197,145,44,0.35)',
+                  boxShadow: '0 4px 16px rgba(124,179,66,0.35)',
                   marginBottom: 10,
                 }}
               >
@@ -1156,8 +1156,8 @@ const BlogGrid = () => {
           onClick={e => { if (e.target === e.currentTarget) setShowCreate(false); }}
         >
           <div style={{
-            background: 'var(--sl-ivory, #F2EFE8)',
-            border: '1px solid rgba(197,145,44,0.25)',
+            background: 'var(--sl-ivory, #F5F6F8)',
+            border: '1px solid rgba(124,179,66,0.25)',
             borderRadius: 0,
             padding: '2.5rem',
             width: '100%', maxWidth: 560,
@@ -1176,10 +1176,10 @@ const BlogGrid = () => {
               <button
                 onClick={() => setShowCreate(false)}
                 style={{
-                  background: 'none', border: '1px solid rgba(101,28,50,0.15)',
+                  background: 'none', border: '1px solid rgba(24,24,24,0.15)',
                   width: 32, height: 32, cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: 'rgba(101,28,50,0.5)', fontSize: 16, transition: 'all 0.2s',
+                  color: 'rgba(24,24,24,0.5)', fontSize: 16, transition: 'all 0.2s',
                 }}
               >
                 <i className="isax isax-close-circle" />
@@ -1188,7 +1188,7 @@ const BlogGrid = () => {
 
             {/* Post type */}
             <div style={{ marginBottom: '1.25rem' }}>
-              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.6)', display: 'block', marginBottom: 8 }}>
+              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.6)', display: 'block', marginBottom: 8 }}>
                 {t('community.typeLabel')}
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -1201,9 +1201,9 @@ const BlogGrid = () => {
                       style={{
                         padding: '5px 14px', fontSize: '0.65rem', fontWeight: 600,
                         fontFamily: 'var(--sl-font-body)', letterSpacing: '0.12em', textTransform: 'uppercase',
-                        border: newType === btype ? `1px solid ${tc}` : '1px solid rgba(101,28,50,0.15)',
+                        border: newType === btype ? `1px solid ${tc}` : '1px solid rgba(24,24,24,0.15)',
                         background: newType === btype ? bg : 'transparent',
-                        color: newType === btype ? tc : 'rgba(101,28,50,0.5)',
+                        color: newType === btype ? tc : 'rgba(24,24,24,0.5)',
                         cursor: 'pointer', transition: 'all 0.15s',
                       }}
                     >
@@ -1216,7 +1216,7 @@ const BlogGrid = () => {
 
             {/* Title */}
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.6)', display: 'block', marginBottom: 6 }}>
+              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.6)', display: 'block', marginBottom: 6 }}>
                 {t('community.titleLabel')} *
               </label>
               <input
@@ -1227,7 +1227,7 @@ const BlogGrid = () => {
                 maxLength={200}
                 style={{
                   width: '100%', padding: '10px 14px',
-                  border: '1px solid rgba(101,28,50,0.18)',
+                  border: '1px solid rgba(24,24,24,0.18)',
                   background: '#fff', outline: 'none',
                   fontFamily: 'var(--sl-font-body)', fontSize: '0.9rem',
                   color: 'var(--sl-burgundy)',
@@ -1238,7 +1238,7 @@ const BlogGrid = () => {
 
             {/* Content */}
             <div style={{ marginBottom: '1rem' }}>
-              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.6)', display: 'block', marginBottom: 6 }}>
+              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.6)', display: 'block', marginBottom: 6 }}>
                 {t('community.contentLabel')} *
               </label>
               <textarea
@@ -1248,7 +1248,7 @@ const BlogGrid = () => {
                 onChange={e => setNewContent(e.target.value)}
                 style={{
                   width: '100%', padding: '10px 14px',
-                  border: '1px solid rgba(101,28,50,0.18)',
+                  border: '1px solid rgba(24,24,24,0.18)',
                   background: '#fff', outline: 'none', resize: 'vertical',
                   fontFamily: 'var(--sl-font-body)', fontSize: '0.88rem',
                   color: 'var(--sl-burgundy)', lineHeight: 1.6,
@@ -1259,13 +1259,13 @@ const BlogGrid = () => {
 
             {/* Image upload */}
             <div style={{ marginBottom: '1.5rem' }}>
-              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(101,28,50,0.6)', display: 'block', marginBottom: 6 }}>
+              <label style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(24,24,24,0.6)', display: 'block', marginBottom: 6 }}>
                 {t('community.attachImage')}
               </label>
               {imagePreview ? (
                 <div style={{ position: 'relative', display: 'inline-block' }}>
                   <img src={imagePreview} alt="preview"
-                    style={{ maxHeight: 150, maxWidth: '100%', border: '1px solid rgba(101,28,50,0.18)', display: 'block' }} />
+                    style={{ maxHeight: 150, maxWidth: '100%', border: '1px solid rgba(24,24,24,0.18)', display: 'block' }} />
                   {uploadingImage && (
                     <div style={{
                       position: 'absolute', inset: 0,
@@ -1282,9 +1282,9 @@ const BlogGrid = () => {
                     <button type="button" onClick={removeImage}
                       style={{
                         marginTop: 6, background: 'none',
-                        border: '1px solid rgba(101,28,50,0.2)',
+                        border: '1px solid rgba(24,24,24,0.2)',
                         padding: '3px 10px', fontSize: '0.7rem',
-                        cursor: 'pointer', color: 'rgba(101,28,50,0.6)',
+                        cursor: 'pointer', color: 'rgba(24,24,24,0.6)',
                         fontFamily: 'var(--sl-font-body)',
                       }}>
                       <i className="isax isax-trash me-1" />
@@ -1305,16 +1305,16 @@ const BlogGrid = () => {
                     onClick={() => fileInputRef.current?.click()}
                     style={{
                       background: 'transparent',
-                      border: '1px dashed rgba(101,28,50,0.25)',
+                      border: '1px dashed rgba(24,24,24,0.25)',
                       padding: '8px 18px', cursor: 'pointer',
                       fontFamily: 'var(--sl-font-body)', fontSize: '0.75rem',
-                      color: 'rgba(101,28,50,0.55)',
+                      color: 'rgba(24,24,24,0.55)',
                       display: 'flex', alignItems: 'center', gap: 6,
                     }}>
                     <i className="isax isax-image fs-14" />
                     {t('community.chooseImage')}
                   </button>
-                  <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', color: 'rgba(101,28,50,0.4)', marginTop: 4, marginBottom: 0 }}>
+                  <p style={{ fontFamily: 'var(--sl-font-body)', fontSize: '0.68rem', color: 'rgba(24,24,24,0.4)', marginTop: 4, marginBottom: 0 }}>
                     {t('community.imageTip')}
                   </p>
                 </div>

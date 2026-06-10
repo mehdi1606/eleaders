@@ -33,9 +33,9 @@ type StrengthLevel = '' | 'poor' | 'weak' | 'strong' | 'heavy';
 
 const strengthMeta: Record<string, { color: string; label: string; width: string }> = {
   poor:  { color: '#8B2335', label: 'Weak — at least 8 characters required', width: '25%' },
-  weak:  { color: '#C5973E', label: 'Average — add a number', width: '50%' },
+  weak:  { color: '#7CB342', label: 'Average — add a number', width: '50%' },
   strong:{ color: '#4A7DAA', label: 'Almost — add a special symbol', width: '75%' },
-  heavy: { color: '#2D5F3F', label: 'Strong password!', width: '100%' },
+  heavy: { color: '#2F6F8F', label: 'Strong password!', width: '100%' },
 };
 
 const calcStrength = (v: string): StrengthLevel => {

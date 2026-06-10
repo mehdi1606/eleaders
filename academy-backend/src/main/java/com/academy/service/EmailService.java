@@ -8,6 +8,9 @@ public interface EmailService {
 
     void sendVerificationEmail(User user, String token);
 
+    /** Sends the 6-digit email confirmation code (JLM student registration). */
+    void sendConfirmationCodeEmail(User user, String code);
+
     void sendPasswordResetEmail(User user, String token);
 
     void sendSubscriptionConfirmation(User user);

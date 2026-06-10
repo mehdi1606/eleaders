@@ -272,7 +272,7 @@ const InstructorEarning = () => {
 
   const chartOptions: ApexOptions = {
     chart: { type: 'area', height: 280, toolbar: { show: false }, zoom: { enabled: false } },
-    colors: ['#6B1D2A'],
+    colors: ['#4E7D2C'],
     dataLabels: { enabled: false },
     stroke: { curve: 'smooth', width: 2 },
     fill: {
@@ -290,7 +290,7 @@ const InstructorEarning = () => {
       },
     },
     tooltip: { y: { formatter: (val: number) => val.toFixed(2) + ' MAD' } },
-    grid: { borderColor: 'rgba(101,28,50,0.08)' },
+    grid: { borderColor: 'rgba(24,24,24,0.08)' },
   }
 
   const chartSeries = [{ name: 'Net Earnings (MAD)', data: chartValues.length ? chartValues : [] }]

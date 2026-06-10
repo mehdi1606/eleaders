@@ -246,7 +246,7 @@
     "hero": {
       "badge": "Sara Löwe Academy",
       "title": "Master the Art of",
-      "titleHighlight": "Cake Design",
+      "titleHighlight": "formation",
       "subtitle": "Elevate your pastry skills with world-class courses from professional cake artists",
       "startLearning": "Start Learning",
       "viewPlans": "View Plans",
@@ -256,9 +256,9 @@
     },
     "featured": {
       "title": "Featured Courses",
-      "subtitle": "Explore our most popular cake design masterclasses",
+      "subtitle": "Explore our most popular formation masterclasses",
       "ornament": "Programmes",
-      "description": "Discover our most-loved programmes, curated by industry-leading pastry artists for every level of cake designer.",
+      "description": "Discover our most-loved programmes, curated by industry-leading apprenants for every level of formationer.",
       "loadingCourses": "Loading courses…",
       "noCoursesYet": "No courses available yet. Check back soon.",
       "viewAllCourses": "View All Courses",
@@ -270,21 +270,21 @@
     },
     "testimonials": {
       "title": "What Our Students Say",
-      "subtitle": "Real stories from pastry artists who turned their passion into a career with SARALÖWE Academy.",
+      "subtitle": "Real stories from apprenants who turned their passion into a career with E-leaders Academy.",
       "ornament": "Voices",
       "stat1": "Student satisfaction",
       "stat2": "Average course rating",
       "stat3": "Countries represented",
       "t1": {
-        "text": "SARALÖWE transformed how I approach cake design. The isomalt module alone is worth every penny — I landed my first luxury wedding contract three weeks after completing it.",
+        "text": "E-leaders transformed how I approach formation. The isomalt module alone is worth every penny — I landed my first luxury wedding contract three weeks after completing it.",
         "role": "Pastry Artist · Paris"
       },
       "t2": {
         "text": "The video quality and step-by-step guidance are unlike anything I've seen on other platforms. My instructors responded to feedback within hours. Absolutely world-class.",
-        "role": "Cake Designer · Tokyo"
+        "role": "formationer · Tokyo"
       },
       "t3": {
-        "text": "I was a complete beginner. Eighteen months later I'm running a boutique cake studio. SARALÖWE gave me the confidence, the skills, and the certificate to make it real.",
+        "text": "I was a complete beginner. Eighteen months later I'm running a boutique cake studio. E-leaders gave me the confidence, the skills, and the certificate to make it real.",
         "role": "Studio Owner · Madrid"
       },
       "t4": {
@@ -293,13 +293,13 @@
       }
     },
     "whyUs": {
-      "title": "Crafted for Aspiring Pastry Artists",
+      "title": "Crafted for Aspiring apprenants",
       "subtitle": "Everything you need to go from curious beginner to confident cake couturier — all in one beautifully designed academy."
     },
     "benefits": {
       "ornament": "Why us",
-      "cakeDesign": "Cake Design",
-      "certificateAlt": "SARALÖWE Academy Certificate",
+      "cakeDesign": "formation",
+      "certificateAlt": "E-leaders Academy Certificate",
       "industryRecognised": "Industry Recognised",
       "pace": {
         "title": "Learn at Your Pace",
@@ -313,16 +313,16 @@
       },
       "mentorship": {
         "title": "Expert-Led Mentorship",
-        "text": "Our instructors are award-winning pastry artists with decades of couture experience. Receive personalised feedback on every project submission.",
+        "text": "Our instructors are award-winning apprenants with decades of couture experience. Receive personalised feedback on every project submission.",
         "link": "Meet instructors"
       }
     },
     "howItWorks": {
       "title": "From Curious to Couture",
-      "subtitle": "Four simple steps stand between you and a world-class cake design education.",
+      "subtitle": "Four simple steps stand between you and a world-class la formation.",
       "ornament": "Your journey",
       "cta": "Start Learning Today",
-      "imageAlt": "SARALÖWE Academy — Couture Pastry",
+      "imageAlt": "E-leaders Academy — formation de haut niveau",
       "step1": {
         "title": "Create Your Account",
         "text": "Sign up in under a minute. Choose the plan that suits you and unlock instant access to our full course library."
@@ -337,12 +337,12 @@
       },
       "step4": {
         "title": "Earn Your Certificate",
-        "text": "Complete all modules and assessments to receive your industry-recognised SARALÖWE Academy certificate."
+        "text": "Complete all modules and assessments to receive your industry-recognised E-leaders Academy certificate."
       }
     },
     "faq": {
       "ornament": "Your Questions, Answered",
-      "subtitle": "Everything you need to know before beginning your couture pastry journey.",
+      "subtitle": "Everything you need to know before beginning your formation de haut niveau journey.",
       "q1": {
         "q": "How do I enroll in a course?",
         "a": "Simply browse our catalogue, select the programme that speaks to you, and click \"Enrol\". Free courses are accessible immediately; premium courses are unlocked after checkout."
@@ -357,7 +357,7 @@
       },
       "q4": {
         "q": "Will I receive a certificate after completing a course?",
-        "a": "Yes. Every completed programme earns you a personalised SARALÖWE Certificate of Excellence — printable, shareable, and verified on our platform."
+        "a": "Yes. Every completed programme earns you a personalised E-leaders Certificate of Excellence — printable, shareable, and verified on our platform."
       },
       "q5": {
         "q": "Can I learn at my own pace?",
@@ -365,12 +365,12 @@
       },
       "q6": {
         "q": "What can I do with my certificate?",
-        "a": "Use it to showcase your skills to clients, add it to your portfolio or LinkedIn profile, and position yourself as a trained couture pastry designer."
+        "a": "Use it to showcase your skills to clients, add it to your portfolio or LinkedIn profile, and position yourself as a trained formation de haut niveau designer."
       }
     },
     "cta": {
       "title": "Ready to Start Your Journey?",
-      "subtitle": "Join thousands of pastry artists who chose SARALÖWE Academy to master couture cake design — and transformed their passion into a career.",
+      "subtitle": "Join thousands of apprenants who chose E-leaders Academy to master couture formation — and transformed their passion into a career.",
       "joinNow": "Join Now",
       "eyebrow": "Begin Your Journey",
       "titleLine1": "Elevate Your Art.",
@@ -384,10 +384,10 @@
     "instructor": {
       "meetTheAuthor": "Meet The Author",
       "avatarAlt": "Sara Alöwe",
-      "bio1": "Sara Alöwe is a cake designer and passionate instructor, known for her attention to detail and artistic approach to pastry. After many requests from her students, she compiled her expertise into a three-volume collection featuring 30 innovative cake recipes for modern cake design.",
+      "bio1": "Sara Alöwe is a formationer and passionate instructor, known for her attention to detail and artistic approach to pastry. After many requests from her students, she compiled her expertise into a three-volume collection featuring 30 innovative cake recipes for modern formation.",
       "bio2": "Cupcake Evolution – 10 Innovative Cake Recipes is the first volume in this series, dedicated to stability, creativity, and excellence in contemporary pastry.",
       "quote": "\"Alchemy is not magic… it's the science of natural ingredients, carefully balanced to create stability and beauty in cakes.\"",
-      "quoteAuthor": "— Saralöwe",
+      "quoteAuthor": "— E-leaders",
       "yearsExperience": "Years of\nExperience",
       "recipesCreated": "Recipes\nCreated",
       "studentsTrained": "Students\nTrained",
@@ -1046,7 +1046,7 @@
       },
       "card2": {
         "title": "Certificates",
-        "desc": "Earn a SARALÖWE Academy certificate on every completed course."
+        "desc": "Earn a E-leaders Academy certificate on every completed course."
       },
       "card3": {
         "title": "Community Access",
@@ -1102,7 +1102,7 @@
     "title": "Masterclasses",
     "subtitle": "Premium learning experiences by Sara Löwe",
     "script": "Exclusivité",
-    "heroSubtitle": "Premium one-time courses crafted by our master pastry artists — purchase individually and own them forever.",
+    "heroSubtitle": "Premium one-time courses crafted by our master apprenants — purchase individually and own them forever.",
     "searchPlaceholder": "Search masterclasses…",
     "search": "Search",
     "allMasterclasses": "All Masterclasses",
@@ -1122,7 +1122,7 @@
     "alreadyInCart": "Already in cart",
     "lessons": "lessons",
     "ctaTitle": "Looking for subscription courses?",
-    "ctaDesc": "Access hundreds of Plan courses with a single SARALÖWE subscription.",
+    "ctaDesc": "Access hundreds of Plan courses with a single E-leaders subscription.",
     "ctaBtn": "Browse Plan Courses",
     "included": "What's Included",
     "expert": "Expert Instruction",
@@ -1222,8 +1222,8 @@
     }
   },
   "footer": {
-    "description": "The premier destination for professional cake design education.",
-    "descriptionLong": "The world's premier online destination for luxury cake design education. Expert-led programmes, industry-recognised certificates, and a global community of passionate pastry artists.",
+    "description": "The premier destination for professional la formation.",
+    "descriptionLong": "The world's premier online destination for la formation en ligne. Expert-led programmes, industry-recognised certificates, and a global community of passionate apprenants.",
     "quickLinks": "Quick Links",
     "support": "Support",
     "legal": "Legal",
@@ -1322,7 +1322,7 @@
       "CHALLENGE": "Challenge"
     },
     "heroScript": "Connect & Share",
-    "heroSub": "A space for SARALÖWE students to share, question, and inspire one another",
+    "heroSub": "A space for E-leaders students to share, question, and inspire one another",
     "heroSearchPlaceholder": "Search posts, topics, members…",
     "posts": "posts",
     "beFirstScript": "Be First",
@@ -1336,7 +1336,7 @@
     "errorLike": "Failed to update like",
     "membersOnly": "Members Only",
     "subscriptionRequired": "Subscription Required",
-    "upgradeDesc": "Creating posts and interacting in the community is exclusively available to SARALÖWE Academy subscribers. Choose a plan to unlock your voice in the community.",
+    "upgradeDesc": "Creating posts and interacting in the community is exclusively available to E-leaders Academy subscribers. Choose a plan to unlock your voice in the community.",
     "upgradeFeature1": "Create posts & discussions",
     "upgradeFeature2": "Comment and reply to others",
     "upgradeFeature3": "Like and interact with content",
@@ -1350,10 +1350,10 @@
     "loadMore": "Load more comments"
   },
   "banner": {
-    "couturePastry": "Couture Pastry · Academy Est. 2010",
+    "couturePastry": "formation de haut niveau · Academy Est. 2010",
     "theArtOfCake": "The Art of Cake",
-    "academySubtitle": "Academy of Couture Pastry Design",
-    "description": "Master the world's most coveted sugar art techniques under elite pastry artists. Bespoke programmes, lifetime access, and certificates recognised by luxury hospitality brands globally.",
+    "academySubtitle": "Academy of Formation E-leaders",
+    "description": "Master the world's most coveted sugar art techniques under elite apprenants. Bespoke programmes, lifetime access, and certificates recognised by luxury hospitality brands globally.",
     "allDisciplines": "All Disciplines",
     "searchPlaceholder": "Search courses, techniques…",
     "exploreCourses": "Explore Courses",
@@ -1368,7 +1368,7 @@
   "brandGallery": {
     "ornament": "The brand",
     "title": "A World of Couture Identity",
-    "description": "Every touchpoint — from certificates to packaging — reflects SARALÖWE's commitment to luxury, artistry, and timeless elegance.",
+    "description": "Every touchpoint — from certificates to packaging — reflects E-leaders's commitment to luxury, artistry, and timeless elegance.",
     "discoverProgrammes": "Discover Our Programmes",
     "signatureRibbon": "Signature Ribbon",
     "goldSeal": "Gold Seal",
@@ -1398,7 +1398,7 @@
   },
   "whyChooseUs": {
     "ornament": "By the numbers",
-    "title": "Why SARALÖWE Stands Apart",
+    "title": "Why E-leaders Stands Apart",
     "description": "Numbers that reflect a decade of craftsmanship, community, and couture education.",
     "stat1Val": "10K+",
     "stat1Label": "Students Trained",
@@ -1408,7 +1408,7 @@
     "stat2Desc": "A continuous journey of artistry, teaching, and innovation.",
     "stat3Val": "98%",
     "stat3Label": "Satisfaction Rate",
-    "stat3Desc": "Students who rate SARALÖWE 5 stars and would recommend it.",
+    "stat3Desc": "Students who rate E-leaders 5 stars and would recommend it.",
     "stat4Val": "1st",
     "stat4Label": "First Pastry Academy & Community",
     "stat4Desc": "of its kind speaking Arabic in the world.",
@@ -1417,7 +1417,7 @@
     "stat5Desc": "Recognized among the best in the world.",
     "prestigeStationery": "Prestige Stationery",
     "everyDetail": "Every detail, considered",
-    "studioLabel": "Saralöwe Academy Studio",
+    "studioLabel": "E-leaders Academy Studio",
     "craftedByScience": "CRAFTED BY SCIENCE, ELEVATED BY ART",
     "signaturePattern": "Signature Pattern",
     "toileDeJouy": "Toile de Jouy",
@@ -1435,7 +1435,7 @@
     "courseRating": "Course Rating",
     "premiumCourses": "Premium Courses",
     "scroll": "Scroll",
-    "luxuryCakeDesign": "Luxury Cake Design"
+    "luxuryCakeDesign": "la formation professionnelle"
   },
   "courseDetails": {
     "shareProgress": "Share Your Progress",
@@ -1537,7 +1537,7 @@
     "wishlistError": "Failed to update wishlist",
     "catalogue": "Catalogue",
     "allProgrammes": "All Programmes",
-    "heroSubtitle": "Curated by master pastry artists — discover your perfect atelier experience",
+    "heroSubtitle": "Curated by master apprenants — discover your perfect atelier experience",
     "searchPlaceholder2": "Search programmes, techniques, instructors…",
     "loadingProgrammes": "Loading programmes…",
     "gridView": "Grid view",
@@ -1553,7 +1553,7 @@
   },
   "courseCategory": {
     "byDiscipline": "By Discipline",
-    "heroSubtitle": "Explore our programmes by discipline — from sugar flowers to architectural cake design",
+    "heroSubtitle": "Explore our programmes by discipline — from sugar flowers to architectural formation",
     "masterclasses": "masterclasses",
     "masterclass": "masterclass",
     "inCategory": "in",
@@ -1651,8 +1651,8 @@
   "about": {
     "hero": {
       "badge": "Our Story",
-      "title": "About SARALÖWE Academy",
-      "subtitle": "We are passionate educators dedicated to sharing the art of couture pastry design with the world."
+      "title": "About E-leaders Academy",
+      "subtitle": "We are passionate educators dedicated to sharing the art of formation de haut niveau design with the world."
     },
     "mission": {
       "title": "Our Mission",
@@ -1660,11 +1660,11 @@
     },
     "story": {
       "title": "Our Story",
-      "description": "Founded in 2010, SARALÖWE Academy began as a small atelier in Paris and has grown into a global online academy serving students in 50+ countries."
+      "description": "Founded in 2010, E-leaders Academy began as a small atelier in Paris and has grown into a global online academy serving students in 50+ countries."
     },
     "team": {
       "title": "Meet Our Team",
-      "subtitle": "World-class pastry artists dedicated to your success"
+      "subtitle": "World-class apprenants dedicated to your success"
     },
     "values": {
       "title": "Our Values",
@@ -1675,7 +1675,7 @@
     },
     "joinUs": {
       "title": "Join Our Growing Community",
-      "subtitle": "Thousands of pastry artists trust SARALÖWE Academy",
+      "subtitle": "Thousands of apprenants trust E-leaders Academy",
       "cta": "Get Started Today"
     },
     "counter": {
@@ -1715,7 +1715,7 @@
   },
   "faqPage": {
     "title": "Frequently Asked Questions",
-    "subtitle": "Find answers to common questions about SARALÖWE Academy",
+    "subtitle": "Find answers to common questions about E-leaders Academy",
     "searchPlaceholder": "Search questions...",
     "noResults": "No questions found matching your search",
     "categories": {
@@ -1729,7 +1729,7 @@
   "instructorPages": {
     "grid": {
       "title": "Our Instructors",
-      "subtitle": "Learn from world-class pastry artists",
+      "subtitle": "Learn from world-class apprenants",
       "searchPlaceholder": "Search instructors...",
       "noInstructors": "No instructors found",
       "viewProfile": "View Profile",
@@ -1740,7 +1740,7 @@
     "list": {
       "heroScript": "Team",
       "title": "Instructor Directory",
-      "heroSub": "Manage and oversee all SARALÖWE Academy instructors",
+      "heroSub": "Manage and oversee all E-leaders Academy instructors",
       "searchPlaceholder": "Search by name or email…",
       "noInstructors": "No instructors found",
       "viewProfile": "View Profile",
@@ -2076,9 +2076,9 @@
       "upgradeRequired": "Upgrade Required",
       "subscriptionRequired": "A Subscription Is Required",
       "subscribeToViewMasterclasses": "Subscribe to View Masterclasses",
-      "descDefault": "Full access to our course catalogue is available to SARALÖWE Academy subscribers. Choose a plan that suits your learning pace.",
-      "descMasterclass": "Our masterclasses are exclusive to SARALÖWE Academy subscribers. Choose a plan to unlock all programmes or purchase individual masterclasses.",
-      "descAuthenticated": "Full access to our course catalogue is reserved for SARALÖWE Academy subscribers. Choose a plan to unlock all programmes.",
+      "descDefault": "Full access to our course catalogue is available to E-leaders Academy subscribers. Choose a plan that suits your learning pace.",
+      "descMasterclass": "Our masterclasses are exclusive to E-leaders Academy subscribers. Choose a plan to unlock all programmes or purchase individual masterclasses.",
+      "descAuthenticated": "Full access to our course catalogue is reserved for E-leaders Academy subscribers. Choose a plan to unlock all programmes.",
       "courses": "Courses",
       "students": "Students",
       "satisfaction": "Satisfaction",
@@ -2175,7 +2175,7 @@
       "planCourseSubtitle": "Included in subscription",
       "planBullet1": "Accessible to all active subscribers",
       "planBullet2": "No additional payment required",
-      "planBullet3": "Part of the SARALÖWE catalogue",
+      "planBullet3": "Part of the E-leaders catalogue",
       "masterclassTitle": "Masterclass",
       "masterclassSubtitle": "One-time purchase",
       "masterclassBullet1": "Students pay individually per course",
@@ -2321,7 +2321,7 @@
     },
     "apprentice": {
       "name": "Apprentice",
-      "desc": "Welcome to SARALÖWE Academy! Your culinary journey begins here. Complete your first course to earn your Commis Chef badge."
+      "desc": "Welcome to E-leaders Academy! Your culinary journey begins here. Complete your first course to earn your Commis Chef badge."
     },
     "commisChef": {
       "name": "Commis Chef",
@@ -2345,21 +2345,21 @@
     },
     "elite": {
       "name": "Elite",
-      "desc": "The pinnacle of excellence. You have completed 35+ courses and earned the highest honor at SARALÖWE Academy. You are truly Elite."
+      "desc": "The pinnacle of excellence. You have completed 35+ courses and earned the highest honor at E-leaders Academy. You are truly Elite."
     },
     "instructor": {
       "name": "Instructor",
-      "desc": "You are a certified SARALÖWE instructor, empowering students to master the art of culinary excellence."
+      "desc": "You are a certified E-leaders instructor, empowering students to master the art of culinary excellence."
     },
     "admin": {
       "name": "Admin",
-      "desc": "You are a SARALÖWE administrator, managing and maintaining the academy platform."
+      "desc": "You are a E-leaders administrator, managing and maintaining the academy platform."
     }
   },
   "badgeGuide": {
     "intro": {
       "title": "Your Culinary Badge Journey",
-      "body": "At SARALÖWE Academy, every course you complete earns you a higher chef rank. Discover all 7 student levels plus special badges for instructors and admins."
+      "body": "At E-leaders Academy, every course you complete earns you a higher chef rank. Discover all 7 student levels plus special badges for instructors and admins."
     },
     "badge": {
       "level": "Level {{n}}",

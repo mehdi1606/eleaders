@@ -20,11 +20,11 @@ interface CourseStats {
 const statDefs: {
   labelKey: string; labelFallback: string; key: keyof CourseStats; icon: string; color: string; bg: string; borderColor: string;
 }[] = [
-  { labelKey: 'common.active',   labelFallback: 'Active',  key: 'active',  icon: 'isax-play-circle',   color: '#2D5F3F', bg: 'rgba(45, 95, 63, 0.06)',   borderColor: 'rgba(45, 95, 63, 0.12)' },
-  { labelKey: 'common.pending',  labelFallback: 'Pending', key: 'pending', icon: 'isax-clock',         color: '#C5973E', bg: 'rgba(197, 151, 62, 0.06)', borderColor: 'rgba(197, 151, 62, 0.12)' },
+  { labelKey: 'common.active',   labelFallback: 'Active',  key: 'active',  icon: 'isax-play-circle',   color: '#2F6F8F', bg: 'rgba(45, 95, 63, 0.06)',   borderColor: 'rgba(45, 95, 63, 0.12)' },
+  { labelKey: 'common.pending',  labelFallback: 'Pending', key: 'pending', icon: 'isax-clock',         color: '#7CB342', bg: 'rgba(124, 179, 66, 0.06)', borderColor: 'rgba(124, 179, 66, 0.12)' },
   { labelKey: 'common.draft',    labelFallback: 'Draft',   key: 'draft',   icon: 'isax-document-text', color: '#5C3D2E', bg: 'rgba(92, 61, 46, 0.06)',   borderColor: 'rgba(92, 61, 46, 0.10)' },
   { labelKey: 'common.free',     labelFallback: 'Free',    key: 'free',    icon: 'isax-gift',          color: '#2D8CFF', bg: 'rgba(45, 140, 255, 0.05)', borderColor: 'rgba(45, 140, 255, 0.10)' },
-  { labelKey: 'common.paid',     labelFallback: 'Paid',    key: 'paid',    icon: 'isax-wallet-money',  color: '#6B1D2A', bg: 'rgba(107, 29, 42, 0.05)',  borderColor: 'rgba(107, 29, 42, 0.10)' },
+  { labelKey: 'common.paid',     labelFallback: 'Paid',    key: 'paid',    icon: 'isax-wallet-money',  color: '#4E7D2C', bg: 'rgba(107, 29, 42, 0.05)',  borderColor: 'rgba(107, 29, 42, 0.10)' },
 ];
 
 const tabs = [
@@ -250,7 +250,7 @@ const InstructorCourseGrid = () => {
                   fontSize: 13, fontWeight: isActive ? 700 : 500,
                   color: isActive ? '#fff' : 'var(--lx-text-mid)',
                   background: isActive
-                    ? 'linear-gradient(135deg, var(--lx-primary) 0%, #4E1420 100%)'
+                    ? 'linear-gradient(135deg, var(--lx-primary) 0%, #181818 100%)'
                     : 'transparent',
                   boxShadow: isActive ? '0 2px 8px rgba(107, 29, 42, 0.2)' : 'none',
                   transition: 'all 0.25s ease',
@@ -388,7 +388,7 @@ const InstructorCourseGrid = () => {
                     background: 'rgba(255, 255, 255, 0.9)', backdropFilter: 'blur(10px)',
                     border: '1px solid rgba(255,255,255,0.5)',
                     fontSize: 14, fontWeight: 800, letterSpacing: -0.3,
-                    color: !course.requiresPurchase ? '#2D5F3F' : 'var(--lx-primary)',
+                    color: !course.requiresPurchase ? '#2F6F8F' : 'var(--lx-primary)',
                     boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
                   }}>
                     {!course.requiresPurchase ? 'Free' : (
@@ -422,7 +422,7 @@ const InstructorCourseGrid = () => {
                       background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(6px)',
                       fontSize: 12, fontWeight: 700, color: '#fff',
                     }}>
-                      <i className="isax isax-star-1" style={{ fontSize: 12, color: '#DEBB6B' }} />
+                      <i className="isax isax-star-1" style={{ fontSize: 12, color: '#A5D26B' }} />
                       {rating}
                     </div>
                   )}
@@ -621,7 +621,7 @@ const InstructorCourseGrid = () => {
                 type="button" className="lx-btn"
                 style={{
                   padding: '9px 22px',
-                  background: 'linear-gradient(135deg, #8B2335 0%, #6B1D2A 100%)',
+                  background: 'linear-gradient(135deg, #8B2335 0%, #4E7D2C 100%)',
                   color: '#fff', border: 'none',
                   opacity: deleting ? 0.6 : 1,
                   boxShadow: '0 4px 12px rgba(107, 29, 42, 0.2)',

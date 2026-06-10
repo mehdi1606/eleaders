@@ -1,5 +1,5 @@
 /**
- * BrandGallery — SARALÖWE Academy
+ * BrandGallery — E-leaders Academy
  * A luxury brand-identity showcase using real brand mockups.
  * Shows the physical & digital touchpoints of the brand to
  * build trust and convey premium positioning.
@@ -16,42 +16,42 @@ const BrandGallery = () => {
     const galleryItems = [
         {
             src: 'Mockups/009.jpg',
-            alt: 'SARALÖWE luxury satin ribbon — Crafted by Science, Elevated by Art',
+            alt: 'E-leaders luxury satin ribbon — Crafted by Science, Elevated by Art',
             caption: t('brandGallery.signatureRibbon', 'Signature Ribbon'),
             span: 'col-12 col-md-6',
             aspectRatio: '4/3',
         },
         {
             src: 'Mockups/006.jpg',
-            alt: 'SARALÖWE gold foil oval seal — Est. 2019',
+            alt: 'E-leaders gold foil oval seal — Est. 2019',
             caption: t('brandGallery.goldSeal', 'Gold Seal'),
             span: 'col-6 col-md-3',
             aspectRatio: '3/4',
         },
         {
             src: 'Mockups/015.jpg',
-            alt: 'SARALÖWE branded luxury shopping bag with toile de jouy pattern',
+            alt: 'E-leaders branded luxury shopping bag with toile de jouy pattern',
             caption: t('brandGallery.toileBag', 'Toile Bag'),
             span: 'col-6 col-md-3',
             aspectRatio: '3/4',
         },
         {
             src: 'Mockups/013.jpg',
-            alt: 'SARALÖWE branded invoice & luxury cakes',
+            alt: 'E-leaders branded invoice & luxury cakes',
             caption: t('brandGallery.stationery', 'Stationery'),
             span: 'col-12 col-sm-6 col-md-4',
             aspectRatio: '3/2',
         },
         {
             src: 'Mockups/016.jpg',
-            alt: 'SARALÖWE thank-you cards spread — red & blush toile',
+            alt: 'E-leaders thank-you cards spread — red & blush toile',
             caption: t('brandGallery.thankYouCards', 'Thank-You Cards'),
             span: 'col-6 col-sm-6 col-md-4',
             aspectRatio: '3/2',
         },
         {
             src: 'Mockups/008.jpg',
-            alt: 'SARALÖWE logo sticker sheet — multiple colorways',
+            alt: 'E-leaders logo sticker sheet — multiple colorways',
             caption: t('brandGallery.stickerCollection', 'Sticker Collection'),
             span: 'col-6 col-sm-6 col-md-4',
             aspectRatio: '3/2',
@@ -100,7 +100,7 @@ const BrandGallery = () => {
                     </div>
                     <h2 className="light" style={{ marginTop: '0.5rem' }}>{t('brandGallery.title', 'A World of Couture Identity')}</h2>
                     <p className="light" style={{ maxWidth: 560, margin: '0 auto' }}>
-                        {t('brandGallery.description', "Every touchpoint — from certificates to packaging — reflects SARALÖWE's commitment to luxury, artistry, and timeless elegance.")}
+                        {t('brandGallery.description', "Every touchpoint — from certificates to packaging — reflects E-leaders's commitment to luxury, artistry, and timeless elegance.")}
                     </p>
                 </div>
 

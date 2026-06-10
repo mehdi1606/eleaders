@@ -86,7 +86,7 @@ const VerifyEmailPage: React.FC = () => {
       </div>
 
       <div className="sl-vem__script">{t('auth.verifyEmail.welcomeTo', 'Welcome to')}</div>
-      <h2 className="sl-vem__title">SARALÖWE Academy</h2>
+      <h2 className="sl-vem__title">E-leaders Academy</h2>
       <p className="sl-vem__desc">
         {t('auth.verifyEmail.successDesc', 'Your email address has been verified successfully. Your account is now active — sign in to start your artisan journey.')}
       </p>
@@ -193,10 +193,10 @@ const VerifyEmailPage: React.FC = () => {
       <div className="sl-vem__logo-wrap">
         <img
           src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-          alt="SARALÖWE"
+          alt="E-leaders"
           className="sl-vem__logo-img"
         />
-        <span className="sl-vem__logo-text">SARALÖWE</span>
+        <span className="sl-vem__logo-text">E-leaders</span>
       </div>
 
       {/* Card */}

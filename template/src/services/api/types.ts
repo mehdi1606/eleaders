@@ -29,8 +29,10 @@ export interface ApiError {
 // User & Auth Types
 // ============================================
 
-export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'ADMIN';
+export type UserRole = 'STUDENT' | 'INSTRUCTOR' | 'CHEF_DE_MATIERE' | 'COORDINATEUR' | 'CHEF_DE_PROJET' | 'ADMIN';
 export type SubscriptionStatus = 'ACTIVE' | 'CANCELLED' | 'EXPIRED' | 'PAST_DUE' | 'NONE';
+export type AccountStatus = 'PENDING_EMAIL' | 'PENDING_VALIDATION' | 'ACTIVE' | 'REJECTED' | 'SUSPENDED';
+export type DocumentStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export interface User {
   id: string;
@@ -41,6 +43,11 @@ export interface User {
   phone?: string;
   role: UserRole;
   isEmailVerified: boolean;
+  accountStatus?: AccountStatus;
+  dateOfBirth?: string;
+  age?: number;
+  prefectureId?: string;
+  prefectureName?: string;
   subscriptionStatus?: SubscriptionStatus;
   subscriptionEndDate?: string;
   socialLinks?: string;
@@ -62,6 +69,13 @@ export interface RegisterRequest {
   email: string;
   password: string;
   phone?: string;
+  dateOfBirth: string;   // ISO yyyy-MM-dd
+  prefectureId: string;
+}
+
+export interface ConfirmCodeRequest {
+  email: string;
+  code: string;
 }
 
 export interface LoginResponse extends AuthTokens {
@@ -70,10 +84,77 @@ export interface LoginResponse extends AuthTokens {
   user: User;
 }
 
-export interface RegisterResponse extends AuthTokens {
-  tokenType: string;
-  expiresIn: number;
-  user: User;
+export interface RegisterResponse {
+  email: string;
+  fullName: string;
+  accountStatus: AccountStatus;
+  codeExpiresInMinutes: number;
+  message: string;
+}
+
+export interface RequiredDocument {
+  id: string;
+  label: string;
+  labelAr?: string;
+  copies: number;
+  requiresLegalization: boolean;
+  orderIndex: number;
+}
+
+export interface Prefecture {
+  id: string;
+  name: string;
+  nameAr?: string;
+  code: string;
+  region?: string;
+  hasGuide: boolean;
+  requiredDocuments?: RequiredDocument[];
+}
+
+export interface StudentDocument {
+  id: string;
+  requiredDocumentId?: string;
+  requiredDocumentLabel?: string;
+  originalFileName?: string;
+  contentType?: string;
+  fileSize?: number;
+  status: DocumentStatus;
+  reviewNote?: string;
+  reviewedAt?: string;
+  uploadedAt?: string;
+  downloadUrl?: string;
+}
+
+export interface StudentSummary {
+  id: string;
+  fullName: string;
+  email: string;
+  phone?: string;
+  age?: number;
+  dateOfBirth?: string;
+  prefectureId?: string;
+  prefectureName?: string;
+  accountStatus: AccountStatus;
+  documentsCount: number;
+  createdAt: string;
+}
+
+export interface StudentDetail {
+  student: StudentSummary;
+  rejectionReason?: string;
+  documents: StudentDocument[];
+}
+
+export interface Page<T> {
+  content: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  first: boolean;
+  last: boolean;
+  hasNext: boolean;
+  hasPrevious: boolean;
 }
 
 export interface UpdateProfileRequest {

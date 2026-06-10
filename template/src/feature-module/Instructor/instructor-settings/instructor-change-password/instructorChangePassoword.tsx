@@ -30,9 +30,9 @@ type StrengthLevel = '' | 'poor' | 'weak' | 'strong' | 'heavy';
 
 const strengthMeta: Record<string, { color: string; label: string; width: string }> = {
   poor: { color: '#8B2335', label: 'Weak — Must contain at least 8 characters', width: '25%' },
-  weak: { color: '#C5973E', label: 'Average — Must contain at least 1 number', width: '50%' },
+  weak: { color: '#7CB342', label: 'Average — Must contain at least 1 number', width: '50%' },
   strong: { color: '#4A7DAA', label: 'Almost — Must contain a special symbol', width: '75%' },
-  heavy: { color: '#2D5F3F', label: 'Strong — You have a secure password!', width: '100%' },
+  heavy: { color: '#2F6F8F', label: 'Strong — You have a secure password!', width: '100%' },
 };
 
 const InstructorChangePassoword = () => {

@@ -22,7 +22,7 @@ const Faq: React.FC = () => {
         },
         {
             q: t('home.faq.q4.q', 'Will I receive a certificate after completing a course?'),
-            a: t('home.faq.q4.a', 'Yes. Every completed programme earns you a personalised SARALÖWE Certificate of Excellence — printable, shareable, and verified on our platform.'),
+            a: t('home.faq.q4.a', 'Yes. Every completed programme earns you a personalised E-leaders Certificate of Excellence — printable, shareable, and verified on our platform.'),
         },
         {
             q: t('home.faq.q5.q', 'Can I learn at my own pace?'),
@@ -30,7 +30,7 @@ const Faq: React.FC = () => {
         },
         {
             q: t('home.faq.q6.q', 'What can I do with my certificate?'),
-            a: t('home.faq.q6.a', 'Use it to showcase your skills to clients, add it to your portfolio or LinkedIn profile, and position yourself as a trained couture pastry designer.'),
+            a: t('home.faq.q6.a', 'Use it to showcase your skills to clients, add it to your portfolio or LinkedIn profile, and position yourself as a trained formation de haut niveau designer.'),
         },
     ]
 
@@ -72,7 +72,7 @@ const Faq: React.FC = () => {
                         </span>
                     </div>
                     <h2 style={{ marginTop: '0.4rem' }}>{t('pages.faq.title', 'Frequently Asked Questions')}</h2>
-                    <p>{t('home.faq.subtitle', 'Everything you need to know before beginning your couture pastry journey.')}</p>
+                    <p>{t('home.faq.subtitle', 'Everything you need to know before beginning your formation de haut niveau journey.')}</p>
                 </div>
 
                 {/* Accordion */}
@@ -88,10 +88,10 @@ const Faq: React.FC = () => {
                             <div
                                 key={i}
                                 style={{
-                                    border: `1px solid ${isOpen ? 'rgba(197,145,44,0.35)' : 'rgba(101,28,50,0.1)'}`,
+                                    border: `1px solid ${isOpen ? 'rgba(124,179,66,0.35)' : 'rgba(24,24,24,0.1)'}`,
                                     borderRadius: 4,
                                     marginBottom: '0.75rem',
-                                    background: isOpen ? 'rgba(197,145,44,0.03)' : '#fff',
+                                    background: isOpen ? 'rgba(124,179,66,0.03)' : '#fff',
                                     transition: 'border-color 0.3s ease, background 0.3s ease',
                                     overflow: 'hidden',
                                 }}
@@ -133,7 +133,7 @@ const Faq: React.FC = () => {
                                             width: 28,
                                             height: 28,
                                             borderRadius: '50%',
-                                            border: `1.5px solid ${isOpen ? 'var(--sl-gold)' : 'rgba(101,28,50,0.25)'}`,
+                                            border: `1.5px solid ${isOpen ? 'var(--sl-gold)' : 'rgba(24,24,24,0.25)'}`,
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',

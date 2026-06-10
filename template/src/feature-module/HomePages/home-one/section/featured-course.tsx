@@ -51,7 +51,7 @@ const CourseCard: React.FC<{ course: Course }> = ({ course }) => {
                 />
                 <div className="sl-course-card__img-overlay" />
                 <div className="sl-course-card__badge">
-                    {course.category?.name || t('home.benefits.cakeDesign', 'Cake Design')}
+                    {course.category?.name || t('home.benefits.cakeDesign', 'formation')}
                 </div>
             </div>
 
@@ -148,7 +148,7 @@ const Featuredcourse: React.FC = () => {
                     </div>
                     <h2 style={{ marginTop: '0.4rem' }}>{t('home.featured.title', 'Featured Courses')}</h2>
                     <p>
-                        {t('home.featured.description', 'Discover our most-loved programmes, curated by industry-leading pastry artists for every level of cake designer.')}
+                        {t('home.featured.description', 'Discover our most-loved programmes, curated by industry-leading apprenants for every level of formationer.')}
                     </p>
                 </div>
 
@@ -162,7 +162,7 @@ const Featuredcourse: React.FC = () => {
                     </div>
                 ) : courses.length === 0 ? (
                     <div className="text-center py-5" style={{
-                        color: 'rgba(101,28,50,0.45)', fontFamily: 'var(--sl-font-body)',
+                        color: 'rgba(24,24,24,0.45)', fontFamily: 'var(--sl-font-body)',
                     }}>
                         {t('home.featured.noCoursesYet', 'No courses available yet. Check back soon.')}
                     </div>

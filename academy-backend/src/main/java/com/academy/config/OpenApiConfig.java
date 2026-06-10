@@ -26,9 +26,9 @@ public class OpenApiConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("Cake Design Academy API")
+                        .title("E-leaders by jlmalumni API")
                         .version("1.0.0")
-                        .description("E-Learning Platform for Cake Design - REST API Documentation")
+                        .description("E-Learning Platform for E-leaders - REST API Documentation")
                         .contact(new Contact()
                                 .name("Academy Support")
                                 .email("support@cakedesign.academy"))

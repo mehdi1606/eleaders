@@ -1,5 +1,5 @@
 /**
- * VideoPlayer — SARALÖWE Academy
+ * VideoPlayer — E-leaders Academy
  *
  * Self-hosted streaming via Spring Boot HTTP Range endpoint.
  * Video.js v8 with `fill: true` so the CSS container controls all sizing.
@@ -118,11 +118,11 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({
       >
         <div style={{
           width: 80, height: 80, borderRadius: '50%',
-          background: 'rgba(197,151,62,0.06)',
-          border:     '2px solid rgba(197,151,62,0.12)',
+          background: 'rgba(124,179,66,0.06)',
+          border:     '2px solid rgba(124,179,66,0.12)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
-          <i className="fa-solid fa-film" style={{ fontSize: 30, color: 'rgba(197,151,62,0.35)' }} />
+          <i className="fa-solid fa-film" style={{ fontSize: 30, color: 'rgba(124,179,66,0.35)' }} />
         </div>
         <div style={{ textAlign: 'center' }}>
           <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.3)' }}>

@@ -264,43 +264,6 @@ public class InstructorController {
         return ResponseEntity.ok(ApiResponse.success("Announcement deleted"));
     }
 
-    // ── Earnings ─────────────────────────────────────────────────────────────
-
-    @GetMapping("/earnings/summary")
-    @Operation(summary = "Get earnings summary (totals + last-12-months breakdown)")
-    public ResponseEntity<ApiResponse<EarningsSummaryResponse>> getEarningsSummary() {
-        EarningsSummaryResponse response = instructorService.getEarningsSummary();
-        return ResponseEntity.ok(ApiResponse.success(response));
-    }
-
-    @GetMapping("/earnings")
-    @Operation(summary = "Get paginated earnings list")
-    public ResponseEntity<ApiResponse<PageResponse<EarningResponse>>> getEarnings(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
-
-        PageResponse<EarningResponse> response = instructorService.getEarnings(page, size);
-        return ResponseEntity.ok(ApiResponse.success(response));
-    }
-
-    @GetMapping("/payouts")
-    @Operation(summary = "Get payout history")
-    public ResponseEntity<ApiResponse<PageResponse<PayoutResponse>>> getPayouts(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-
-        PageResponse<PayoutResponse> response = instructorService.getPayouts(page, size);
-        return ResponseEntity.ok(ApiResponse.success(response));
-    }
-
-    @PostMapping("/payouts/request")
-    @Operation(summary = "Request a payout")
-    public ResponseEntity<ApiResponse<PayoutResponse>> requestPayout(
-            @Valid @RequestBody RequestPayoutRequest request) {
-        PayoutResponse payout = instructorService.requestPayout(request);
-        return ResponseEntity.ok(ApiResponse.success("Payout requested successfully", payout));
-    }
-
     // ── Certificates ────────────────────────────────────────────────────────
 
     @GetMapping("/certificates")

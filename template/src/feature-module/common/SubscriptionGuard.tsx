@@ -6,7 +6,7 @@ import { all_routes } from '../router/all_routes';
 interface SubscriptionGuardProps {
   children: React.ReactNode;
   /**
-   * When true, the route additionally requires an active SARALÖWE subscription
+   * When true, the route additionally requires an active E-leaders subscription
    * (status === 'ACTIVE').  Defaults to false — auth-only routes stay accessible
    * to all logged-in users regardless of plan.
    */

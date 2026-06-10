@@ -154,9 +154,9 @@ const LuxurySidebar: React.FC<LuxurySidebarProps> = ({ collapsed, onToggle }) =>
   };
 
   const getRoleColor = () => {
-    if (user?.role === 'ADMIN')      return '#6B1D2A';
-    if (user?.role === 'INSTRUCTOR') return '#2D5F3F';
-    return '#C5973E';
+    if (user?.role === 'ADMIN')      return '#4E7D2C';
+    if (user?.role === 'INSTRUCTOR') return '#2F6F8F';
+    return '#7CB342';
   };
 
   const getRoleLabel = () => {

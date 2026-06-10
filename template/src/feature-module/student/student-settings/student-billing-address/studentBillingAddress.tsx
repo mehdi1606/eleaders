@@ -57,7 +57,7 @@ const StudentBillingAddress = () => {
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                   }}>
                     <i className={`isax ${addr.label === 'Home' ? 'isax-home-2' : 'isax-briefcase'}`}
-                      style={{ fontSize: 16, color: addr.isDefault ? '#2D5F3F' : 'var(--lx-text-muted)' }}
+                      style={{ fontSize: 16, color: addr.isDefault ? '#2F6F8F' : 'var(--lx-text-muted)' }}
                     />
                   </div>
                   <div>

@@ -91,7 +91,16 @@
       "Bash(grep -n \"const fmt\\\\|fmt =\\\\|\\\\\\\\$\\\\|USD\\\\|MAD\\\\|Intl.NumberFormat\\\\|currency\" feature-module/admin/dashboard/adminDashboard.tsx)",
       "Bash(grep -n \"/community/\\\\|all_routes.community\\\\|to={\\\\`/community\" template/src/feature-module/blog/blog-layouts/blogGrid.tsx)",
       "Bash(node_modules/.bin/tsc --noEmit)",
-      "Bash(grep -iv \"import\\\\|//\")"
+      "Bash(grep -iv \"import\\\\|//\")",
+      "Bash(dir \"C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\")",
+      "Bash(python -c \"import pypdf; r=pypdf.PdfReader\\('fiches_documents_beneficiaires_nouaceur_ain_chock_mise_a_jour.pdf'\\); print\\('PAGES:', len\\(r.pages\\)\\); [print\\('\\\\n===== PAGE', i+1, '=====\\\\n', p.extract_text\\(\\)\\) for i,p in enumerate\\(r.pages\\)]\")",
+      "Bash(python -c \"import fitz; print\\('pymupdf ok'\\)\")",
+      "Bash(python -c \"import pdfplumber; print\\('pdfplumber ok'\\)\")",
+      "Bash(python -c \"import PyPDF2; print\\('PyPDF2 ok'\\)\")",
+      "Bash(python -c \"import fitz; d=fitz.open\\('fiches_documents_beneficiaires_nouaceur_ain_chock_mise_a_jour.pdf'\\); print\\('PAGES:',d.page_count\\); [print\\('\\\\n===== PAGE',i+1,'=====\\\\n',p.get_text\\(\\)\\) for i,p in enumerate\\(d\\)]\")",
+      "Bash(python -c \"import fitz; d=fitz.open\\('fiches_documents_beneficiaires_nouaceur_ain_chock_mise_a_jour.pdf'\\); open\\(r'C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\\\\_pdf_extract.txt','w',encoding='utf-8'\\).write\\('\\\\n'.join\\('===== PAGE %d =====\\\\n%s'%\\(i+1,p.get_text\\(\\)\\) for i,p in enumerate\\(d\\)\\)\\)\")",
+      "PowerShell(& \"C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\\\\academy-backend\\\\mvnw.cmd\" -f \"C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\\\\academy-backend\\\\pom.xml\" -DskipTests -q compile 2>&1)",
+      "PowerShell($env:NODE_OPTIONS=\"--max-old-space-size=4096\"; & npx --prefix \"C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\\\\template\" tsc --noEmit -p \"C:\\\\Users\\\\PC\\\\Documents\\\\Plateform\\\\template\\\\tsconfig.json\" 2>&1 | Select-String -Pattern \"register|confirmCode|onboardingDocuments|authSlice|prefecture.service|document.service|types.ts|error TS\" | Select-Object -First 40)"
     ]
   }
 }

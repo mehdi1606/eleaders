@@ -47,7 +47,7 @@ const AdminSidebar = () => {
                   width: '50px',
                   height: '50px',
                   borderRadius: '50%',
-                  backgroundColor: '#6B1D2A',
+                  backgroundColor: '#4E7D2C',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

@@ -129,7 +129,7 @@ const LuxuryCourseCard: React.FC<LuxuryCourseCardProps> = ({ course, index = 0 }
       <div className="course-content">
         {/* Category */}
         <span className="course-category">
-          {course.category?.name || 'Cake Design'}
+          {course.category?.name || 'formation'}
         </span>
 
         {/* Title */}
@@ -186,7 +186,7 @@ const LuxuryCourseCard: React.FC<LuxuryCourseCardProps> = ({ course, index = 0 }
       <div className="course-footer">
         <div className="course-price">
           {!course.requiresPurchase ? (
-            <span className="current-price" style={{ color: '#788E75' }}>Free</span>
+            <span className="current-price" style={{ color: '#7CB342' }}>Free</span>
           ) : (
             <>
               <span className="current-price">${displayPrice}</span>

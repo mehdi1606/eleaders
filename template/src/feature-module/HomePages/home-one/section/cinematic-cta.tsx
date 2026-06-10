@@ -1,5 +1,5 @@
 /**
- * CinematicCTA — SARALÖWE Academy
+ * CinematicCTA — E-leaders Academy
  * ─────────────────────────────────────────────────────────────────────────────
  * Full-bleed emotional call-to-action section.
  *  • Scroll-driven parallax background (001.jpg gold foil on burgundy)
@@ -147,7 +147,7 @@ const CinematicCTA: React.FC = () => {
                             data-aos-delay="240"
                             data-aos-duration="800"
                         >
-                            {t('home.cta.subtitle', 'Join thousands of pastry artists who chose SARALÖWE Academy to master couture cake design — and transformed their passion into a career.')}
+                            {t('home.cta.subtitle', 'Join thousands of apprenants who chose E-leaders Academy to master couture formation — and transformed their passion into a career.')}
                         </p>
 
                         {/* Actions */}

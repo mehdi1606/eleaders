@@ -504,7 +504,7 @@ const InstructorPlanSettings = () => {
                         background: 'rgba(45, 95, 63, 0.08)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                       }}>
-                        <i className="isax isax-tick-circle" style={{ fontSize: 11, color: '#2D5F3F' }} />
+                        <i className="isax isax-tick-circle" style={{ fontSize: 11, color: '#2F6F8F' }} />
                       </div>
                       <span style={{ fontSize: 13, color: 'var(--lx-text-mid)' }}>{feat}</span>
                     </div>

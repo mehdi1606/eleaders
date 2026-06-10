@@ -2,12 +2,20 @@ package com.academy.service;
 
 import com.academy.dto.request.*;
 import com.academy.dto.response.AuthResponse;
+import com.academy.dto.response.RegisterResponse;
 import com.academy.dto.response.UserResponse;
 
 public interface AuthService {
 
-    AuthResponse register(RegisterRequest request);
+    /** Student registration — sends a confirmation code, returns NO tokens. */
+    RegisterResponse register(RegisterRequest request);
     AuthResponse registerAdmin(RegisterRequest request);
+
+    /** Confirm the email code; on success logs the student in (PENDING_VALIDATION). */
+    AuthResponse confirmCode(ConfirmCodeRequest request);
+
+    /** Re-issue a fresh confirmation code. */
+    void resendCode(ResendCodeRequest request);
 
     AuthResponse login(LoginRequest request);
 

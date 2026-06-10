@@ -26,9 +26,9 @@ const flatLessons = (mods: CourseModule[]): CourseLesson[] =>
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const DARK_BG    = '#0e0508';
 const SIDEBAR_BG = 'linear-gradient(180deg,#130710 0%,#1e0c13 55%,#2b0f1a 100%)';
-const GOLD       = '#C5973E';
-const GOLD_L     = '#DEBB6B';
-const BURG       = '#651C32';
+const GOLD       = '#7CB342';
+const GOLD_L     = '#A5D26B';
+const BURG       = '#4E7D2C';
 const BURG_D     = '#8B2335';
 const IVORY      = '#F7F4EE';
 const WHITE      = '#ffffff';
@@ -38,17 +38,17 @@ const panelStyle: React.CSSProperties = {
   background: WHITE,
   borderRadius: 14,
   padding: 22,
-  boxShadow: '0 2px 20px rgba(78,20,32,0.06)',
-  border: '1px solid rgba(197,151,62,0.1)',
+  boxShadow: '0 2px 20px rgba(24,24,24,0.06)',
+  border: '1px solid rgba(124,179,66,0.1)',
 };
 const panelTitle: React.CSSProperties = {
   fontFamily: "'Playfair Display',Georgia,serif",
   fontSize: 16,
   fontWeight: 800,
-  color: '#2C1810',
+  color: '#33373D',
   marginBottom: 14,
   paddingBottom: 10,
-  borderBottom: '2px solid rgba(197,151,62,0.12)',
+  borderBottom: '2px solid rgba(124,179,66,0.12)',
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -425,7 +425,7 @@ const CourseWatch: React.FC = () => {
   // ── Loading screen ────────────────────────────────────────────────────────
   if (loading) return (
     <div style={{ display:'flex', minHeight:'100vh', background:SIDEBAR_BG, alignItems:'center', justifyContent:'center', flexDirection:'column', gap:16 }}>
-      <div style={{ width:52, height:52, borderRadius:'50%', border:`4px solid rgba(197,151,62,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite' }} />
+      <div style={{ width:52, height:52, borderRadius:'50%', border:`4px solid rgba(124,179,66,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite' }} />
       <p style={{ color:'rgba(255,255,255,0.4)', fontSize:14, margin:0, fontWeight:600 }}>Loading course…</p>
     </div>
   );
@@ -436,7 +436,7 @@ const CourseWatch: React.FC = () => {
         <div style={{ width:80, height:80, borderRadius:'50%', background:'rgba(139,35,53,0.08)', border:'2px solid rgba(139,35,53,0.2)', display:'flex', alignItems:'center', justifyContent:'center', margin:'0 auto 20px' }}>
           <i className="fa-solid fa-circle-exclamation" style={{ fontSize:36, color:BURG_D }} />
         </div>
-        <h4 style={{ fontFamily:"'Playfair Display',serif", color:'#2C1810', marginBottom:10 }}>{t('courseWatch.unableToLoad', 'Unable to Load Course')}</h4>
+        <h4 style={{ fontFamily:"'Playfair Display',serif", color:'#33373D', marginBottom:10 }}>{t('courseWatch.unableToLoad', 'Unable to Load Course')}</h4>
         <p style={{ color:'#9A8080', fontSize:14, marginBottom:24 }}>{error}</p>
         <Link to={routes.studentCourses} style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'12px 28px', borderRadius:10, background:`linear-gradient(135deg,${BURG},${BURG_D})`, color:WHITE, textDecoration:'none', fontWeight:700, fontSize:14 }}>
           <i className="fa-solid fa-arrow-left" />{t('courseWatch.backToMyCourses', 'Back to My Courses')}
@@ -469,7 +469,7 @@ const CourseWatch: React.FC = () => {
               <div style={{ width:28, height:28, borderRadius:6, background:`linear-gradient(135deg,${BURG},${GOLD})`, display:'flex', alignItems:'center', justifyContent:'center' }}>
                 <i className="fa-solid fa-crown" style={{ fontSize:12, color:WHITE }} />
               </div>
-              <span style={{ fontFamily:"'Playfair Display',serif", fontSize:14, fontWeight:800, color:WHITE, letterSpacing:'0.02em' }}>SARALÖWE</span>
+              <span style={{ fontFamily:"'Playfair Display',serif", fontSize:14, fontWeight:800, color:WHITE, letterSpacing:'0.02em' }}>E-leaders</span>
             </Link>
             <button
               onClick={() => navigate(-1)}
@@ -540,15 +540,15 @@ const CourseWatch: React.FC = () => {
                   style={{
                     display:'flex', alignItems:'center', gap:10,
                     padding:'10px 12px', borderRadius:10, cursor:'pointer',
-                    background: isOpen ? 'rgba(197,151,62,0.07)' : 'transparent',
-                    border:`1px solid ${isOpen ? 'rgba(197,151,62,0.14)' : 'transparent'}`,
+                    background: isOpen ? 'rgba(124,179,66,0.07)' : 'transparent',
+                    border:`1px solid ${isOpen ? 'rgba(124,179,66,0.14)' : 'transparent'}`,
                     transition:'all 0.2s',
                   }}
                 >
                   <div style={{
                     width:26, height:26, borderRadius:8, flexShrink:0,
-                    background: allDone ? 'rgba(74,222,128,0.1)' : 'rgba(197,151,62,0.1)',
-                    border:`1px solid ${allDone ? 'rgba(74,222,128,0.2)' : 'rgba(197,151,62,0.18)'}`,
+                    background: allDone ? 'rgba(74,222,128,0.1)' : 'rgba(124,179,66,0.1)',
+                    border:`1px solid ${allDone ? 'rgba(74,222,128,0.2)' : 'rgba(124,179,66,0.18)'}`,
                     display:'flex', alignItems:'center', justifyContent:'center',
                     fontSize:10, fontWeight:800,
                     color: allDone ? '#4ADE80' : GOLD,
@@ -582,8 +582,8 @@ const CourseWatch: React.FC = () => {
                             padding:'8px 12px', borderRadius:8,
                             cursor: locked ? 'not-allowed' : 'pointer',
                             opacity: locked ? 0.4 : 1,
-                            background: isAct ? `linear-gradient(135deg,rgba(197,151,62,0.16),rgba(197,151,62,0.06))` : 'transparent',
-                            border:`1px solid ${isAct ? 'rgba(197,151,62,0.28)' : 'transparent'}`,
+                            background: isAct ? `linear-gradient(135deg,rgba(124,179,66,0.16),rgba(124,179,66,0.06))` : 'transparent',
+                            border:`1px solid ${isAct ? 'rgba(124,179,66,0.28)' : 'transparent'}`,
                             transition:'all 0.18s',
                           }}
                         >
@@ -613,10 +613,10 @@ const CourseWatch: React.FC = () => {
       {/* ══════════ MAIN CONTENT ══════════ */}
       <main style={{ flex:1, minWidth:0, display:'flex', flexDirection:'column', overflow:'hidden' }}>
 
-        {/* ── Top bar (matches Saralöwe header style) ── */}
+        {/* ── Top bar (matches E-leaders header style) ── */}
         <div style={{
           height:56, background:`linear-gradient(135deg,#130710 0%,#1e0c13 60%,#2b0f1a 100%)`,
-          borderBottom:`1px solid rgba(197,151,62,0.1)`,
+          borderBottom:`1px solid rgba(124,179,66,0.1)`,
           display:'flex', alignItems:'center', padding:'0 24px',
           gap:16, flexShrink:0, boxShadow:'0 2px 20px rgba(0,0,0,0.25)',
         }}>
@@ -650,7 +650,7 @@ const CourseWatch: React.FC = () => {
 
           {lessonLoading ? (
             <div style={{ flex:1, display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:14, minHeight:300 }}>
-              <div style={{ width:44, height:44, borderRadius:'50%', border:`4px solid rgba(197,151,62,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite' }} />
+              <div style={{ width:44, height:44, borderRadius:'50%', border:`4px solid rgba(124,179,66,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite' }} />
               <span style={{ color:'#9A8080', fontSize:14, fontWeight:600 }}>{t('courseWatch.loadingLesson', 'Loading lesson…')}</span>
             </div>
           ) : selectedLesson ? (
@@ -683,14 +683,14 @@ const CourseWatch: React.FC = () => {
 
                 {/* QUIZ */}
                 {selectedLesson.contentType === 'QUIZ' && (
-                  <div style={{ padding:'44px 52px', textAlign:'center', background: quizPassed ? 'linear-gradient(135deg,rgba(45,95,63,0.12),rgba(45,95,63,0.04))' : 'linear-gradient(135deg,rgba(197,151,62,0.07),rgba(101,28,50,0.07))' }}>
-                    <div style={{ width:80, height:80, borderRadius:'50%', margin:'0 auto 18px', background: quizPassed ? 'rgba(74,222,128,0.1)' : 'rgba(197,151,62,0.1)', border:`2px solid ${quizPassed?'rgba(74,222,128,0.25)':'rgba(197,151,62,0.25)'}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                  <div style={{ padding:'44px 52px', textAlign:'center', background: quizPassed ? 'linear-gradient(135deg,rgba(45,95,63,0.12),rgba(45,95,63,0.04))' : 'linear-gradient(135deg,rgba(124,179,66,0.07),rgba(24,24,24,0.07))' }}>
+                    <div style={{ width:80, height:80, borderRadius:'50%', margin:'0 auto 18px', background: quizPassed ? 'rgba(74,222,128,0.1)' : 'rgba(124,179,66,0.1)', border:`2px solid ${quizPassed?'rgba(74,222,128,0.25)':'rgba(124,179,66,0.25)'}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
                       <i className={`fa-solid ${quizPassed?'fa-trophy':'fa-circle-question'}`} style={{ fontSize:34, color:quizPassed?'#4ADE80':GOLD }} />
                     </div>
                     <h5 style={{ color:WHITE, fontWeight:800, fontSize:18, marginBottom:8 }}>{selectedLesson.title}</h5>
 
                     {quizLoading ? (
-                      <div><div style={{ width:26, height:26, borderRadius:'50%', border:`3px solid rgba(197,151,62,0.25)`, borderTopColor:GOLD, animation:'spin 1s linear infinite', margin:'16px auto 10px' }} /></div>
+                      <div><div style={{ width:26, height:26, borderRadius:'50%', border:`3px solid rgba(124,179,66,0.25)`, borderTopColor:GOLD, animation:'spin 1s linear infinite', margin:'16px auto 10px' }} /></div>
                     ) : lessonQuiz ? (
                       <>
                         <p style={{ color:'rgba(255,255,255,0.45)', fontSize:13, marginBottom:16 }}>
@@ -724,7 +724,7 @@ const CourseWatch: React.FC = () => {
 
                         {lessonQuiz.status === 'PUBLISHED' ? (
                           canStart ? (
-                            <button onClick={() => openQuiz(lessonQuiz.id)} style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'12px 32px', borderRadius:12, border:'none', cursor:'pointer', background:`linear-gradient(135deg,${GOLD},#A67825)`, color:WHITE, fontWeight:800, fontSize:15, boxShadow:'0 6px 20px rgba(197,151,62,0.3)' }}>
+                            <button onClick={() => openQuiz(lessonQuiz.id)} style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'12px 32px', borderRadius:12, border:'none', cursor:'pointer', background:`linear-gradient(135deg,${GOLD},#A67825)`, color:WHITE, fontWeight:800, fontSize:15, boxShadow:'0 6px 20px rgba(124,179,66,0.3)' }}>
                               <i className="fa-solid fa-play" />{quizAttempts.length===0?'Start Quiz':'Retake Quiz'}
                             </button>
                           ) : quizPassed ? (
@@ -746,7 +746,7 @@ const CourseWatch: React.FC = () => {
                       <>
                         <p style={{ color:'rgba(255,255,255,0.35)', fontSize:13, marginBottom:4 }}>The instructor hasn't linked a quiz to this lesson yet.</p>
                         <p style={{ color:'rgba(255,255,255,0.2)', fontSize:12, marginBottom:20 }}>Check back soon or browse available quizzes.</p>
-                        <Link to={routes.studentQuiz} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 22px', borderRadius:10, border:`1px solid rgba(197,151,62,0.3)`, background:'rgba(197,151,62,0.07)', color:GOLD, textDecoration:'none', fontWeight:700, fontSize:14 }}>
+                        <Link to={routes.studentQuiz} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 22px', borderRadius:10, border:`1px solid rgba(124,179,66,0.3)`, background:'rgba(124,179,66,0.07)', color:GOLD, textDecoration:'none', fontWeight:700, fontSize:14 }}>
                           <i className="fa-solid fa-list" />Browse All Quizzes
                         </Link>
                       </>
@@ -758,12 +758,12 @@ const CourseWatch: React.FC = () => {
               {/* ── Lesson info bar ── */}
               <div style={{
                 background:WHITE, padding:'14px 28px', flexShrink:0,
-                borderBottom:`1px solid rgba(197,151,62,0.1)`,
+                borderBottom:`1px solid rgba(124,179,66,0.1)`,
                 display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:12,
-                boxShadow:'0 2px 12px rgba(78,20,32,0.05)',
+                boxShadow:'0 2px 12px rgba(24,24,24,0.05)',
               }}>
                 <div style={{ minWidth:0 }}>
-                  <h5 style={{ fontFamily:"'Playfair Display',serif", fontSize:17, fontWeight:800, color:'#2C1810', margin:'0 0 3px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                  <h5 style={{ fontFamily:"'Playfair Display',serif", fontSize:17, fontWeight:800, color:'#33373D', margin:'0 0 3px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
                     {selectedLesson.title}
                   </h5>
                   <span style={{ fontSize:12, color:'#9A8080', fontWeight:600 }}>
@@ -771,14 +771,14 @@ const CourseWatch: React.FC = () => {
                   </span>
                 </div>
                 <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap' }}>
-                  <button onClick={() => goTo(-1)} disabled={!hasPrev} style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 16px', borderRadius:8, border:`1.5px solid rgba(197,151,62,0.2)`, background:'transparent', color:hasPrev?BURG:'#c4b5b5', fontWeight:700, fontSize:13, cursor:hasPrev?'pointer':'not-allowed', transition:'all 0.2s' }}>
+                  <button onClick={() => goTo(-1)} disabled={!hasPrev} style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 16px', borderRadius:8, border:`1.5px solid rgba(124,179,66,0.2)`, background:'transparent', color:hasPrev?BURG:'#c4b5b5', fontWeight:700, fontSize:13, cursor:hasPrev?'pointer':'not-allowed', transition:'all 0.2s' }}>
                     <i className="fa-solid fa-chevron-left" style={{ fontSize:10 }} />Prev
                   </button>
-                  <button onClick={() => goTo(1)} disabled={!hasNext} style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 16px', borderRadius:8, border:`1.5px solid rgba(197,151,62,0.2)`, background:'transparent', color:hasNext?BURG:'#c4b5b5', fontWeight:700, fontSize:13, cursor:hasNext?'pointer':'not-allowed', transition:'all 0.2s' }}>
+                  <button onClick={() => goTo(1)} disabled={!hasNext} style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'8px 16px', borderRadius:8, border:`1.5px solid rgba(124,179,66,0.2)`, background:'transparent', color:hasNext?BURG:'#c4b5b5', fontWeight:700, fontSize:13, cursor:hasNext?'pointer':'not-allowed', transition:'all 0.2s' }}>
                     Next <i className="fa-solid fa-chevron-right" style={{ fontSize:10 }} />
                   </button>
                   {!isDone && selectedLesson.contentType !== 'QUIZ' && (
-                    <button onClick={markComplete} disabled={markingDone} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 18px', borderRadius:8, border:'none', cursor:'pointer', background:'linear-gradient(135deg,#2D5F3F,#22C55E)', color:WHITE, fontWeight:700, fontSize:13, boxShadow:'0 4px 12px rgba(45,95,63,0.28)', opacity:markingDone?0.7:1, transition:'all 0.2s' }}>
+                    <button onClick={markComplete} disabled={markingDone} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'8px 18px', borderRadius:8, border:'none', cursor:'pointer', background:'linear-gradient(135deg,#2F6F8F,#22C55E)', color:WHITE, fontWeight:700, fontSize:13, boxShadow:'0 4px 12px rgba(45,95,63,0.28)', opacity:markingDone?0.7:1, transition:'all 0.2s' }}>
                       {markingDone ? <div style={{ width:13, height:13, borderRadius:'50%', border:'2px solid rgba(255,255,255,0.4)', borderTopColor:WHITE, animation:'spin 0.8s linear infinite' }} /> : <i className="fa-solid fa-circle-check" />}
                       Mark Complete
                     </button>
@@ -792,15 +792,15 @@ const CourseWatch: React.FC = () => {
               </div>
 
               {/* ── Tabs ── */}
-              <div style={{ background:IVORY, padding:'18px 28px 0', flexShrink:0, borderBottom:`1px solid rgba(197,151,62,0.08)` }}>
-                <div style={{ display:'inline-flex', gap:3, background:WHITE, borderRadius:10, padding:4, boxShadow:'0 2px 14px rgba(78,20,32,0.06)', border:`1px solid rgba(197,151,62,0.1)` }}>
+              <div style={{ background:IVORY, padding:'18px 28px 0', flexShrink:0, borderBottom:`1px solid rgba(124,179,66,0.08)` }}>
+                <div style={{ display:'inline-flex', gap:3, background:WHITE, borderRadius:10, padding:4, boxShadow:'0 2px 14px rgba(24,24,24,0.06)', border:`1px solid rgba(124,179,66,0.1)` }}>
                   {(['overview','resources'] as const).map(tab => (
                     <button key={tab} onClick={() => setActiveTab(tab)} style={{
                       padding:'8px 22px', border:'none', borderRadius:7, cursor:'pointer',
                       fontWeight:700, fontSize:13, textTransform:'capitalize',
                       background: activeTab===tab ? `linear-gradient(135deg,${BURG},${BURG_D})` : 'transparent',
                       color: activeTab===tab ? WHITE : '#7A6060',
-                      boxShadow: activeTab===tab ? '0 4px 14px rgba(101,28,50,0.25)' : 'none',
+                      boxShadow: activeTab===tab ? '0 4px 14px rgba(24,24,24,0.25)' : 'none',
                       transition:'all 0.2s', position:'relative',
                     }}>
                       {tab}
@@ -833,7 +833,7 @@ const CourseWatch: React.FC = () => {
                       </div>
                     )}
                     {course?.whatYouWillLearn && (
-                      <div style={{ ...panelStyle, background:`linear-gradient(135deg,rgba(197,151,62,0.03),${WHITE})`, border:`1px solid rgba(197,151,62,0.1)` }}>
+                      <div style={{ ...panelStyle, background:`linear-gradient(135deg,rgba(124,179,66,0.03),${WHITE})`, border:`1px solid rgba(124,179,66,0.1)` }}>
                         <h6 style={panelTitle}>What You'll Learn</h6>
                         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))', gap:'8px 16px' }}>
                           {course.whatYouWillLearn.split('\n').filter(Boolean).map((item, i) => (
@@ -899,7 +899,7 @@ const CourseWatch: React.FC = () => {
                             gif:  { icon:'fa-file-image',     color:'#8B5CF6', bg:'rgba(139,92,246,0.08)' },
                             mp4:  { icon:'fa-file-video',     color:'#0EA5E9', bg:'rgba(14,165,233,0.08)' },
                           };
-                          const fc = fileMap[ext] ?? { icon:'fa-file', color:BURG, bg:'rgba(101,28,50,0.06)' };
+                          const fc = fileMap[ext] ?? { icon:'fa-file', color:BURG, bg:'rgba(24,24,24,0.06)' };
                           const sz = res.size ? (res.size>1024*1024?`${(res.size/1024/1024).toFixed(1)} MB`:`${Math.round(res.size/1024)} KB`) : '';
                           const _fileUrl = getFileUrl(res.url) ?? res.url;
 
@@ -911,9 +911,9 @@ const CourseWatch: React.FC = () => {
                                 style={{
                                   display:'flex', alignItems:'center', gap:14, padding:'14px 18px',
                                   borderRadius:12, cursor:'pointer',
-                                  background: isSel ? 'rgba(101,28,50,0.04)' : WHITE,
-                                  border:`1.5px solid ${isSel?'rgba(101,28,50,0.2)':'rgba(197,151,62,0.12)'}`,
-                                  boxShadow: isSel ? '0 4px 20px rgba(101,28,50,0.1)' : '0 1px 6px rgba(78,20,32,0.05)',
+                                  background: isSel ? 'rgba(24,24,24,0.04)' : WHITE,
+                                  border:`1.5px solid ${isSel?'rgba(24,24,24,0.2)':'rgba(124,179,66,0.12)'}`,
+                                  boxShadow: isSel ? '0 4px 20px rgba(24,24,24,0.1)' : '0 1px 6px rgba(24,24,24,0.05)',
                                   transition:'all 0.2s',
                                 }}
                               >
@@ -921,14 +921,14 @@ const CourseWatch: React.FC = () => {
                                   <i className={`fa-solid ${fc.icon}`} style={{ fontSize:22, color:fc.color }} />
                                 </div>
                                 <div style={{ flex:1, minWidth:0 }}>
-                                  <p style={{ margin:0, fontWeight:700, fontSize:14, color:'#2C1810', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{res.name}</p>
+                                  <p style={{ margin:0, fontWeight:700, fontSize:14, color:'#33373D', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{res.name}</p>
                                   <div style={{ display:'flex', alignItems:'center', gap:8, marginTop:4 }}>
                                     <span style={{ fontSize:10, fontWeight:800, padding:'2px 8px', borderRadius:4, background:fc.bg, color:fc.color, textTransform:'uppercase', letterSpacing:'0.3px' }}>{ext||res.type}</span>
                                     {sz && <span style={{ fontSize:11, color:'#9A8080' }}>{sz}</span>}
                                   </div>
                                 </div>
                                 <div style={{ display:'flex', gap:8, flexShrink:0 }}>
-                                  <button onClick={e => { e.stopPropagation(); setActiveRes(isSel?null:res); }} style={{ width:36, height:36, borderRadius:8, border:`1px solid ${isSel?'rgba(101,28,50,0.2)':'rgba(197,151,62,0.2)'}`, background:isSel?'rgba(101,28,50,0.06)':'rgba(197,151,62,0.06)', color:isSel?BURG:GOLD, display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', fontSize:14 }} title={isSel?'Close preview':'Preview'}>
+                                  <button onClick={e => { e.stopPropagation(); setActiveRes(isSel?null:res); }} style={{ width:36, height:36, borderRadius:8, border:`1px solid ${isSel?'rgba(24,24,24,0.2)':'rgba(124,179,66,0.2)'}`, background:isSel?'rgba(24,24,24,0.06)':'rgba(124,179,66,0.06)', color:isSel?BURG:GOLD, display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer', fontSize:14 }} title={isSel?'Close preview':'Preview'}>
                                     <i className={`fa-solid ${isSel?'fa-chevron-up':'fa-eye'}`} />
                                   </button>
                                 </div>
@@ -938,11 +938,11 @@ const CourseWatch: React.FC = () => {
                               {isSel && (() => {
                                 const v = getViewer(res);
                                 return (
-                                  <div style={{ marginTop:12, width:'80%', marginLeft:'auto', marginRight:'auto', borderRadius:12, overflow:'hidden', border:`1.5px solid rgba(101,28,50,0.15)`, boxShadow:'0 8px 30px rgba(78,20,32,0.1)', background:WHITE }}>
+                                  <div style={{ marginTop:12, width:'80%', marginLeft:'auto', marginRight:'auto', borderRadius:12, overflow:'hidden', border:`1.5px solid rgba(24,24,24,0.15)`, boxShadow:'0 8px 30px rgba(24,24,24,0.1)', background:WHITE }}>
                                     {/* Toolbar */}
-                                    <div style={{ padding:'10px 16px', background:'rgba(101,28,50,0.03)', borderBottom:'1px solid rgba(197,151,62,0.1)', display:'flex', alignItems:'center', gap:10 }}>
+                                    <div style={{ padding:'10px 16px', background:'rgba(24,24,24,0.03)', borderBottom:'1px solid rgba(124,179,66,0.1)', display:'flex', alignItems:'center', gap:10 }}>
                                       <i className={`fa-solid ${fc.icon}`} style={{ color:fc.color, fontSize:14 }} />
-                                      <span style={{ fontWeight:700, fontSize:13, color:'#2C1810' }}>{res.name}</span>
+                                      <span style={{ fontWeight:700, fontSize:13, color:'#33373D' }}>{res.name}</span>
                                       <span style={{ marginLeft:'auto', fontSize:11, color:'#9A8080', display:'flex', alignItems:'center', gap:4 }}>
                                         <i className="fa-solid fa-lock" style={{ fontSize:10, color:GOLD }} />
                                         Read only
@@ -958,7 +958,7 @@ const CourseWatch: React.FC = () => {
                                       <div style={{ width:'100%', height:780, background:'#525659', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
                                         {pdfBlobLoading && (
                                           <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:14 }}>
-                                            <div style={{ width:44, height:44, borderRadius:'50%', border:'4px solid rgba(197,151,62,0.2)', borderTopColor:'#C5973E', animation:'spin 0.9s linear infinite' }} />
+                                            <div style={{ width:44, height:44, borderRadius:'50%', border:'4px solid rgba(124,179,66,0.2)', borderTopColor:'#7CB342', animation:'spin 0.9s linear infinite' }} />
                                             <span style={{ color:'rgba(255,255,255,0.5)', fontSize:13, fontWeight:600 }}>Loading PDF…</span>
                                           </div>
                                         )}
@@ -1001,7 +1001,7 @@ const CourseWatch: React.FC = () => {
                                     {v.type==='none' && (
                                       <div style={{ padding:'48px 24px', textAlign:'center', color:'#9A8080' }}>
                                         <i className={`fa-solid ${fc.icon}`} style={{ fontSize:52, color:fc.color, display:'block', marginBottom:16, opacity:0.5 }} />
-                                        <p style={{ fontWeight:700, fontSize:15, color:'#2C1810', marginBottom:8 }}>Preview not available for this file type</p>
+                                        <p style={{ fontWeight:700, fontSize:15, color:'#33373D', marginBottom:8 }}>Preview not available for this file type</p>
                                         <p style={{ fontSize:13, display:'flex', alignItems:'center', justifyContent:'center', gap:6 }}>
                                           <i className="fa-solid fa-lock" style={{ color:GOLD }} />
                                           This resource is available for reading on the platform only
@@ -1022,8 +1022,8 @@ const CourseWatch: React.FC = () => {
             </>
           ) : (
             <div style={{ flex:1, display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', color:'#9A8080', gap:12, minHeight:400 }}>
-              <div style={{ width:72, height:72, borderRadius:'50%', background:'rgba(197,151,62,0.06)', border:`2px solid rgba(197,151,62,0.12)`, display:'flex', alignItems:'center', justifyContent:'center' }}>
-                <i className="fa-solid fa-circle-play" style={{ fontSize:30, color:'rgba(197,151,62,0.4)' }} />
+              <div style={{ width:72, height:72, borderRadius:'50%', background:'rgba(124,179,66,0.06)', border:`2px solid rgba(124,179,66,0.12)`, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                <i className="fa-solid fa-circle-play" style={{ fontSize:30, color:'rgba(124,179,66,0.4)' }} />
               </div>
               <p style={{ margin:0, fontSize:14, fontWeight:600 }}>Select a lesson to begin</p>
             </div>
@@ -1034,7 +1034,7 @@ const CourseWatch: React.FC = () => {
       {/* ══════════ QUIZ OVERLAY ══════════ */}
       {quizOpen && (
         <div style={{ position:'fixed', inset:0, zIndex:9999, background:'rgba(8,3,12,0.92)', backdropFilter:'blur(10px)', display:'flex', alignItems:'flex-start', justifyContent:'center', overflowY:'auto', padding:'28px 16px' }}>
-          <div style={{ width:'100%', maxWidth:720, background:WHITE, borderRadius:20, boxShadow:'0 24px 80px rgba(0,0,0,0.5)', border:`1px solid rgba(197,151,62,0.15)`, overflow:'hidden', position:'relative' }}>
+          <div style={{ width:'100%', maxWidth:720, background:WHITE, borderRadius:20, boxShadow:'0 24px 80px rgba(0,0,0,0.5)', border:`1px solid rgba(124,179,66,0.15)`, overflow:'hidden', position:'relative' }}>
             {quizPhase !== 'quiz' && (
               <button onClick={closeQuiz} style={{ position:'absolute', top:14, right:14, zIndex:2, background:'rgba(107,29,42,0.06)', border:'1px solid rgba(107,29,42,0.12)', borderRadius:8, width:34, height:34, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', color:BURG }}>
                 <i className="fa-solid fa-xmark" style={{ fontSize:16 }} />
@@ -1044,7 +1044,7 @@ const CourseWatch: React.FC = () => {
 
               {quizPhase === 'loading' && (
                 <div style={{ textAlign:'center', padding:'56px 0' }}>
-                  <div style={{ width:52, height:52, borderRadius:'50%', border:`4px solid rgba(197,151,62,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite', margin:'0 auto 16px' }} />
+                  <div style={{ width:52, height:52, borderRadius:'50%', border:`4px solid rgba(124,179,66,0.15)`, borderTopColor:GOLD, animation:'spin 0.9s linear infinite', margin:'0 auto 16px' }} />
                   <p style={{ color:'#9A8080', fontSize:15 }}>Preparing your quiz…</p>
                 </div>
               )}
@@ -1054,19 +1054,19 @@ const CourseWatch: React.FC = () => {
                   <i className="fa-solid fa-circle-xmark" style={{ fontSize:54, color:BURG_D, display:'block', marginBottom:16 }} />
                   <h5 style={{ color:BURG_D, marginBottom:8 }}>Unable to Load Quiz</h5>
                   <p style={{ color:'#9A8080', marginBottom:28, fontSize:14 }}>{quizErr}</p>
-                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(101,28,50,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>Close</button>
+                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>Close</button>
                 </div>
               )}
 
               {quizPhase === 'violation' && (
                 <div style={{ textAlign:'center', padding:'48px 0' }}>
-                  <div style={{ width:84, height:84, borderRadius:'50%', margin:'0 auto 20px', display:'flex', alignItems:'center', justifyContent:'center', background:`rgba(197,151,62,0.09)`, border:`3px solid rgba(197,151,62,0.22)` }}>
+                  <div style={{ width:84, height:84, borderRadius:'50%', margin:'0 auto 20px', display:'flex', alignItems:'center', justifyContent:'center', background:`rgba(124,179,66,0.09)`, border:`3px solid rgba(124,179,66,0.22)` }}>
                     <i className="fa-solid fa-triangle-exclamation" style={{ fontSize:40, color:GOLD }} />
                   </div>
                   <h3 style={{ fontSize:22, fontWeight:800, color:BURG_D, marginBottom:12 }}>Quiz Terminated</h3>
                   <p style={{ color:'#9A8080', fontSize:14, marginBottom:6 }}>You switched tabs. Score submitted as <strong style={{ color:BURG_D }}>0</strong>.</p>
                   <p style={{ color:'#9A8080', fontSize:12, marginBottom:28 }}>This action is logged and cannot be reversed.</p>
-                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(101,28,50,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer' }}>Back to Course</button>
+                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer' }}>Back to Course</button>
                 </div>
               )}
 
@@ -1074,9 +1074,9 @@ const CourseWatch: React.FC = () => {
                 <div style={{ maxWidth:540, margin:'0 auto' }}>
                   <div style={{ textAlign:'center', marginBottom:26 }}>
                     <div style={{ width:90, height:90, borderRadius:'50%', margin:'0 auto 18px', display:'flex', alignItems:'center', justifyContent:'center', background:qResult.passed?'rgba(45,95,63,0.09)':'rgba(139,35,53,0.07)', border:`3px solid ${qResult.passed?'rgba(45,95,63,0.22)':'rgba(139,35,53,0.18)'}` }}>
-                      <i className={`fa-solid ${qResult.passed?'fa-circle-check':'fa-circle-xmark'}`} style={{ fontSize:46, color:qResult.passed?'#2D5F3F':BURG_D }} />
+                      <i className={`fa-solid ${qResult.passed?'fa-circle-check':'fa-circle-xmark'}`} style={{ fontSize:46, color:qResult.passed?'#2F6F8F':BURG_D }} />
                     </div>
-                    <h3 style={{ fontSize:26, fontWeight:800, margin:'0 0 8px', color:qResult.passed?'#2D5F3F':BURG_D }}>
+                    <h3 style={{ fontSize:26, fontWeight:800, margin:'0 0 8px', color:qResult.passed?'#2F6F8F':BURG_D }}>
                       {qResult.passed?'🎉 You Passed!':'Not Passed'}
                     </h3>
                     <p style={{ color:'#9A8080', fontSize:14, margin:0 }}>
@@ -1085,9 +1085,9 @@ const CourseWatch: React.FC = () => {
                   </div>
                   <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginBottom:22 }}>
                     {[
-                      { label:'Points Earned', value:qResult.score,                                         color:qResult.passed?'#2D5F3F':BURG_D },
+                      { label:'Points Earned', value:qResult.score,                                         color:qResult.passed?'#2F6F8F':BURG_D },
                       { label:'Total Points',  value:qResult.totalPoints,                                   color:GOLD },
-                      { label:'Your Score',    value:`${Math.round((qResult.percentage??0)*10)/10}%`,       color:qResult.passed?'#2D5F3F':BURG_D },
+                      { label:'Your Score',    value:`${Math.round((qResult.percentage??0)*10)/10}%`,       color:qResult.passed?'#2F6F8F':BURG_D },
                     ].map(c => (
                       <div key={c.label} style={{ padding:'16px 10px', borderRadius:12, textAlign:'center', background:`${c.color}10`, border:`1px solid ${c.color}22` }}>
                         <div style={{ fontSize:28, fontWeight:800, color:c.color, lineHeight:1.1, marginBottom:4 }}>{c.value}</div>
@@ -1097,10 +1097,10 @@ const CourseWatch: React.FC = () => {
                   </div>
                   <div style={{ height:10, borderRadius:5, background:'rgba(107,29,42,0.06)', overflow:'hidden', marginBottom:22, position:'relative' }}>
                     <div style={{ position:'absolute', left:`${quizData?.passingScore??70}%`, top:0, bottom:0, width:2, background:'rgba(107,29,42,0.22)', zIndex:2 }} />
-                    <div style={{ height:'100%', borderRadius:5, width:`${Math.min(Math.round((qResult.percentage??0)*10)/10,100)}%`, background:qResult.passed?'linear-gradient(90deg,#2D5F3F,#4ADE80)':`linear-gradient(90deg,${BURG_D},${GOLD})`, transition:'width 0.6s' }} />
+                    <div style={{ height:'100%', borderRadius:5, width:`${Math.min(Math.round((qResult.percentage??0)*10)/10,100)}%`, background:qResult.passed?'linear-gradient(90deg,#2F6F8F,#4ADE80)':`linear-gradient(90deg,${BURG_D},${GOLD})`, transition:'width 0.6s' }} />
                   </div>
                   <div style={{ display:'flex', justifyContent:'center' }}>
-                    <button onClick={closeQuiz} style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'11px 28px', borderRadius:10, border:`1.5px solid rgba(101,28,50,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>
+                    <button onClick={closeQuiz} style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'11px 28px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>
                       <i className="fa-solid fa-arrow-left" />Back to Course
                     </button>
                   </div>
@@ -1124,10 +1124,10 @@ const CourseWatch: React.FC = () => {
                     {/* Header */}
                     <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14, flexWrap:'wrap', gap:8 }}>
                       <div>
-                        <h5 style={{ margin:0, fontWeight:800, fontSize:17, fontFamily:"'Playfair Display',serif", color:'#2C1810' }}>{quizData.title}</h5>
-                        <span style={{ color:'#9A8080', fontSize:12 }}>Q {qIdx+1}/{totalQ} · <span style={{ color:answered===totalQ?'#2D5F3F':'#9A8080' }}>{answered}/{totalQ} answered</span></span>
+                        <h5 style={{ margin:0, fontWeight:800, fontSize:17, fontFamily:"'Playfair Display',serif", color:'#33373D' }}>{quizData.title}</h5>
+                        <span style={{ color:'#9A8080', fontSize:12 }}>Q {qIdx+1}/{totalQ} · <span style={{ color:answered===totalQ?'#2F6F8F':'#9A8080' }}>{answered}/{totalQ} answered</span></span>
                       </div>
-                      <div style={{ display:'flex', alignItems:'center', gap:8, padding:'8px 14px', borderRadius:10, border:`1.5px solid ${warn?BURG_D:'rgba(197,151,62,0.2)'}`, background:warn?'rgba(139,35,53,0.05)':'rgba(197,151,62,0.04)', fontWeight:800, fontSize:16, color:warn?BURG_D:'#2C1810' }}>
+                      <div style={{ display:'flex', alignItems:'center', gap:8, padding:'8px 14px', borderRadius:10, border:`1.5px solid ${warn?BURG_D:'rgba(124,179,66,0.2)'}`, background:warn?'rgba(139,35,53,0.05)':'rgba(124,179,66,0.04)', fontWeight:800, fontSize:16, color:warn?BURG_D:'#33373D' }}>
                         <i className="fa-solid fa-stopwatch" style={{ fontSize:14, color:warn?BURG_D:GOLD }} />
                         {fmtTime(timeLeft)}
                       </div>
@@ -1139,22 +1139,22 @@ const CourseWatch: React.FC = () => {
                         const isAns = answers.some(a => a.questionId === quizData.questions[i].id);
                         const isCur = i === qIdx;
                         return (
-                          <button key={i} onClick={() => setQIdx(i)} style={{ width:32, height:32, borderRadius:7, border:'none', cursor:'pointer', fontSize:11, fontWeight:800, background:isCur?BURG:isAns?'rgba(45,95,63,0.1)':'rgba(0,0,0,0.05)', color:isCur?WHITE:isAns?'#2D5F3F':'#9A8080', outline:isCur?`2px solid ${BURG}`:'none', outlineOffset:2, transition:'all 0.15s' }}>{i+1}</button>
+                          <button key={i} onClick={() => setQIdx(i)} style={{ width:32, height:32, borderRadius:7, border:'none', cursor:'pointer', fontSize:11, fontWeight:800, background:isCur?BURG:isAns?'rgba(45,95,63,0.1)':'rgba(0,0,0,0.05)', color:isCur?WHITE:isAns?'#2F6F8F':'#9A8080', outline:isCur?`2px solid ${BURG}`:'none', outlineOffset:2, transition:'all 0.15s' }}>{i+1}</button>
                         );
                       })}
                     </div>
 
                     {/* Question */}
-                    <div style={{ background:'rgba(101,28,50,0.02)', borderRadius:12, padding:'18px 22px', border:'1px solid rgba(197,151,62,0.1)', marginBottom:18 }}>
+                    <div style={{ background:'rgba(24,24,24,0.02)', borderRadius:12, padding:'18px 22px', border:'1px solid rgba(124,179,66,0.1)', marginBottom:18 }}>
                       <div style={{ display:'flex', justifyContent:'space-between', gap:12, marginBottom:14 }}>
-                        <h6 style={{ margin:0, lineHeight:1.55, fontWeight:700, fontSize:15, color:'#2C1810' }}>{Q.text}</h6>
-                        <span style={{ flexShrink:0, padding:'3px 10px', borderRadius:6, fontSize:11, fontWeight:800, background:`rgba(197,151,62,0.1)`, color:GOLD }}>{Q.points} pt{Q.points!==1?'s':''}</span>
+                        <h6 style={{ margin:0, lineHeight:1.55, fontWeight:700, fontSize:15, color:'#33373D' }}>{Q.text}</h6>
+                        <span style={{ flexShrink:0, padding:'3px 10px', borderRadius:6, fontSize:11, fontWeight:800, background:`rgba(124,179,66,0.1)`, color:GOLD }}>{Q.points} pt{Q.points!==1?'s':''}</span>
                       </div>
                       {isMulti && <p style={{ color:'#9A8080', fontSize:12, margin:'0 0 12px', display:'flex', alignItems:'center', gap:5 }}><i className="fa-solid fa-circle-info" /> Select all that apply</p>}
                       {Q.options.slice().sort((a:any,b:any)=>a.orderIndex-b.orderIndex).map((opt:any) => {
                         const isSel = curAns.includes(opt.id);
                         return (
-                          <div key={opt.id} onClick={() => toggleOpt(opt.id)} style={{ display:'flex', alignItems:'center', gap:12, padding:'11px 16px', marginBottom:7, borderRadius:10, border:`2px solid ${isSel?BURG:'rgba(0,0,0,0.08)'}`, background:isSel?'rgba(101,28,50,0.04)':'rgba(255,255,255,0.7)', cursor:'pointer', transition:'all 0.15s', userSelect:'none' }}>
+                          <div key={opt.id} onClick={() => toggleOpt(opt.id)} style={{ display:'flex', alignItems:'center', gap:12, padding:'11px 16px', marginBottom:7, borderRadius:10, border:`2px solid ${isSel?BURG:'rgba(0,0,0,0.08)'}`, background:isSel?'rgba(24,24,24,0.04)':'rgba(255,255,255,0.7)', cursor:'pointer', transition:'all 0.15s', userSelect:'none' }}>
                             <div style={{ width:20, height:20, borderRadius:isMulti?5:'50%', border:`2px solid ${isSel?BURG:'rgba(0,0,0,0.2)'}`, background:isSel?BURG:'transparent', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'center' }}>
                               {isSel && <i className="fa-solid fa-check" style={{ fontSize:10, color:WHITE }} />}
                             </div>
@@ -1166,15 +1166,15 @@ const CourseWatch: React.FC = () => {
 
                     {/* Nav */}
                     <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                      <button onClick={() => setQIdx(p => Math.max(0,p-1))} disabled={isFirst} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 20px', borderRadius:10, border:`1.5px solid rgba(101,28,50,0.18)`, background:'transparent', color:isFirst?'#c4b5b5':BURG, fontWeight:700, cursor:isFirst?'not-allowed':'pointer', fontSize:14 }}>
+                      <button onClick={() => setQIdx(p => Math.max(0,p-1))} disabled={isFirst} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 20px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.18)`, background:'transparent', color:isFirst?'#c4b5b5':BURG, fontWeight:700, cursor:isFirst?'not-allowed':'pointer', fontSize:14 }}>
                         <i className="fa-solid fa-arrow-left" />Prev
                       </button>
                       {!isLast ? (
-                        <button onClick={() => setQIdx(p=>p+1)} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${GOLD},#A67825)`, color:WHITE, fontWeight:800, cursor:'pointer', fontSize:14, boxShadow:`0 4px 14px rgba(197,151,62,0.28)` }}>
+                        <button onClick={() => setQIdx(p=>p+1)} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 24px', borderRadius:10, border:'none', background:`linear-gradient(135deg,${GOLD},#A67825)`, color:WHITE, fontWeight:800, cursor:'pointer', fontSize:14, boxShadow:`0 4px 14px rgba(124,179,66,0.28)` }}>
                           Next <i className="fa-solid fa-arrow-right" />
                         </button>
                       ) : (
-                        <button onClick={finalSubmit} disabled={!allAns||submitting} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 28px', borderRadius:10, border:'none', background:!allAns?'rgba(0,0,0,0.08)':`linear-gradient(135deg,${GOLD},#A67825)`, color:!allAns?'#9A8080':WHITE, fontWeight:800, cursor:!allAns?'not-allowed':'pointer', fontSize:14, boxShadow:allAns?`0 4px 14px rgba(197,151,62,0.28)`:'none', opacity:submitting?0.7:1 }} title={!allAns?`Answer all (${answered}/${totalQ})`:'Submit quiz'}>
+                        <button onClick={finalSubmit} disabled={!allAns||submitting} style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'10px 28px', borderRadius:10, border:'none', background:!allAns?'rgba(0,0,0,0.08)':`linear-gradient(135deg,${GOLD},#A67825)`, color:!allAns?'#9A8080':WHITE, fontWeight:800, cursor:!allAns?'not-allowed':'pointer', fontSize:14, boxShadow:allAns?`0 4px 14px rgba(124,179,66,0.28)`:'none', opacity:submitting?0.7:1 }} title={!allAns?`Answer all (${answered}/${totalQ})`:'Submit quiz'}>
                           {submitting?<div style={{ width:13,height:13,borderRadius:'50%',border:'2px solid rgba(255,255,255,0.4)',borderTopColor:WHITE,animation:'spin 0.8s linear infinite' }} />:<i className="fa-solid fa-paper-plane" />}
                           Submit Quiz
                         </button>

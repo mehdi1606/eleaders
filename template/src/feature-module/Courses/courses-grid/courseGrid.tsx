@@ -37,7 +37,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
       <i
         key={i}
         className="fa-solid fa-star"
-        style={{ color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(197,145,44,0.22)', fontSize: '0.6rem' }}
+        style={{ color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(124,179,66,0.22)', fontSize: '0.6rem' }}
       />
     ))}
   </>
@@ -98,14 +98,14 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
         background: '#fff',
         borderRadius: 14,
         overflow: 'hidden',
-        boxShadow: '0 2px 16px rgba(78,20,32,0.07)',
-        border: '1px solid rgba(197,145,44,0.1)',
+        boxShadow: '0 2px 16px rgba(24,24,24,0.07)',
+        border: '1px solid rgba(124,179,66,0.1)',
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
         transition: 'box-shadow 0.3s ease',
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 32px rgba(78,20,32,0.14)'; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 32px rgba(24,24,24,0.14)'; }}
     >
       {/* Thumbnail */}
       <Link
@@ -126,16 +126,16 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
         {/* Overlay gradient */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(to top, rgba(78,20,32,0.5) 0%, transparent 55%)',
+          background: 'linear-gradient(to top, rgba(24,24,24,0.5) 0%, transparent 55%)',
           pointerEvents: 'none',
         }} />
 
         {/* Category badge */}
         <span style={{
           position: 'absolute', top: 12, left: 12,
-          background: 'rgba(78,20,32,0.85)',
+          background: 'rgba(24,24,24,0.85)',
           backdropFilter: 'blur(8px)',
-          color: '#C5912C', fontSize: '0.6rem', fontWeight: 700,
+          color: '#7CB342', fontSize: '0.6rem', fontWeight: 700,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           padding: '4px 10px', borderRadius: 20,
         }}>
@@ -149,7 +149,7 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
           style={{
             position: 'absolute', top: 10, right: 10,
             width: 32, height: 32, borderRadius: '50%',
-            background: inWishlist ? '#651C32' : 'rgba(255,255,255,0.9)',
+            background: inWishlist ? '#4E7D2C' : 'rgba(255,255,255,0.9)',
             border: 'none', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 2px 8px rgba(0,0,0,0.2)',
@@ -159,7 +159,7 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
         >
           <i
             className={inWishlist ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}
-            style={{ fontSize: 13, color: inWishlist ? '#fff' : '#651C32' }}
+            style={{ fontSize: 13, color: inWishlist ? '#fff' : '#4E7D2C' }}
           />
         </button>
 
@@ -167,8 +167,8 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
         {course.requiresPurchase && (
           <span style={{
             position: 'absolute', bottom: 10, left: 12,
-            background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-            color: '#4E1420', fontSize: '0.58rem', fontWeight: 700,
+            background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+            color: '#181818', fontSize: '0.58rem', fontWeight: 700,
             padding: '3px 10px', borderRadius: 20,
             display: 'flex', alignItems: 'center', gap: 4,
           }}>
@@ -211,7 +211,7 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
           </Link>
           <span style={{
             fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
-            color: '#651C32', background: 'rgba(101,28,50,0.07)',
+            color: '#4E7D2C', background: 'rgba(24,24,24,0.07)',
             padding: '3px 8px', borderRadius: 10,
           }}>
             {getLevelDisplay(course.level)}
@@ -240,14 +240,14 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: '0.85rem' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
             <Stars rating={course.ratingAverage ?? 0} />
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#C5912C', marginLeft: 3 }}>
+            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#7CB342', marginLeft: 3 }}>
               {(course.ratingAverage ?? 0).toFixed(1)}
             </span>
             <span style={{ fontSize: '0.65rem', color: 'rgba(58,30,32,0.4)' }}>
               ({course.ratingCount ?? 0})
             </span>
           </span>
-          <span style={{ color: 'rgba(197,145,44,0.4)', fontSize: '0.55rem' }}>✦</span>
+          <span style={{ color: 'rgba(124,179,66,0.4)', fontSize: '0.55rem' }}>✦</span>
           <span style={{ fontSize: '0.68rem', color: 'rgba(58,30,32,0.5)', display: 'flex', alignItems: 'center', gap: 4 }}>
             <i className="isax isax-video-play" style={{ fontSize: 12 }} />
             {course.lessonsCount ?? 0} {t('common.lessons', 'lessons')}
@@ -265,7 +265,7 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
               <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1A7F4B' }}>{t('courseList.free', 'Free')}</span>
             ) : (
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
-                <span style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', fontWeight: 800, color: '#4E1420' }}>
+                <span style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', fontWeight: 800, color: '#181818' }}>
                   ${course.price ?? 0}
                 </span>
                 {course.originalPrice && course.originalPrice > (course.price ?? 0) && (
@@ -281,8 +281,8 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem',
                 fontWeight: 600, textDecoration: 'none',
-                background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-                color: '#4E1420', boxShadow: '0 2px 8px rgba(197,145,44,0.3)',
+                background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+                color: '#181818', boxShadow: '0 2px 8px rgba(124,179,66,0.3)',
                 display: 'flex', alignItems: 'center', gap: 4,
               }}
             >
@@ -294,7 +294,7 @@ const CourseGridCard: React.FC<CourseGridCardProps> = ({
               style={{
                 padding: '7px 14px', borderRadius: 20, fontSize: '0.72rem',
                 fontWeight: 600, textDecoration: 'none',
-                background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
+                background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
                 color: '#fff',
                 display: 'flex', alignItems: 'center', gap: 4,
               }}
@@ -606,7 +606,7 @@ const CourseGrid: React.FC = () => {
               {t('courseList.allProgrammes', 'All Programmes')}
             </h1>
             <p className="sl-cl-hero__sub" data-aos="fade-up" data-aos-delay="160" data-aos-duration="700">
-              {t('courseList.heroSubtitle', 'Curated by master pastry artists — discover your perfect atelier experience')}
+              {t('courseList.heroSubtitle', 'Curated by master apprenants — discover your perfect atelier experience')}
             </p>
 
             {/* Search */}

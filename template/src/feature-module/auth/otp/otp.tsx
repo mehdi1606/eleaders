@@ -85,7 +85,7 @@ const Otp = () => {
                           {t('auth.otp.sliderAcademy', 'Academy')}
                         </h3>
                         <p>
-                          {t('auth.otp.sliderDesc', 'Master the art of luxury cake design with world-class instructors.')}
+                          {t('auth.otp.sliderDesc', 'Master the art of la formation professionnelle with world-class instructors.')}
                         </p>
                       </div>
                     </div>

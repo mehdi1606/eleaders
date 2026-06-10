@@ -20,11 +20,24 @@ class AuthService {
     return loginData;
   }
 
-  // Register new user (requires email verification before login)
+  // Register new student — backend sends a 6-digit code, returns NO tokens
   async register(userData: RegisterRequest): Promise<RegisterResponse> {
     const response = await api.post<RegisterResponse>('/auth/register', userData);
-    // Don't auto-login - user needs to verify email first
     return response.data;
+  }
+
+  // Confirm email with the 6-digit code → logs the student in (PENDING_VALIDATION)
+  async confirmCode(email: string, code: string): Promise<LoginResponse> {
+    const response = await api.post<LoginResponse>('/auth/confirm-code', { email, code });
+    const data = response.data;
+    this.setTokens(data);
+    this.setUser(data.user);
+    return data;
+  }
+
+  // Re-send a fresh confirmation code
+  async resendCode(email: string): Promise<void> {
+    await api.post('/auth/resend-code', { email });
   }
 
   // Logout from current session

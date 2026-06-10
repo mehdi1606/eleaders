@@ -108,7 +108,7 @@ const ResetPassword: React.FC = () => {
           <div className="sl-auth__panel-logo">
             <img
               src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-              alt="SARALÖWE Academy"
+              alt="E-leaders Academy"
               style={{ height: 56, width: 56, objectFit: "contain" }}
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
@@ -119,7 +119,7 @@ const ResetPassword: React.FC = () => {
             <span className="sl-auth__panel-headline--gold">{t("auth.login.panelInspire", "Inspire.")}</span>
           </h2>
           <p className="sl-auth__panel-desc">
-            {t("auth.login.panelDesc", "Join a world-class atelier where luxury cake design meets artisan mastery. Learn from podium-winning instructors and transform your passion.")}
+            {t("auth.login.panelDesc", "Join a world-class atelier where la formation professionnelle meets artisan mastery. Learn from podium-winning instructors and transform your passion.")}
           </p>
         </div>
       </div>
@@ -133,11 +133,11 @@ const ResetPassword: React.FC = () => {
             <Link to={route.homeone} className="sl-auth__logo-link">
               <img
                 src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                alt="SARALÖWE Academy"
+                alt="E-leaders Academy"
                 style={{ height: 42, width: 42, objectFit: "contain" }}
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
-              <span className="sl-auth__logo-text">SARALÖWE</span>
+              <span className="sl-auth__logo-text">E-leaders</span>
             </Link>
             <Link to={route.login} className="sl-auth__back-link">
               <i className="isax isax-arrow-left-2 me-1" />

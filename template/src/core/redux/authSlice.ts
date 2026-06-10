@@ -42,6 +42,18 @@ export const register = createAsyncThunk(
   }
 );
 
+export const confirmCode = createAsyncThunk(
+  'auth/confirmCode',
+  async ({ email, code }: { email: string; code: string }, { rejectWithValue }) => {
+    try {
+      const response = await authService.confirmCode(email, code);
+      return response.user;
+    } catch (error: unknown) {
+      return rejectWithValue(extractApiError(error, 'Confirmation failed. Please check the code and try again.'));
+    }
+  }
+);
+
 export const logout = createAsyncThunk('auth/logout', async () => {
   await authService.logout();
 });
@@ -106,6 +118,23 @@ const authSlice = createSlice({
         // User will be redirected to login page
       })
       .addCase(register.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload as string;
+      });
+
+    // Confirm email code → logs the student in (PENDING_VALIDATION)
+    builder
+      .addCase(confirmCode.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(confirmCode.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+        state.error = null;
+      })
+      .addCase(confirmCode.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload as string;
       });

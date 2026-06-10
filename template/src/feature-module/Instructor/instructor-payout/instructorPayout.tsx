@@ -43,10 +43,10 @@ const InstructorPayout = () => {
       {/* Info Banner */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', marginBottom: 24,
-        borderRadius: 'var(--lx-radius-sm)', background: 'rgba(197, 151, 62, 0.08)',
-        border: '1px solid rgba(197, 151, 62, 0.15)',
+        borderRadius: 'var(--lx-radius-sm)', background: 'rgba(124, 179, 66, 0.08)',
+        border: '1px solid rgba(124, 179, 66, 0.15)',
       }}>
-        <i className="isax isax-information" style={{ color: '#C5973E', flexShrink: 0 }} />
+        <i className="isax isax-information" style={{ color: '#7CB342', flexShrink: 0 }} />
         <span style={{ fontSize: 13, color: 'var(--lx-text-mid)', flex: 1 }}>
           Set up your payout method to receive earnings directly to your account.
         </span>
@@ -63,7 +63,7 @@ const InstructorPayout = () => {
             {/* Earnings Card */}
             <div style={{
               padding: 24, borderRadius: 'var(--lx-radius-lg)',
-              background: 'linear-gradient(135deg, var(--lx-primary) 0%, #4E1420 100%)',
+              background: 'linear-gradient(135deg, var(--lx-primary) 0%, #181818 100%)',
               color: '#fff', display: 'flex', alignItems: 'center', gap: 20,
             }}>
               <div style={{

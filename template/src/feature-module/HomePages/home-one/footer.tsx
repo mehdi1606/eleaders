@@ -2,7 +2,6 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../../router/all_routes'
-import PaymentBadges from '../../common/PaymentBadges'
 
 const Footer = () => {
     const { t } = useTranslation()
@@ -28,26 +27,26 @@ const Footer = () => {
 
                     {/* ── Brand column ── */}
                     <div className="col-lg-4">
-                        {/* SVG Logo — gold on dark */}
+                        {/* E-leaders wordmark */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '0.5rem' }}>
-                            <img
-                                src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                                alt="SARALÖWE Academy"
-                                style={{ width: 52, height: 52, objectFit: 'contain', flexShrink: 0 }}
-                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                            />
+                            <div style={{
+                                width: 52, height: 52, borderRadius: 12, flexShrink: 0,
+                                background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
+                                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                color: '#fff', fontWeight: 800, fontSize: 26, fontFamily: '"Montserrat", sans-serif',
+                            }}>E</div>
                             <div>
-                                <div className="sl-footer__brand-name">SARALÖWE</div>
-                                <div className="sl-footer__brand-sub">Academy of Couture Pastry Design</div>
+                                <div className="sl-footer__brand-name">E-leaders</div>
+                                <div className="sl-footer__brand-sub">by jlmalumni</div>
                             </div>
                         </div>
 
                         <div className="sl-footer__divider" />
 
                         <p className="sl-footer__description">
-                            {t('footer.descriptionLong', "The world's premier online destination for luxury cake design education. Expert-led programmes, industry-recognised certificates, and a global community of passionate pastry artists.")}
+                            {t('footer.descriptionLong', "Plateforme de formation gratuite pour les étudiants : des cours encadrés, un suivi de progression et un accompagnement de proximité par les coordinateurs.")}
                         </p>
-                        <div className="sl-footer__tagline">l'art du gâteau</div>
+                        <div className="sl-footer__tagline">former les leaders de demain</div>
 
                         <div className="sl-footer__social">
                             <a href="#" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
@@ -62,9 +61,7 @@ const Footer = () => {
                                 <div className="sl-footer__heading">{t('footer.learn', 'Learn')}</div>
                                 <ul className="sl-footer__links">
                                     <li><Link to={route.courseList}>{t('footer.allCourses', 'All Courses')}</Link></li>
-                                    <li><Link to={route.masterclass}>{t('footer.masterclasses', 'Masterclasses')}</Link></li>
                                     <li><Link to={route.instructorList}>{t('footer.instructors', 'Instructors')}</Link></li>
-                                    <li><Link to={route.pricingPlan}>{t('footer.pricing', 'Pricing')}</Link></li>
                                     <li><Link to={route.courseGrid}>{t('student.certificates.title', 'Certificates')}</Link></li>
                                 </ul>
                             </div>
@@ -96,13 +93,10 @@ const Footer = () => {
                 <div className="sl-footer__border" />
                 <div className="d-flex flex-column align-items-center gap-4">
 
-                    {/* Payment badges */}
-                    <PaymentBadges variant="dark" />
-
                     {/* Copyright + links row */}
                     <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 w-100">
                         <p className="sl-footer__copy mb-0">
-                            © {new Date().getFullYear()} SARALÖWE Academy. {t('footer.allRightsReserved', 'All rights reserved.')}
+                            © {new Date().getFullYear()} E-leaders By jlmalumni. {t('footer.allRightsReserved', 'All rights reserved.')}
                         </p>
                         <div className="sl-footer__bottom-links">
                             <Link to={route.termsConditions}>{t('footer.terms', 'Terms')}</Link>

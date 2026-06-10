@@ -113,25 +113,20 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/logout-all").permitAll()
                         .requestMatchers("/api/v1/auth/verify-email").permitAll()
                         .requestMatchers("/api/v1/auth/resend-verification").permitAll()
+                        // JLM email-code confirmation (public — pre-login)
+                        .requestMatchers("/api/v1/auth/confirm-code").permitAll()
+                        .requestMatchers("/api/v1/auth/resend-code").permitAll()
                         .requestMatchers("/api/v1/auth/forgot-password").permitAll()
                         .requestMatchers("/api/v1/auth/reset-password").permitAll()
                         .requestMatchers("/api/v1/auth/me").authenticated()
                         // register-admin: ADMIN only
                         .requestMatchers("/api/v1/auth/register-admin").hasRole("ADMIN")
                         .requestMatchers("/api/v1/public/**").permitAll()
-                        .requestMatchers("/api/v1/payments/webhook").permitAll()
-                        .requestMatchers("/api/v1/subscriptions/webhook").permitAll()
                         .requestMatchers("/api/v1/mux/webhook").permitAll()
-                        // CMI browser return after payment — GET/POST from CMI, no JWT.
-                        // okUrl → /return/success, failUrl → /return/failed (distinct URLs).
-                        .requestMatchers(HttpMethod.POST, "/api/v1/payments/cmi/return", "/api/v1/payments/cmi/return/**").permitAll()
-                        .requestMatchers(HttpMethod.GET,  "/api/v1/payments/cmi/return", "/api/v1/payments/cmi/return/**").permitAll()
-                        // CMI Chaabi server-to-server callback — no JWT (CMI posts without auth header)
-                        .requestMatchers(HttpMethod.POST, "/api/v1/payments/cmi/callback").permitAll()
-                        // Public transaction status polling — used by payment callback page even if JWT expired
-                        .requestMatchers(HttpMethod.GET, "/api/v1/payments/cmi/status/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/courses/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/categories/**").permitAll()
+                        // Public prefecture list + document requirements (registration dropdown)
+                        .requestMatchers(HttpMethod.GET, "/api/v1/prefectures", "/api/v1/prefectures/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/certificates/verify/**").permitAll()
                         .requestMatchers("/files/**").permitAll()
                         // Video streaming — token-gated, not JWT-gated
@@ -155,6 +150,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         // Instructor endpoints
                         .requestMatchers("/api/v1/instructor/**").hasAnyRole("INSTRUCTOR", "ADMIN")
+                        // Coordinator endpoints — prefecture-scoped student validation
+                        .requestMatchers("/api/v1/coordinator/**").hasAnyRole("COORDINATEUR", "ADMIN", "CHEF_DE_PROJET")
                         // All other requests need authentication
                         .anyRequest().authenticated()
                 )

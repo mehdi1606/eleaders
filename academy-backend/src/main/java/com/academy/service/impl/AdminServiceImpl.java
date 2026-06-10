@@ -3,8 +3,6 @@ package com.academy.service.impl;
 import com.academy.dto.response.CourseResponse;
 import com.academy.dto.response.DashboardResponse;
 import com.academy.dto.response.PageResponse;
-import com.academy.dto.response.TransactionResponse;
-import com.academy.dto.response.TransactionStatsResponse;
 import com.academy.dto.response.UserResponse;
 import com.academy.entity.Course;
 import com.academy.entity.PaymentTransaction;
@@ -76,38 +74,7 @@ public class AdminServiceImpl implements AdminService {
                 .build();
     }
 
-    @Override
-    public PageResponse<TransactionResponse> getTransactions(int page, int size) {
-        verifyAdmin();
-
-        Pageable pageable = PageRequest.of(page, size);
-        Page<PaymentTransaction> transactionsPage = transactionRepository.findAllByOrderByCreatedAtDesc(pageable);
-
-        // Map inside the transaction so the lazy User proxy is accessible
-        return PageResponse.from(transactionsPage, TransactionResponse::from);
-    }
-
-    @Override
-    public TransactionStatsResponse getTransactionStats() {
-        verifyAdmin();
-
-        // Realised revenue = COMPLETED CMI payments, aggregated across ALL rows in SQL
-        // (not just the current page) so the figures are correct under pagination.
-        BigDecimal totalRevenue        = transactionRepository.sumAmountByStatus(PaymentStatus.COMPLETED);
-        BigDecimal subscriptionRevenue = transactionRepository.sumAmountByStatusAndType(PaymentStatus.COMPLETED, "SUBSCRIPTION");
-        BigDecimal courseRevenue       = transactionRepository.sumAmountByStatusAndType(PaymentStatus.COMPLETED, "COURSE_PURCHASE");
-        BigDecimal pendingAmount       = transactionRepository.sumAmountByStatus(PaymentStatus.PENDING);
-
-        return TransactionStatsResponse.builder()
-                .totalRevenue(totalRevenue)
-                .subscriptionRevenue(subscriptionRevenue)
-                .courseRevenue(courseRevenue)
-                .pendingAmount(pendingAmount)
-                .completedCount(transactionRepository.countByStatus(PaymentStatus.COMPLETED))
-                .pendingCount(transactionRepository.countByStatus(PaymentStatus.PENDING))
-                .currency("MAD")
-                .build();
-    }
+    // Transaction listing/stats endpoints removed — the platform is free (no payments).
 
     @Override
     public Object getAnalytics(String period) {

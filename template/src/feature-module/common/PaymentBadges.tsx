@@ -1,5 +1,5 @@
 /**
- * PaymentBadges — SARALÖWE Academy
+ * PaymentBadges — E-leaders Academy
  * Displays all 7 accepted payment logos:
  *   • Chaabi Payment (CMI)  • CMI logo
  *   • Verified by Visa      • Mastercard SecureCode

@@ -405,11 +405,11 @@ const StudentCourse: React.FC = () => {
                     <div style={{
                       padding: '40px 32px', borderRadius: 'var(--lx-radius)',
                       background: 'linear-gradient(135deg, var(--lx-bg-warm, #fdf8f3) 0%, var(--lx-bg-structure, #f8f4ef) 100%)',
-                      border: '1.5px solid rgba(197, 151, 62, 0.18)',
+                      border: '1.5px solid rgba(124, 179, 66, 0.18)',
                       textAlign: 'center', marginBottom: 24,
                     }}>
-                      <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(197,151,62,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                        <i className="isax isax-medal-star" style={{ fontSize: 36, color: 'var(--lx-gold, #C5973E)' }} />
+                      <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'rgba(124,179,66,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+                        <i className="isax isax-medal-star" style={{ fontSize: 36, color: 'var(--lx-gold, #7CB342)' }} />
                       </div>
                       <p style={{ fontSize: 11, textTransform: 'uppercase', fontWeight: 700, color: 'var(--lx-text-muted)', letterSpacing: '1px', marginBottom: 12 }}>
                         {t('student.certificates.title', 'Certificate of Completion')}

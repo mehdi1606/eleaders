@@ -56,11 +56,11 @@ const ProfileCard = () => {
               <span
                 className="rounded-pill px-3 py-2 d-inline-flex align-items-center"
                 style={{
-                  background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 50%, #C5973E 100%)',
+                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
                   color: '#1a1a2e',
                   fontWeight: 700,
                   fontSize: '13px',
-                  boxShadow: '0 2px 10px rgba(197, 151, 62, 0.45)',
+                  boxShadow: '0 2px 10px rgba(124, 179, 66, 0.45)',
                   letterSpacing: '0.3px',
                 }}
               >

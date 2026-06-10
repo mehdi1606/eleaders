@@ -1,12 +1,8 @@
 package com.academy.service.impl;
 
-import com.academy.dto.request.RequestPayoutRequest;
 import com.academy.dto.response.CourseResponse;
 import com.academy.dto.response.DashboardResponse;
-import com.academy.dto.response.EarningResponse;
-import com.academy.dto.response.EarningsSummaryResponse;
 import com.academy.dto.response.PageResponse;
-import com.academy.dto.response.PayoutResponse;
 import com.academy.dto.response.UserResponse;
 import com.academy.entity.Course;
 import com.academy.entity.CourseEnrollment;
@@ -118,125 +114,8 @@ public class InstructorServiceImpl implements InstructorService {
         return monthly != null ? monthly : BigDecimal.ZERO;
     }
 
-    @Override
-    public EarningsSummaryResponse getEarningsSummary() {
-        User instructor = getCurrentInstructor();
-
-        BigDecimal total   = getTotalEarnings();
-        BigDecimal pending = getPendingEarnings();
-        BigDecimal monthly = getMonthlyEarnings();
-
-        // Total paid out (sum of completed payouts)
-        BigDecimal totalPaidOut = payoutRepository.sumCompletedPayoutsByInstructor(instructor);
-        if (totalPaidOut == null) totalPaidOut = BigDecimal.ZERO;
-
-        // Last 12 months breakdown
-        LocalDateTime twelveMonthsAgo = LocalDateTime.now().minusMonths(11)
-                .withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0).withNano(0);
-
-        List<Object[]> rows = earningRepository.getMonthlyEarnings(instructor.getId(), twelveMonthsAgo);
-
-        // Build a map: (year*100 + month) → amount
-        Map<Integer, BigDecimal> byYearMonth = new HashMap<>();
-        for (Object[] row : rows) {
-            int year  = ((Number) row[0]).intValue();
-            int month = ((Number) row[1]).intValue();
-            BigDecimal amount = row[2] instanceof BigDecimal
-                    ? (BigDecimal) row[2]
-                    : BigDecimal.valueOf(((Number) row[2]).doubleValue());
-            byYearMonth.put(year * 100 + month, amount);
-        }
-
-        // Fill in all 12 months (including months with no earnings → 0)
-        List<EarningsSummaryResponse.MonthlyBreakdown> breakdown = new ArrayList<>();
-        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("MMM yyyy");
-        LocalDateTime cursor = twelveMonthsAgo;
-        for (int i = 0; i < 12; i++) {
-            int key = cursor.getYear() * 100 + cursor.getMonthValue();
-            BigDecimal amount = byYearMonth.getOrDefault(key, BigDecimal.ZERO);
-            breakdown.add(EarningsSummaryResponse.MonthlyBreakdown.builder()
-                    .month(cursor.format(fmt))
-                    .amount(amount)
-                    .build());
-            cursor = cursor.plusMonths(1);
-        }
-
-        return EarningsSummaryResponse.builder()
-                .totalEarnings(total)
-                .pendingEarnings(pending)
-                .monthlyEarnings(monthly)
-                .totalPaidOut(totalPaidOut)
-                .monthlyBreakdown(breakdown)
-                .build();
-    }
-
-    // ── Paginated earnings / payouts ───────────────────────────────────────────
-
-    @Override
-    public PageResponse<EarningResponse> getEarnings(int page, int size) {
-        User instructor = getCurrentInstructor();
-        Pageable pageable = PageRequest.of(page, size);
-        Page<InstructorEarning> earningsPage =
-                earningRepository.findByInstructorOrderByCreatedAtDesc(instructor, pageable);
-
-        // Batch-fetch course names for all unique courseIds on this page
-        List<UUID> courseIds = earningsPage.getContent().stream()
-                .filter(e -> e.getCourseId() != null)
-                .map(InstructorEarning::getCourseId)
-                .distinct()
-                .collect(Collectors.toList());
-
-        Map<UUID, String> courseNameMap = courseIds.isEmpty()
-                ? new HashMap<>()
-                : courseRepository.findAllById(courseIds).stream()
-                        .collect(Collectors.toMap(Course::getId, Course::getTitle));
-
-        return PageResponse.from(earningsPage,
-                e -> EarningResponse.fromEntity(e,
-                        e.getCourseId() != null ? courseNameMap.get(e.getCourseId()) : null));
-    }
-
-    @Override
-    public PageResponse<PayoutResponse> getPayouts(int page, int size) {
-        User instructor = getCurrentInstructor();
-        Pageable pageable = PageRequest.of(page, size);
-        Page<InstructorPayout> payoutsPage =
-                payoutRepository.findByInstructorOrderByCreatedAtDesc(instructor, pageable);
-        return PageResponse.from(payoutsPage, PayoutResponse::fromEntity);
-    }
-
-    // ── Payout request ─────────────────────────────────────────────────────────
-
-    @Override
-    @Transactional
-    public PayoutResponse requestPayout(RequestPayoutRequest request) {
-        User instructor = getCurrentInstructor();
-
-        BigDecimal pendingAmount = getPendingEarnings();
-
-        if (request.getAmount().compareTo(minimumPayoutAmount) < 0) {
-            throw new BadRequestException("Minimum payout amount is " + minimumPayoutAmount + " MAD");
-        }
-
-        if (request.getAmount().compareTo(pendingAmount) > 0) {
-            throw new BadRequestException("Requested amount exceeds available pending earnings");
-        }
-
-        InstructorPayout payout = InstructorPayout.builder()
-                .instructor(instructor)
-                .amount(request.getAmount())
-                .paymentMethod(request.getPaymentMethod())
-                .bankAccountInfo(request.getBankAccountInfo())
-                .notes(request.getNotes())
-                .status(PayoutStatus.REQUESTED)
-                .build();
-
-        payout = payoutRepository.save(payout);
-        log.info("Payout requested by instructor: {} amount: {}",
-                instructor.getEmail(), request.getAmount());
-
-        return PayoutResponse.fromEntity(payout);
-    }
+    // Earnings summary / paginated earnings / payouts / payout request removed
+    // — free platform, no instructor payments.
 
     // ── Internal: create earning entry ────────────────────────────────────────
 

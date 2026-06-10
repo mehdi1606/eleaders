@@ -4,9 +4,9 @@ import { all_routes } from '../../router/all_routes';
 import { useTranslation } from 'react-i18next';
 
 /* ─── Design tokens ──────────────────────────────────────────── */
-const GOLD   = '#C5973E';
-const GOLD_L = '#DEBB6B';
-const BURG   = '#651C32';
+const GOLD   = '#7CB342';
+const GOLD_L = '#A5D26B';
+const BURG   = '#4E7D2C';
 const BURG_D = '#8B2335';
 const IVORY  = '#F7F4EE';
 const DARK   = '#1A1614';
@@ -38,19 +38,19 @@ const privacySections = [
     num: '01', icon: 'fa-building', title: 'Who We Are',
     content: (
       <>
-        <p style={bodyTxt}>This platform is operated by <strong style={{ color: BURG }}>Sara Cake Artist Academy</strong> — a premium online education platform dedicated to pastry arts, cake design, and culinary science.</p>
+        <p style={bodyTxt}>This platform is operated by <strong style={{ color: BURG }}>Sara Cake Artist Academy</strong> — a premium online education platform dedicated to pastry arts, formation, and culinary science.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 10 }}>
           {[
-            { icon: 'fa-building', label: 'Legal Entity', value: 'Sara Alaoui / SARALÖWE' },
+            { icon: 'fa-building', label: 'Legal Entity', value: 'Sara Alaoui / E-leaders' },
             { icon: 'fa-location-dot', label: 'Address', value: 'Available on request' },
             { icon: 'fa-envelope', label: 'Email', value: 'contact@saralowe.com' },
           ].map((item, i) => (
-            <div key={i} style={{ padding: '12px 14px', borderRadius: 12, background: `rgba(101,28,50,0.03)`, border: `1px solid rgba(101,28,50,0.1)` }}>
+            <div key={i} style={{ padding: '12px 14px', borderRadius: 12, background: `rgba(24,24,24,0.03)`, border: `1px solid rgba(24,24,24,0.1)` }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
                 <i className={`fa-solid ${item.icon}`} style={{ color: GOLD, fontSize: 12 }} />
                 <span style={{ fontSize: 10, fontWeight: 800, color: GOLD, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{item.label}</span>
               </div>
-              <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#2C1810' }}>{item.value}</p>
+              <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#33373D' }}>{item.value}</p>
             </div>
           ))}
         </div>
@@ -74,7 +74,7 @@ const privacySections = [
                 <i className={`fa-solid ${item.icon}`} style={{ color: item.color, fontSize: 14 }} />
               </div>
               <div>
-                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#2C1810' }}>{item.label}</p>
+                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#33373D' }}>{item.label}</p>
                 <p style={{ margin: 0, fontSize: 13, color: '#4b5563' }}>{item.desc}</p>
               </div>
             </div>
@@ -120,7 +120,7 @@ const privacySections = [
                 <i className={`fa-solid ${item.icon}`} style={{ color: item.color, fontSize: 14 }} />
               </div>
               <div>
-                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#2C1810' }}>{item.label}</p>
+                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#33373D' }}>{item.label}</p>
                 <p style={{ margin: 0, fontSize: 13, color: '#4b5563' }}>{item.desc}</p>
               </div>
             </div>
@@ -166,11 +166,11 @@ const privacySections = [
             { icon: 'fa-trash',      label: 'Delete your account' },
             { icon: 'fa-hand',       label: 'Withdraw consent' },
           ].map((item, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 12, background: `rgba(101,28,50,0.03)`, border: `1px solid rgba(101,28,50,0.1)` }}>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 12, background: `rgba(24,24,24,0.03)`, border: `1px solid rgba(24,24,24,0.1)` }}>
               <div style={{ width: 30, height: 30, borderRadius: 8, background: `${BURG}10`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <i className={`fa-solid ${item.icon}`} style={{ color: BURG, fontSize: 12 }} />
               </div>
-              <span style={{ fontSize: 13, fontWeight: 600, color: '#2C1810' }}>{item.label}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#33373D' }}>{item.label}</span>
             </div>
           ))}
         </div>
@@ -264,7 +264,7 @@ const refundSections = [
                 <i className={`fa-solid ${item.icon}`} style={{ color: item.color, fontSize: 14 }} />
               </div>
               <div>
-                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#2C1810' }}>{item.label}</p>
+                <p style={{ margin: '0 0 3px', fontWeight: 700, fontSize: 13, color: '#33373D' }}>{item.label}</p>
                 <p style={{ margin: 0, fontSize: 13, color: '#4b5563' }}>{item.desc}</p>
               </div>
             </div>
@@ -308,14 +308,14 @@ const SectionCard: React.FC<{
   num: string; icon: string; title: string;
   content: React.ReactNode; accent?: string;
 }> = ({ num, icon, title, content, accent = BURG }) => (
-  <div style={{ background: '#fff', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 24px rgba(78,20,32,0.06)', border: '1px solid rgba(197,145,62,0.1)' }}>
+  <div style={{ background: '#fff', borderRadius: 20, overflow: 'hidden', boxShadow: '0 2px 24px rgba(24,24,24,0.06)', border: '1px solid rgba(197,145,62,0.1)' }}>
     <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '20px 28px', borderBottom: '1px solid rgba(197,145,62,0.08)', background: 'linear-gradient(135deg,rgba(197,145,62,0.04) 0%,rgba(255,255,255,0) 60%)' }}>
       <div style={{ width: 46, height: 46, borderRadius: 14, flexShrink: 0, background: `${accent}16`, border: `1px solid ${accent}22`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <i className={`fa-solid ${icon}`} style={{ color: accent, fontSize: 18 }} />
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: 11, fontWeight: 800, color: GOLD, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 3 }}>Article {num}</div>
-        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 800, color: '#2C1810', margin: 0 }}>{title}</h2>
+        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 800, color: '#33373D', margin: 0 }}>{title}</h2>
       </div>
       <div style={{ width: 4, height: 46, borderRadius: 2, background: `linear-gradient(180deg,${GOLD},${GOLD_L})`, flexShrink: 0 }} />
     </div>
@@ -331,7 +331,7 @@ const TabPill: React.FC<{ active: boolean; icon: string; label: string; onClick:
     fontWeight: 700, fontSize: 14, transition: 'all 0.25s',
     background: active ? `linear-gradient(135deg,${BURG},${BURG_D})` : 'rgba(255,255,255,0.6)',
     color: active ? '#fff' : '#7A6060',
-    boxShadow: active ? '0 6px 20px rgba(101,28,50,0.28)' : 'none',
+    boxShadow: active ? '0 6px 20px rgba(24,24,24,0.28)' : 'none',
     backdropFilter: 'blur(8px)',
   }}>
     <i className={`fa-solid ${icon}`} />
@@ -410,12 +410,12 @@ const PrivacyPolicy: React.FC = () => {
 
       {/* ── Table of contents ── */}
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '48px 24px 0' }}>
-        <div style={{ background: '#fff', borderRadius: 20, padding: '28px 32px', boxShadow: '0 4px 30px rgba(78,20,32,0.07)', border: '1px solid rgba(197,145,62,0.1)', marginBottom: 40 }}>
+        <div style={{ background: '#fff', borderRadius: 20, padding: '28px 32px', boxShadow: '0 4px 30px rgba(24,24,24,0.07)', border: '1px solid rgba(197,145,62,0.1)', marginBottom: 40 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: `linear-gradient(135deg,${BURG},${BURG_D})`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <i className="fa-solid fa-list" style={{ color: '#fff', fontSize: 14 }} />
             </div>
-            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 18, fontWeight: 800, color: '#2C1810', margin: 0 }}>Table of Contents — {tocLabel}</h3>
+            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 18, fontWeight: 800, color: '#33373D', margin: 0 }}>Table of Contents — {tocLabel}</h3>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: '6px 20px' }}>
             {sections.map((s, i) => (

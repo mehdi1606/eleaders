@@ -151,7 +151,7 @@ const ContactMessagesPanel: React.FC = () => {
                   key={msg.id}
                   style={{
                     borderBottom: '1px solid rgba(107,29,42,0.07)',
-                    background: msg.isRead ? 'transparent' : 'rgba(197,145,44,0.04)',
+                    background: msg.isRead ? 'transparent' : 'rgba(124,179,66,0.04)',
                   }}
                 >
                   {/* Summary row */}
@@ -684,7 +684,7 @@ const AdminTickets = () => {
                 <div style={{
                   padding: '10px 16px', borderRadius: 'var(--lx-radius-sm)',
                   background: 'rgba(45, 95, 63, 0.06)', border: '1px solid rgba(45, 95, 63, 0.12)',
-                  color: '#2D5F3F', fontSize: 14, textAlign: 'center',
+                  color: '#2F6F8F', fontSize: 14, textAlign: 'center',
                 }}>
                   <i className="isax isax-tick-circle" style={{ marginRight: 6 }} />
                   {t('admin.tickets.ticketClosed', 'Ticket closed.')}

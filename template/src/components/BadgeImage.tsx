@@ -40,7 +40,7 @@ const BadgeImage: React.FC<Props> = ({
   src,
   alt = '',
   size,
-  color = '#C5912C',
+  color = '#7CB342',
   priority = false,
   scale = 1.35,
   radius = '50%',

@@ -17,7 +17,7 @@ const Testimonials = () => {
 
     const testimonials = [
         {
-            text: t('home.testimonials.t1.text', 'SARALÖWE transformed how I approach cake design. The isomalt module alone is worth every penny — I landed my first luxury wedding contract three weeks after completing it.'),
+            text: t('home.testimonials.t1.text', 'E-leaders transformed how I approach formation. The isomalt module alone is worth every penny — I landed my first luxury wedding contract three weeks after completing it.'),
             name: 'Amelia Fontaine',
             role: t('home.testimonials.t1.role', 'Pastry Artist · Paris'),
             avatar: null,
@@ -27,13 +27,13 @@ const Testimonials = () => {
         {
             text: t('home.testimonials.t2.text', "The video quality and step-by-step guidance are unlike anything I've seen on other platforms. My instructors responded to feedback within hours. Absolutely world-class."),
             name: 'Yuki Nakashima',
-            role: t('home.testimonials.t2.role', 'Cake Designer · Tokyo'),
+            role: t('home.testimonials.t2.role', 'formationer · Tokyo'),
             avatar: null,
             initials: 'YN',
             dark: true,
         },
         {
-            text: t('home.testimonials.t3.text', "I was a complete beginner. Eighteen months later I'm running a boutique cake studio. SARALÖWE gave me the confidence, the skills, and the certificate to make it real."),
+            text: t('home.testimonials.t3.text', "I was a complete beginner. Eighteen months later I'm running a boutique cake studio. E-leaders gave me the confidence, the skills, and the certificate to make it real."),
             name: 'Isabela Moreno',
             role: t('home.testimonials.t3.role', 'Studio Owner · Madrid'),
             avatar: null,
@@ -109,7 +109,7 @@ const Testimonials = () => {
                     </div>
                     <h2 style={{ marginTop: '0.5rem' }}>{t('home.testimonials.title', 'What Our Students Say')}</h2>
                     <p>
-                        {t('home.testimonials.subtitle', 'Real stories from pastry artists who turned their passion into a career with SARALÖWE Academy.')}
+                        {t('home.testimonials.subtitle', 'Real stories from apprenants who turned their passion into a career with E-leaders Academy.')}
                     </p>
                 </div>
 
@@ -124,7 +124,7 @@ const Testimonials = () => {
                                     <div className="sl-testimonial-card__footer">
                                         {/* Avatar initials circle */}
                                         <div className="sl-testimonial-card__avatar" style={{
-                                            background: testimonial.dark ? 'rgba(197,145,44,0.2)' : 'rgba(101,28,50,0.12)',
+                                            background: testimonial.dark ? 'rgba(124,179,66,0.2)' : 'rgba(24,24,24,0.12)',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         }}>
                                             <span style={{
@@ -175,7 +175,7 @@ const Testimonials = () => {
                                 fontSize: '0.62rem',
                                 letterSpacing: '0.18em',
                                 textTransform: 'uppercase',
-                                color: 'rgba(101,28,50,0.5)',
+                                color: 'rgba(24,24,24,0.5)',
                                 marginTop: '0.4rem',
                             }}>
                                 {stat.label}

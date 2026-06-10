@@ -130,7 +130,7 @@ const Footer = () => {
                         alt="Img"
                         className="img-fluid me-2"
                       />
-                      <p>SARALOWE@example.com</p>
+                      <p>contact@e-leaders.ma</p>
                     </div>
                     <div className="footer-address d-flex align-items-center">
                       <ImageWithBasePath
@@ -154,7 +154,7 @@ const Footer = () => {
           <div className="col-md-6">
             <div className="text-center text-md-start">
               <p className="text-white">
-                Copyright © 2025 SARALOWE. All rights reserved.
+                Copyright © {new Date().getFullYear()} E-leaders By jlmalumni. All rights reserved.
               </p>
             </div>
           </div>

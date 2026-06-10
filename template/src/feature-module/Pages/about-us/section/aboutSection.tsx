@@ -37,7 +37,7 @@ const AboutSection = () => {
                     </span>
                     <h2>Empowering Learning, Inspiring Growth</h2>
                     <p>
-                      At SARALOWE, we make education accessible to all with
+                      At E-leaders, we make education accessible to all with
                       interactive courses and expert-led content. Learn anytime,
                       anywhere, and achieve your goals seamlessly.
                     </p>

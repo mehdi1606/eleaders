@@ -1,5 +1,5 @@
 /**
- * ContactUs — SARALÖWE Academy
+ * ContactUs — E-leaders Academy
  * Luxury public contact page — EN / AR bilingual, no maps
  * Messages submitted to POST /api/v1/public/contact (no auth required)
  * Messages appear in Admin → Support Tickets → Contact Messages tab
@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next'
 import { contactService, ContactMessagePayload } from '../../../services/api/ticket.service'
 
 // ── Palette (matches home / about pages) ────────────────────────────────────
-const BURGUNDY  = '#651C32'
-const GOLD      = '#C5912C'
+const BURGUNDY  = '#4E7D2C'
+const GOLD      = '#7CB342'
 const CREAM     = '#FAF6F0'
 const CREAM2    = '#EDE0D4'
 const TEXT      = '#2C1A10'
@@ -21,7 +21,7 @@ const content = {
   en: {
     hero: {
       eyebrow:  'Get In Touch',
-      title:    'Contact SARALÖWE Academy',
+      title:    'Contact E-leaders Academy',
       subtitle: 'Have a question, a collaboration idea, or want to join our community? We\'d love to hear from you.',
     },
     info: [
@@ -78,7 +78,7 @@ const content = {
   ar: {
     hero: {
       eyebrow:  'تواصل معنا',
-      title:    'تواصل مع أكاديمية SARALÖWE',
+      title:    'تواصل مع أكاديمية E-leaders',
       subtitle: 'هل لديك سؤال، أو فكرة للتعاون، أو ترغب في الانضمام إلى مجتمعنا؟ يسعدنا سماعك.',
     },
     info: [
@@ -138,7 +138,7 @@ const content = {
 const inputSt: React.CSSProperties = {
   width: '100%',
   padding: '13px 16px',
-  border: `1.5px solid rgba(101,28,50,0.15)`,
+  border: `1.5px solid rgba(24,24,24,0.15)`,
   borderRadius: 10,
   fontSize: 15,
   outline: 'none',
@@ -233,7 +233,7 @@ const ContactUs: React.FC = () => {
         {/* Background decoration */}
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(197,145,44,0.08) 0%, transparent 60%), radial-gradient(circle at 80% 50%, rgba(197,145,44,0.05) 0%, transparent 60%)',
+          backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(124,179,66,0.08) 0%, transparent 60%), radial-gradient(circle at 80% 50%, rgba(124,179,66,0.05) 0%, transparent 60%)',
           pointerEvents: 'none',
         }} />
 
@@ -282,7 +282,7 @@ const ContactUs: React.FC = () => {
                   borderRadius: 14,
                   padding: '22px 24px',
                   boxShadow: '0 8px 32px rgba(44,26,16,0.09)',
-                  border: `1px solid rgba(101,28,50,0.07)`,
+                  border: `1px solid rgba(24,24,24,0.07)`,
                   textDecoration: 'none',
                   transition: 'transform 0.2s, box-shadow 0.2s',
                 }}
@@ -329,7 +329,7 @@ const ContactUs: React.FC = () => {
             borderRadius: 20,
             padding: '44px 40px',
             boxShadow: '0 16px 48px rgba(44,26,16,0.08)',
-            border: `1px solid rgba(101,28,50,0.07)`,
+            border: `1px solid rgba(24,24,24,0.07)`,
           }}>
             {/* Gold top bar */}
             <div style={{ width: 48, height: 3, background: `linear-gradient(90deg, ${GOLD}, ${BURGUNDY})`, borderRadius: 2, marginBottom: 24 }} />
@@ -387,7 +387,7 @@ const ContactUs: React.FC = () => {
                       placeholder={c.form.namePh}
                       value={form.name}
                       onChange={e => handleChange('name', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.name ? '#c0392b' : 'rgba(101,28,50,0.15)' }}
+                      style={{ ...inputSt, borderColor: errors.name ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
                     />
                   </div>
                   <div>
@@ -399,7 +399,7 @@ const ContactUs: React.FC = () => {
                       placeholder={c.form.emailPh}
                       value={form.email}
                       onChange={e => handleChange('email', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.email ? '#c0392b' : 'rgba(101,28,50,0.15)' }}
+                      style={{ ...inputSt, borderColor: errors.email ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
                     />
                   </div>
                 </div>
@@ -425,7 +425,7 @@ const ContactUs: React.FC = () => {
                       placeholder={c.form.subjectPh}
                       value={form.subject}
                       onChange={e => handleChange('subject', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.subject ? '#c0392b' : 'rgba(101,28,50,0.15)' }}
+                      style={{ ...inputSt, borderColor: errors.subject ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
                     />
                   </div>
                 </div>
@@ -440,7 +440,7 @@ const ContactUs: React.FC = () => {
                     placeholder={c.form.messagePh}
                     value={form.message}
                     onChange={e => handleChange('message', e.target.value)}
-                    style={{ ...inputSt, resize: 'vertical', borderColor: errors.message ? '#c0392b' : 'rgba(101,28,50,0.15)' }}
+                    style={{ ...inputSt, resize: 'vertical', borderColor: errors.message ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
                   />
                 </div>
 
@@ -463,7 +463,7 @@ const ContactUs: React.FC = () => {
                     width: '100%',
                     padding: '15px',
                     background: sending
-                      ? 'rgba(101,28,50,0.5)'
+                      ? 'rgba(24,24,24,0.5)'
                       : `linear-gradient(135deg, ${BURGUNDY} 0%, #8B1A2E 100%)`,
                     color: '#fff',
                     border: 'none',
@@ -505,7 +505,7 @@ const ContactUs: React.FC = () => {
                     borderRadius: 14,
                     padding: '22px 24px',
                     boxShadow: '0 4px 18px rgba(44,26,16,0.06)',
-                    border: `1px solid rgba(101,28,50,0.07)`,
+                    border: `1px solid rgba(24,24,24,0.07)`,
                   }}
                 >
                   <div style={{
@@ -542,10 +542,10 @@ const ContactUs: React.FC = () => {
               }}>
                 {lang === 'ar'
                   ? '"تصميم الكعك ليس مجرد زينة — إنه سرد القصص بالسكر."'
-                  : '"Cake design is not decoration. It is storytelling in sugar."'}
+                  : '"formation is not decoration. It is storytelling in sugar."'}
               </p>
               <p style={{ margin: 0, fontSize: 12, color: GOLD, fontWeight: 600, letterSpacing: '0.1em' }}>
-                — Chef Sara Alawi, SARALÖWE Academy
+                — Chef Sara Alawi, E-leaders Academy
               </p>
             </div>
           </div>

@@ -1,6 +1,7 @@
 package com.academy.repository;
 
 import com.academy.entity.User;
+import com.academy.entity.enums.AccountStatus;
 import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import org.springframework.data.domain.Page;
@@ -65,4 +66,21 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     @Query("SELECT COUNT(u) FROM User u WHERE u.createdAt >= :since")
     long countNewUsersSince(@Param("since") LocalDateTime since);
+
+    // ── JLM: prefecture-scoped student management (used by coordinators) ─────
+    Page<User> findByRoleAndPrefectureIdAndAccountStatus(
+            UserRole role, UUID prefectureId, AccountStatus status, Pageable pageable);
+
+    Page<User> findByRoleAndPrefectureId(UserRole role, UUID prefectureId, Pageable pageable);
+
+    Page<User> findByRoleAndAccountStatus(UserRole role, AccountStatus status, Pageable pageable);
+
+    @Query("SELECT u FROM User u WHERE u.role = :role AND u.prefecture.id = :prefectureId AND " +
+            "(LOWER(u.fullName) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+            "LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')))")
+    Page<User> searchStudentsByPrefecture(
+            @Param("role") UserRole role, @Param("prefectureId") UUID prefectureId,
+            @Param("search") String search, Pageable pageable);
+
+    long countByRoleAndPrefectureIdAndAccountStatus(UserRole role, UUID prefectureId, AccountStatus status);
 }

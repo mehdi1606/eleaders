@@ -325,7 +325,7 @@ const AdminUsers: React.FC = () => {
                           ) : (
                             <button
                               className="lx-btn lx-btn-outline lx-btn-sm"
-                              style={{ color: 'var(--lx-gold)', borderColor: 'rgba(197, 151, 62, 0.20)' }}
+                              style={{ color: 'var(--lx-gold)', borderColor: 'rgba(124, 179, 66, 0.20)' }}
                               onClick={() => handleBanUser(String(user.id))}
                               title="Ban User"
                               disabled={user.role === 'ADMIN'}

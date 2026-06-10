@@ -85,7 +85,7 @@ const SetPassword = () => {
         );
       case 3:
         return (
-          <span id="weak" className="active mt-2" style={{ fontSize: 14, color: "#C5973E", marginTop: '8px' }}>
+          <span id="weak" className="active mt-2" style={{ fontSize: 14, color: "#7CB342", marginTop: '8px' }}>
             <ImageWithBasePath src="assets/img/icon/anguish.svg" className="me-2" alt="" />
             {t('auth.register.pwHintAverage', 'Average — add a number')}
           </span>
@@ -99,7 +99,7 @@ const SetPassword = () => {
         );
       case 5:
         return (
-          <span id="heavy" className="active mt-2" style={{ fontSize: 14, color: "#2D5F3F", marginTop: '8px' }}>
+          <span id="heavy" className="active mt-2" style={{ fontSize: 14, color: "#2F6F8F", marginTop: '8px' }}>
             <ImageWithBasePath src="assets/img/icon/smile.svg" className="me-2" alt="" />
             {t('auth.register.pwHintSecure', 'Secure password ✓')}
           </span>
@@ -149,7 +149,7 @@ const SetPassword = () => {
                           SARA<span className="text-secondary">LÖWE</span>{" "}
                           {t('auth.otp.sliderAcademy', 'Academy')}
                         </h3>
-                        <p>{t('auth.setPassword.sliderDesc', 'Master the art of luxury cake design with world-class instructors.')}</p>
+                        <p>{t('auth.setPassword.sliderDesc', 'Master the art of la formation professionnelle with world-class instructors.')}</p>
                       </div>
                     </div>
                   </div>

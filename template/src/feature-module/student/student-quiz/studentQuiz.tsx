@@ -137,11 +137,11 @@ const StudentQuiz = () => {
                     {quiz.questionCount ?? 0} Question{quiz.questionCount !== 1 ? 's' : ''}
                   </span>
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center' }}>
-                    <i className="isax isax-clock" style={{ marginRight: 4, color: '#C5973E' }} />
+                    <i className="isax isax-clock" style={{ marginRight: 4, color: '#7CB342' }} />
                     {formatDuration(quiz.duration)}
                   </span>
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center' }}>
-                    <i className="isax isax-medal-star" style={{ marginRight: 4, color: '#2D5F3F' }} />
+                    <i className="isax isax-medal-star" style={{ marginRight: 4, color: '#2F6F8F' }} />
                     Pass: {quiz.passingScore}%
                   </span>
                   {quiz.allowRetake && (
@@ -152,7 +152,7 @@ const StudentQuiz = () => {
                   )}
                   {quiz.totalPoints > 0 && (
                     <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center' }}>
-                      <i className="isax isax-star" style={{ marginRight: 4, color: '#C5973E' }} />
+                      <i className="isax isax-star" style={{ marginRight: 4, color: '#7CB342' }} />
                       {quiz.totalPoints} pts
                     </span>
                   )}

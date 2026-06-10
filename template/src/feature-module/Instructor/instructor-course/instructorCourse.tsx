@@ -27,11 +27,11 @@ interface StatCardDef {
 }
 
 const statCards: StatCardDef[] = [
-  { label: 'Active Courses', key: 'active', icon: 'isax-play-circle', color: '#2D5F3F', bg: 'rgba(45, 95, 63, 0.06)' },
-  { label: 'Pending Review', key: 'pending', icon: 'isax-clock', color: '#C5973E', bg: 'rgba(197, 151, 62, 0.06)' },
+  { label: 'Active Courses', key: 'active', icon: 'isax-play-circle', color: '#2F6F8F', bg: 'rgba(45, 95, 63, 0.06)' },
+  { label: 'Pending Review', key: 'pending', icon: 'isax-clock', color: '#7CB342', bg: 'rgba(124, 179, 66, 0.06)' },
   { label: 'Draft Courses', key: 'draft', icon: 'isax-document-text', color: '#5C3D2E', bg: 'rgba(92, 61, 46, 0.06)' },
   { label: 'Free Courses', key: 'free', icon: 'isax-gift', color: '#2D8CFF', bg: 'rgba(45, 140, 255, 0.06)' },
-  { label: 'Paid Courses', key: 'paid', icon: 'isax-wallet-money', color: '#6B1D2A', bg: 'rgba(107, 29, 42, 0.06)' },
+  { label: 'Paid Courses', key: 'paid', icon: 'isax-wallet-money', color: '#4E7D2C', bg: 'rgba(107, 29, 42, 0.06)' },
 ];
 // Note: statCards labels are replaced dynamically via t() in the component render
 
@@ -185,7 +185,7 @@ const InstructorCourse = () => {
       render: (text: string) => (
         <span style={{
           fontWeight: 700, fontSize: 14,
-          color: text === 'Free' ? '#2D5F3F' : 'var(--lx-text)',
+          color: text === 'Free' ? '#2F6F8F' : 'var(--lx-text)',
         }}>
           {text}
         </span>
@@ -201,7 +201,7 @@ const InstructorCourse = () => {
       dataIndex: 'Ratings',
       render: (text: string) => (
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <i className="isax isax-star-1" style={{ color: '#C5973E', fontSize: 14 }} />
+          <i className="isax isax-star-1" style={{ color: '#7CB342', fontSize: 14 }} />
           <span style={{ fontWeight: 600 }}>{text}</span>
         </div>
       ),

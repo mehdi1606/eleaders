@@ -13,7 +13,7 @@ const PageLoader: React.FC = () => (
     <div style={{
       width: 36, height: 36, borderRadius: '50%',
       border: '3px solid rgba(107, 29, 42, 0.15)',
-      borderTopColor: 'var(--lx-primary, #6B1D2A)',
+      borderTopColor: 'var(--lx-primary, #4E7D2C)',
       animation: 'spin 0.8s linear infinite',
     }} />
   </div>

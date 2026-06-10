@@ -3,6 +3,7 @@ package com.academy.controller;
 import com.academy.dto.request.*;
 import com.academy.dto.response.ApiResponse;
 import com.academy.dto.response.AuthResponse;
+import com.academy.dto.response.RegisterResponse;
 import com.academy.dto.response.UserResponse;
 import com.academy.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,10 +23,24 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    @Operation(summary = "Register a new user")
-    public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
-        AuthResponse response = authService.register(request);
-        return ResponseEntity.ok(ApiResponse.success("Registration successful", response));
+    @Operation(summary = "Register a new student — sends a 6-digit email confirmation code (no tokens returned)")
+    public ResponseEntity<ApiResponse<RegisterResponse>> register(@Valid @RequestBody RegisterRequest request) {
+        RegisterResponse response = authService.register(request);
+        return ResponseEntity.ok(ApiResponse.success("Registration successful. Check your email for the confirmation code.", response));
+    }
+
+    @PostMapping("/confirm-code")
+    @Operation(summary = "Confirm email with the 6-digit code; returns a session on success")
+    public ResponseEntity<ApiResponse<AuthResponse>> confirmCode(@Valid @RequestBody ConfirmCodeRequest request) {
+        AuthResponse response = authService.confirmCode(request);
+        return ResponseEntity.ok(ApiResponse.success("Email confirmed", response));
+    }
+
+    @PostMapping("/resend-code")
+    @Operation(summary = "Re-send a fresh email confirmation code")
+    public ResponseEntity<ApiResponse<Void>> resendCode(@Valid @RequestBody ResendCodeRequest request) {
+        authService.resendCode(request);
+        return ResponseEntity.ok(ApiResponse.success("If the account is awaiting confirmation, a new code has been sent."));
     }
     @PostMapping("/register-admin")
     @PreAuthorize("hasRole('ADMIN')")

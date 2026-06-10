@@ -1,11 +1,14 @@
 package com.academy.entity;
 
+import com.academy.entity.enums.AccountStatus;
 import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Period;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,7 +16,9 @@ import java.util.Set;
 @Table(name = "users", indexes = {
         @Index(name = "idx_users_email", columnList = "email", unique = true),
         @Index(name = "idx_users_role", columnList = "role"),
-        @Index(name = "idx_users_subscription_status", columnList = "subscription_status")
+        @Index(name = "idx_users_subscription_status", columnList = "subscription_status"),
+        @Index(name = "idx_users_account_status", columnList = "account_status"),
+        @Index(name = "idx_users_prefecture_id", columnList = "prefecture_id")
 })
 @Getter
 @Setter
@@ -40,6 +45,18 @@ public class User extends BaseEntity {
     @Column(name = "phone", length = 20)
     private String phone;
 
+    // ── JLM: identity & geography ──────────────────────────────────────────
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    /**
+     * Prefecture the user belongs to. For STUDENT: drives course visibility and
+     * which coordinator validates them. For COORDINATEUR: the prefecture they manage.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prefecture_id")
+    private Prefecture prefecture;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, length = 20)
     @Builder.Default
@@ -54,6 +71,28 @@ public class User extends BaseEntity {
 
     @Column(name = "email_verification_token_expires_at")
     private LocalDateTime emailVerificationTokenExpiresAt;
+
+    // ── JLM: account lifecycle (free platform — coordinator validates) ──────
+    @Enumerated(EnumType.STRING)
+    @Column(name = "account_status", nullable = false, length = 20)
+    @Builder.Default
+    private AccountStatus accountStatus = AccountStatus.ACTIVE;
+
+    /** 6-digit email confirmation code (replaces link-based verification for students). */
+    @Column(name = "email_confirmation_code", length = 10)
+    private String emailConfirmationCode;
+
+    @Column(name = "email_confirmation_code_expires_at")
+    private LocalDateTime emailConfirmationCodeExpiresAt;
+
+    /** Failed confirmation attempts since the current code was issued — used for lockout. */
+    @Column(name = "email_confirmation_attempts", nullable = false)
+    @Builder.Default
+    private Integer emailConfirmationAttempts = 0;
+
+    /** Reason shown when a coordinator rejects the account. */
+    @Column(name = "rejection_reason", length = 500)
+    private String rejectionReason;
 
     @Column(name = "password_reset_token")
     private String passwordResetToken;
@@ -114,5 +153,16 @@ public class User extends BaseEntity {
         return subscriptionStatus == SubscriptionStatus.ACTIVE &&
                 subscriptionEndDate != null &&
                 subscriptionEndDate.isAfter(LocalDateTime.now());
+    }
+
+    /** Age in completed years, or null if date of birth is unknown. Computed, not stored. */
+    @Transient
+    public Integer getAge() {
+        return dateOfBirth == null ? null : Period.between(dateOfBirth, LocalDate.now()).getYears();
+    }
+
+    @Transient
+    public boolean isActiveAccount() {
+        return accountStatus == AccountStatus.ACTIVE;
     }
 }

@@ -41,7 +41,7 @@ public class EmailServiceImpl implements EmailService {
         variables.put("name", user.getFullName());
         variables.put("loginUrl", frontendUrl + "/login");
 
-        sendTemplatedEmail(user.getEmail(), "Welcome to Cake Design Academy!", "welcome", variables);
+        sendTemplatedEmail(user.getEmail(), "Bienvenue sur E-leaders By jlmalumni !", "welcome", variables);
     }
 
     @Override
@@ -52,6 +52,17 @@ public class EmailServiceImpl implements EmailService {
         variables.put("verificationUrl", frontendUrl + "/verify-email?token=" + token);
 
         sendTemplatedEmail(user.getEmail(), "Verify Your Email", "verification", variables);
+    }
+
+    @Override
+    @Async
+    public void sendConfirmationCodeEmail(User user, String code) {
+        Map<String, Object> variables = new HashMap<>();
+        variables.put("name", user.getFullName());
+        variables.put("code", code);
+        variables.put("expiresMinutes", 30);
+
+        sendTemplatedEmail(user.getEmail(), "Votre code de confirmation E-leaders", "confirmation-code", variables);
     }
 
     @Override
@@ -180,7 +191,7 @@ public class EmailServiceImpl implements EmailService {
         variables.put("role", user.getRole().name());
         variables.put("loginUrl", frontendUrl + "/login");
 
-        sendTemplatedEmail(user.getEmail(), "Your Cake Design Academy Account", "account-created", variables);
+        sendTemplatedEmail(user.getEmail(), "Your E-leaders by jlmalumni Account", "account-created", variables);
     }
 
     @Override

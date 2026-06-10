@@ -1,6 +1,6 @@
 // ============================================
-// SARALÖWE Brand Identity
-// Luxury Cake Design E-Learning Platform
+// E-leaders By jlmalumni — Brand Identity
+// Academic training platform
 // ============================================
 
 // Premium Font imports
@@ -10,23 +10,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
 
 // ============================================
-// SARALÖWE Brand Colors
+// E-leaders Brand Colors (from the logo)
+// Names kept (saralowe-*) for backward compatibility; only the values changed.
 // ============================================
 
-// Primary Brand Colors (Reds - Core Identity)
-$saralowe-burgundy: #651C32;        // PANTONE 7421 C - Deep burgundy (primary)
-$saralowe-crimson: #A6192E;         // PANTONE 187 C - Bold crimson (secondary accent)
+// Primary (deep green) + secondary accent (coral)
+$saralowe-burgundy: #4E7D2C;        // Vert foncé — primary (buttons, links, headings)
+$saralowe-crimson:  #E94F58;        // Corail — secondary accent
 
-// Soft Backgrounds (Blush & Ivory)
-$saralowe-blush: #F5DADF;           // PANTONE 705 C - Soft blush pink
-$saralowe-ivory: #F2EFE8;           // PANTONE 11-0608 TCX - Warm ivory/cream
+// Soft / light backgrounds
+$saralowe-blush:    #EAF3E0;        // Vert tint — soft background
+$saralowe-ivory:    #F5F6F8;        // Cloud — neutral light background
 
-// Accent Colors (Greens)
-$saralowe-sage: #788E75;            // PANTONE 17-0210 TCX - Earthy sage green
-$saralowe-forest: #1D3C34;          // PANTONE 560 C - Deep forest green
+// Accent greens
+$saralowe-sage:     #7CB342;        // Vert JLM — success / bright accent
+$saralowe-forest:   #2F6F8F;        // Bleu ardoise — info / deep cool
 
-// Luxury Accent (Gold)
-$saralowe-gold: #C5912C;            // PANTONE 1245 C - Rich gold
+// Warm accent
+$saralowe-gold:     #F2A626;        // Ambre — warning / highlight
 
 // ============================================
 // Root CSS Variables for Dynamic Theming
@@ -57,7 +58,7 @@ $saralowe-gold: #C5912C;            // PANTONE 1245 C - Rich gold
   --gray-600: #5d534a;
   --gray-700: #453d36;
   --gray-800: #2d2722;
-  --gray-900: #{$saralowe-burgundy};
+  --gray-900: #181818; // Ink — crisp headings/text (decoupled from primary)
 
   // Light Scale (Cream-tinted)
   --light-100: #FEFDFB;
@@ -77,10 +78,10 @@ $saralowe-gold: #C5912C;            // PANTONE 1245 C - Rich gold
   --forest-gradient: linear-gradient(135deg, #{$saralowe-forest} 0%, #{$saralowe-sage} 100%);
 
   // Shadows
-  --shadow-soft: 0 4px 20px rgba(101, 28, 50, 0.08);
-  --shadow-medium: 0 8px 30px rgba(101, 28, 50, 0.12);
-  --shadow-luxury: 0 20px 60px rgba(101, 28, 50, 0.15);
-  --shadow-gold: 0 4px 20px rgba(197, 145, 44, 0.3);
+  --shadow-soft: 0 4px 20px rgba(24, 24, 24, 0.08);
+  --shadow-medium: 0 8px 30px rgba(24, 24, 24, 0.12);
+  --shadow-luxury: 0 20px 60px rgba(24, 24, 24, 0.15);
+  --shadow-gold: 0 4px 20px rgba(124, 179, 66, 0.3);
 
   // Animation Timing
   --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
@@ -141,7 +142,7 @@ $font-family-script:  "Pinyon Script", cursive;
 $font-awesome: "Fontawesome";
 
 // ============================================
-// Theme Colors (Mapped to SARALÖWE Brand)
+// Theme Colors (Mapped to E-leaders Brand)
 // ============================================
 
 $primary: $saralowe-burgundy;
@@ -193,38 +194,38 @@ $orange: $saralowe-gold;
 $green: $saralowe-sage;
 $red: $saralowe-crimson;
 
-// Primary Shades (Burgundy)
-$primary-100: #f0e4e7;
-$primary-200: #e0c9cf;
-$primary-300: #c9a3ad;
-$primary-400: #b27d8b;
-$primary-500: #9b5769;
-$primary-600: #843147;
+// Primary Shades (Vert)
+$primary-100: #EAF3E0;
+$primary-200: #D5E7C2;
+$primary-300: #B5D595;
+$primary-400: #95C368;
+$primary-500: #7CB342;
+$primary-600: #689F38;
 $primary-700: $saralowe-burgundy;
-$primary-800: #4d1425;
-$primary-900: #340d19;
+$primary-800: #3E6323;
+$primary-900: #2E4A1A;
 
-// Secondary Shades (Crimson)
-$secondary-100: #f9e6e9;
-$secondary-200: #f2ccd2;
-$secondary-300: #e599a5;
-$secondary-400: #d86678;
-$secondary-500: #cb334b;
+// Secondary Shades (Corail)
+$secondary-100: #FCE4E6;
+$secondary-200: #F9C5CA;
+$secondary-300: #F29AA2;
+$secondary-400: #EE6F7A;
+$secondary-500: #E94F58;
 $secondary-600: $saralowe-crimson;
-$secondary-700: #851425;
-$secondary-800: #5a0d19;
-$secondary-900: #2f070d;
+$secondary-700: #C42F38;
+$secondary-800: #9A252D;
+$secondary-900: #701B21;
 
-// Pink Shades (Blush)
-$pink-100: #fef7f8;
-$pink-200: #fceef0;
-$pink-300: #f9e5e9;
-$pink-400: #f7dce1;
+// Pink Shades (Vert tint)
+$pink-100: #F3F9EC;
+$pink-200: #EAF3E0;
+$pink-300: #DCEBCB;
+$pink-400: #CFE3B6;
 $pink-500: $saralowe-blush;
-$pink-600: #efc4cc;
-$pink-700: #e9adb8;
-$pink-800: #e396a4;
-$pink-900: #dd7f90;
+$pink-600: #D5E7C2;
+$pink-700: #C0DBA8;
+$pink-800: #ABCF8E;
+$pink-900: #96C374;
 
 // Light Shades
 $light-100: var(--light-100);

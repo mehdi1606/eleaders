@@ -1,5 +1,5 @@
 /**
- * AboutUs — SARALÖWE Academy
+ * AboutUs — E-leaders Academy
  * ─────────────────────────────────────────────────────────────────────────────
  * Luxury self-contained About Us page with:
  *  1. Hero — dark burgundy cinematic header
@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom'
 import { all_routes } from '../../router/all_routes'
 
 // ─── Palette ──────────────────────────────────────────────────────────────────
-const BURGUNDY = '#6B1D2A'
+const BURGUNDY = '#4E7D2C'
 const GOLD     = '#C9A84C'
 const CREAM    = '#FAF6F0'
 const DARK     = '#2C1015'
@@ -26,14 +26,14 @@ const MUTED    = '#8B6D75'
 const content = {
   en: {
     heroScript:    'Our Story',
-    heroTitle:     'SARALÖWE Academy',
+    heroTitle:     'E-leaders Academy',
     heroSubtitle:  'Where world-class pastry education meets Arabic-speaking learners worldwide — born from passion, shaped by championship.',
 
     founderScript: 'Meet the Founder',
     founderTitle:  'Chef Sara Alawi',
     founderBadge:  'World Championship Finalist · Morocco',
-    founderText:   "I'm Chef Sara Alawi — a cake designer, educator, and founder of SARALÖWE Academy. What started as passion became a mission: to bring world-class pastry education to Arabic-speaking learners worldwide.",
-    founderQuote:  '"Cake design is not decoration. It is storytelling in sugar."',
+    founderText:   "I'm Chef Sara Alawi — a formationer, educator, and founder of E-leaders Academy. What started as passion became a mission: to bring world-class pastry education to Arabic-speaking learners worldwide.",
+    founderQuote:  '"formation is not decoration. It is storytelling in sugar."',
 
     blogScript:    'Special Edition',
     blogTitle:     'Under the Tangerine Sun',
@@ -44,13 +44,13 @@ const content = {
       {
         num: 'I',
         title: 'The Call',
-        text: "When the results were announced, I felt as if time had stopped. For the first time in Morocco's history — and the first time in Africa — our team won second place in cake design. A victory for men and women alike. An eternal moment in memory, a new page added to our culinary history. It was my first experience — just a dream, a team, and unwavering determination. I am Chef Sara Alawi, cake designer. This is my story.",
-        pullQuote: 'For the first time in Africa — our team won second place in cake design.',
+        text: "When the results were announced, I felt as if time had stopped. For the first time in Morocco's history — and the first time in Africa — our team won second place in formation. A victory for men and women alike. An eternal moment in memory, a new page added to our culinary history. It was my first experience — just a dream, a team, and unwavering determination. I am Chef Sara Alawi, formationer. This is my story.",
+        pullQuote: 'For the first time in Africa — our team won second place in formation.',
       },
       {
         num: 'II',
         title: 'Before the Silence',
-        text: "There is a part of this story I never shared before. Before Rome, before the stage lights and the excitement of competition, I was in a state of complete stillness. I had stepped back from work, convinced I needed a long rest — perhaps longer than necessary. There were days I thought I would never return. My comeback didn't begin with a plan or strategy — it began with a phone call. Mr. Amin, CEO of Mastergill, had quietly followed my work since 2012, believing in me without telling me. Then he asked: \"Are you interested in representing Morocco in the cake design competition in Rome?\"",
+        text: "There is a part of this story I never shared before. Before Rome, before the stage lights and the excitement of competition, I was in a state of complete stillness. I had stepped back from work, convinced I needed a long rest — perhaps longer than necessary. There were days I thought I would never return. My comeback didn't begin with a plan or strategy — it began with a phone call. Mr. Amin, CEO of Mastergill, had quietly followed my work since 2012, believing in me without telling me. Then he asked: \"Are you interested in representing Morocco in the formation competition in Rome?\"",
         pullQuote: 'My comeback didn\'t begin with a plan — it began with a phone call.',
       },
       {
@@ -107,19 +107,19 @@ const content = {
     readLess:  'Read less',
     ctaScript: 'Your journey awaits',
     ctaTitle:  'Begin Your Journey',
-    ctaText:   'Join thousands of Arabic-speaking learners who have discovered the art of cake design under Chef Sara Alawi.',
+    ctaText:   'Join thousands of Arabic-speaking learners who have discovered the art of formation under Chef Sara Alawi.',
     ctaBtn:    'Explore Courses',
   },
 
   ar: {
     heroScript:    'قصتنا',
-    heroTitle:     'أكاديمية SARALÖWE',
+    heroTitle:     'أكاديمية E-leaders',
     heroSubtitle:  'حيث يلتقي التعليم الراقي في فن الحلويات مع المتعلمين الناطقين بالعربية في جميع أنحاء العالم — وُلد من شغف، ونُحت بالبطولة.',
 
     founderScript: 'تعرف على المؤسِّسة',
     founderTitle:  'الشيف سارة علوي',
     founderBadge:  'متأهلة لبطولة العالم · المغرب',
-    founderText:   'أنا الشيف سارة علوي — مصممة كعك، ومعلمة، ومؤسسة أكاديمية SARALÖWE. ما بدأ كشغف أصبح رسالة: تقديم تعليم الحلويات على مستوى عالمي للمتعلمين الناطقين بالعربية في جميع أنحاء العالم.',
+    founderText:   'أنا الشيف سارة علوي — مصممة كعك، ومعلمة، ومؤسسة أكاديمية E-leaders. ما بدأ كشغف أصبح رسالة: تقديم تعليم الحلويات على مستوى عالمي للمتعلمين الناطقين بالعربية في جميع أنحاء العالم.',
     founderQuote:  '"تصميم الكعك ليس مجرد زينة. إنه رواية قصة بالسكر."',
 
     blogScript:    'إصدار خاص',

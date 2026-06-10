@@ -183,7 +183,7 @@ const CommunityPage: React.FC = () => {
         {/* Header */}
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h4 className="fw-bold mb-1" style={{ color: 'var(--lx-primary, #6B1D2A)' }}>
+            <h4 className="fw-bold mb-1" style={{ color: 'var(--lx-primary, #4E7D2C)' }}>
               {t('community.title', 'Community')}
             </h4>
             <p className="text-muted mb-0 fs-14">{t('community.description', 'Share, discuss and grow together.')}</p>
@@ -251,13 +251,13 @@ const CommunityPage: React.FC = () => {
                   {/* Challenge header strip */}
                   {post.postType === 'CHALLENGE' && (
                     <div style={{
-                      background: 'linear-gradient(90deg, #4E1420 0%, #7A2240 100%)',
+                      background: 'linear-gradient(90deg, #181818 0%, #7A2240 100%)',
                       padding: '8px 20px',
                       display: 'flex', alignItems: 'center', gap: 8,
                       borderRadius: '8px 8px 0 0',
                     }}>
-                      <i className="isax isax-crown" style={{ color: '#C5912C', fontSize: 14 }} />
-                      <span style={{ color: '#DEBB6B', fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                      <i className="isax isax-crown" style={{ color: '#7CB342', fontSize: 14 }} />
+                      <span style={{ color: '#A5D26B', fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                         {t('community.challenge', 'Challenge')} — {t('community.respondInComments', 'Respond in comments')}
                       </span>
                     </div>
@@ -288,7 +288,7 @@ const CommunityPage: React.FC = () => {
                           post.postType === 'CHALLENGE'
                             ? 'text-white'
                             : `bg-${TYPE_BADGE[post.postType]}-subtle text-${TYPE_BADGE[post.postType]}`
-                        }`} style={post.postType === 'CHALLENGE' ? { background: '#4E1420' } : {}}>
+                        }`} style={post.postType === 'CHALLENGE' ? { background: '#181818' } : {}}>
                           {post.postType === 'CHALLENGE' && <i className="isax isax-crown me-1" style={{ fontSize: 10 }} />}
                           {TYPE_LABELS[post.postType]}
                         </span>
@@ -309,7 +309,7 @@ const CommunityPage: React.FC = () => {
                         <img
                           src={getFileUrl(post.images[0]) ?? post.images[0]}
                           alt="post"
-                          style={{ maxHeight: 180, width: '100%', objectFit: 'cover', borderRadius: 8, border: '1px solid rgba(101,28,50,0.08)' }}
+                          style={{ maxHeight: 180, width: '100%', objectFit: 'cover', borderRadius: 8, border: '1px solid rgba(24,24,24,0.08)' }}
                         />
                       </div>
                     )}
@@ -370,12 +370,12 @@ const CommunityPage: React.FC = () => {
         <div style={{ borderRadius: 12, overflow: 'hidden' }}>
           {/* Modal header */}
           <div style={{
-            background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
+            background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
             padding: '20px 24px 16px',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           }}>
             <div>
-              <div style={{ fontFamily: '"Pinyon Script", cursive', color: '#C5912C', fontSize: '1.1rem', lineHeight: 1 }}>
+              <div style={{ fontFamily: '"Pinyon Script", cursive', color: '#7CB342', fontSize: '1.1rem', lineHeight: 1 }}>
                 Share
               </div>
               <div style={{ color: '#fff', fontSize: 20, fontWeight: 700, fontFamily: '"Playfair Display", serif' }}>
@@ -389,12 +389,12 @@ const CommunityPage: React.FC = () => {
           </div>
 
           {/* Modal body */}
-          <div style={{ padding: '24px', background: 'var(--sl-ivory, #F2EFE8)', display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div style={{ padding: '24px', background: 'var(--sl-ivory, #F5F6F8)', display: 'flex', flexDirection: 'column', gap: 20 }}>
             {formError && <div className="alert alert-danger py-2 mb-0">{formError}</div>}
 
             {/* TYPE */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#651C32', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#4E7D2C', marginBottom: 8, display: 'block' }}>
                 {t('community.typeLabel', 'Type')}
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -404,11 +404,11 @@ const CommunityPage: React.FC = () => {
                     style={{
                       padding: '6px 16px', borderRadius: 20, fontSize: 12, fontWeight: 700,
                       letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
-                      border: formType === ptype ? 'none' : '1.5px solid rgba(101,28,50,0.2)',
+                      border: formType === ptype ? 'none' : '1.5px solid rgba(24,24,24,0.2)',
                       background: formType === ptype
-                        ? (ptype === 'CHALLENGE' ? 'linear-gradient(135deg,#4E1420,#7A2240)' : '#651C32')
+                        ? (ptype === 'CHALLENGE' ? 'linear-gradient(135deg,#181818,#7A2240)' : '#4E7D2C')
                         : '#fff',
-                      color: formType === ptype ? '#fff' : '#651C32',
+                      color: formType === ptype ? '#fff' : '#4E7D2C',
                       transition: 'all 0.2s',
                     }}>
                     {ptype === 'CHALLENGE' && <i className="isax isax-crown me-1" style={{ fontSize: 11 }} />}
@@ -420,8 +420,8 @@ const CommunityPage: React.FC = () => {
               {formType === 'CHALLENGE' && (
                 <div style={{
                   marginTop: 10, padding: '10px 14px', borderRadius: 8,
-                  background: 'rgba(78,20,32,0.06)', border: '1px solid rgba(78,20,32,0.12)',
-                  fontSize: 12, color: '#651C32', display: 'flex', gap: 8, alignItems: 'flex-start',
+                  background: 'rgba(24,24,24,0.06)', border: '1px solid rgba(24,24,24,0.12)',
+                  fontSize: 12, color: '#4E7D2C', display: 'flex', gap: 8, alignItems: 'flex-start',
                 }}>
                   <i className="isax isax-info-circle" style={{ fontSize: 14, flexShrink: 0, marginTop: 1 }} />
                   <span>
@@ -433,11 +433,11 @@ const CommunityPage: React.FC = () => {
 
             {/* TITLE */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#651C32', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#4E7D2C', marginBottom: 8, display: 'block' }}>
                 {t('community.titleLabel', 'Title')} <span style={{ color: '#B03060' }}>*</span>
               </label>
               <input type="text"
-                style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(101,28,50,0.2)', fontSize: 14, outline: 'none', background: '#fff', color: '#2C1810' }}
+                style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(24,24,24,0.2)', fontSize: 14, outline: 'none', background: '#fff', color: '#33373D' }}
                 placeholder={t('community.titlePlaceholder', "What's on your mind?")}
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
@@ -447,11 +447,11 @@ const CommunityPage: React.FC = () => {
 
             {/* CONTENT */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#651C32', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#4E7D2C', marginBottom: 8, display: 'block' }}>
                 {t('community.contentLabel', 'Content')} <span style={{ color: '#B03060' }}>*</span>
               </label>
               <textarea
-                style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(101,28,50,0.2)', fontSize: 14, outline: 'none', background: '#fff', color: '#2C1810', resize: 'vertical', minHeight: 120 }}
+                style={{ width: '100%', padding: '11px 14px', borderRadius: 10, border: '1.5px solid rgba(24,24,24,0.2)', fontSize: 14, outline: 'none', background: '#fff', color: '#33373D', resize: 'vertical', minHeight: 120 }}
                 placeholder={t('community.contentPlaceholder', 'Share your thoughts, question, or resource…')}
                 value={formContent}
                 onChange={(e) => setFormContent(e.target.value)}
@@ -461,7 +461,7 @@ const CommunityPage: React.FC = () => {
 
             {/* IMAGE (optional) */}
             <div>
-              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#651C32', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#4E7D2C', marginBottom: 8, display: 'block' }}>
                 {t('community.attachImage', 'Image (optional)')}
               </label>
               <input
@@ -476,7 +476,7 @@ const CommunityPage: React.FC = () => {
                   <img
                     src={getFileUrl(formImageUrl) ?? formImageUrl}
                     alt="preview"
-                    style={{ maxHeight: 160, maxWidth: '100%', borderRadius: 10, objectFit: 'cover', border: '1.5px solid rgba(101,28,50,0.15)' }}
+                    style={{ maxHeight: 160, maxWidth: '100%', borderRadius: 10, objectFit: 'cover', border: '1.5px solid rgba(24,24,24,0.15)' }}
                   />
                   <button
                     type="button"
@@ -497,7 +497,7 @@ const CommunityPage: React.FC = () => {
                   disabled={imageUploading}
                   style={{
                     padding: '9px 18px', borderRadius: 10, cursor: 'pointer', fontSize: 13, fontWeight: 600,
-                    border: '1.5px dashed rgba(101,28,50,0.3)', background: '#fff', color: '#651C32',
+                    border: '1.5px dashed rgba(24,24,24,0.3)', background: '#fff', color: '#4E7D2C',
                     display: 'flex', alignItems: 'center', gap: 8,
                   }}>
                   {imageUploading
@@ -515,15 +515,15 @@ const CommunityPage: React.FC = () => {
             {/* Actions */}
             <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', paddingTop: 4 }}>
               <button type="button" onClick={() => setModalOpen(false)}
-                style={{ padding: '11px 24px', borderRadius: 10, border: '1.5px solid rgba(101,28,50,0.2)', background: '#fff', color: '#651C32', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>
+                style={{ padding: '11px 24px', borderRadius: 10, border: '1.5px solid rgba(24,24,24,0.2)', background: '#fff', color: '#4E7D2C', fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>
                 {t('common.cancel', 'Cancel')}
               </button>
               <button type="button" onClick={submitPost}
                 disabled={submitting || !formTitle.trim() || !formContent.trim()}
                 style={{
                   padding: '11px 28px', borderRadius: 10, border: 'none',
-                  background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 50%, #C5912C 100%)',
-                  color: '#4E1420', fontWeight: 800, fontSize: 14, cursor: 'pointer',
+                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                  color: '#181818', fontWeight: 800, fontSize: 14, cursor: 'pointer',
                   letterSpacing: '0.06em', textTransform: 'uppercase',
                   opacity: (submitting || !formTitle.trim() || !formContent.trim()) ? 0.6 : 1,
                   display: 'flex', alignItems: 'center', gap: 8,

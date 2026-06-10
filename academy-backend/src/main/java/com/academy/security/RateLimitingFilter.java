@@ -24,7 +24,9 @@ public class RateLimitingFilter extends OncePerRequestFilter {
     private static final Set<String> RATE_LIMITED_PATHS = Set.of(
             "/api/v1/auth/login",
             "/api/v1/auth/register",
-            "/api/v1/auth/forgot-password"
+            "/api/v1/auth/forgot-password",
+            "/api/v1/auth/confirm-code",
+            "/api/v1/auth/resend-code"
     );
 
     // 10 requests per minute per IP for rate-limited auth endpoints

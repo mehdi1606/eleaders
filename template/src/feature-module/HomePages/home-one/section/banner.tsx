@@ -164,7 +164,7 @@ const BannerSection: React.FC = () => {
                                 data-aos="fade-down"
                                 data-aos-duration="700"
                             >
-                                <span>{t('banner.couturePastry', 'Couture Pastry · Academy Est. 2010')}</span>
+                                <span>{t('banner.couturePastry', 'formation de haut niveau · Academy Est. 2010')}</span>
                             </div>
 
                             {/* Animated title block */}
@@ -193,7 +193,7 @@ const BannerSection: React.FC = () => {
                                     className="sl-banner__title sl-shimmer-text"
                                     style={{ marginBottom: '0.2rem' }}
                                 >
-                                    SARALÖWE
+                                    E-leaders
                                 </h1>
                             </div>
 
@@ -203,7 +203,7 @@ const BannerSection: React.FC = () => {
                                 data-aos-delay="220"
                                 data-aos-duration="700"
                             >
-                                {t('banner.academySubtitle', 'Academy of Couture Pastry Design')}
+                                {t('banner.academySubtitle', 'Academy of Formation E-leaders')}
                             </p>
 
                             <p
@@ -212,7 +212,7 @@ const BannerSection: React.FC = () => {
                                 data-aos-delay="300"
                                 data-aos-duration="800"
                             >
-                                {t('banner.description', "Master the world's most coveted sugar art techniques under elite pastry artists. Bespoke programmes, lifetime access, and certificates recognised by luxury hospitality brands globally.")}
+                                {t('banner.description', "Master the world's most coveted sugar art techniques under elite apprenants. Bespoke programmes, lifetime access, and certificates recognised by luxury hospitality brands globally.")}
                             </p>
 
                             {/* Search */}
@@ -266,9 +266,9 @@ const BannerSection: React.FC = () => {
                                 {stats && (
                                     <>
                                         <StatItem rawValue={stats.totalCourses} label={t('banner.courses', 'Courses')} inView={statsVisible} delay={0} />
-                                        <div style={{ width: 1, height: 36, background: 'rgba(197,145,44,0.22)', flexShrink: 0 }} />
+                                        <div style={{ width: 1, height: 36, background: 'rgba(124,179,66,0.22)', flexShrink: 0 }} />
                                         <StatItem rawValue={stats.totalEnrollments} label={t('banner.enrolments', 'Enrolments')} inView={statsVisible} delay={200} />
-                                        <div style={{ width: 1, height: 36, background: 'rgba(197,145,44,0.22)', flexShrink: 0 }} />
+                                        <div style={{ width: 1, height: 36, background: 'rgba(124,179,66,0.22)', flexShrink: 0 }} />
                                         <StatItem rawValue={stats.totalInstructors} label={t('banner.expertTutors', 'Expert Tutors')} inView={statsVisible} delay={400} />
                                     </>
                                 )}
@@ -307,7 +307,7 @@ const BannerSection: React.FC = () => {
                             {/* Outer gold frame */}
                             <div style={{
                                 position: 'absolute', top: -14, left: -14, right: -14, bottom: -14,
-                                border: '1px solid rgba(197,145,44,0.16)',
+                                border: '1px solid rgba(124,179,66,0.16)',
                                 pointerEvents: 'none', zIndex: 0,
                             }} />
                             {/* Corner marks */}
@@ -326,7 +326,7 @@ const BannerSection: React.FC = () => {
                             {/* Hero mockup image — big couture cake */}
                             <img
                                 src={`/assets/img/Mockups/006.jpg`}
-                                alt="SARALÖWE — Couture Cake Design"
+                                alt="E-leaders — E-leaders"
                                 style={{
                                     width: '100%', display: 'block',
                                     position: 'relative', zIndex: 1,
@@ -346,7 +346,7 @@ const BannerSection: React.FC = () => {
                                 style={{
                                     position: 'absolute', bottom: -28, left: -28,
                                     background: 'rgba(29,60,52,0.96)',
-                                    border: '1px solid rgba(197,145,44,0.32)',
+                                    border: '1px solid rgba(124,179,66,0.32)',
                                     backdropFilter: 'blur(20px)',
                                     WebkitBackdropFilter: 'blur(20px)',
                                     padding: '1rem 1.4rem',

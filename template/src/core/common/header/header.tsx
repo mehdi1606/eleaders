@@ -72,6 +72,8 @@ const Header = () => {
   const getDashboardRoute = () => {
     if (user?.role === 'ADMIN') return all_routes.adminDashboard;
     if (user?.role === 'INSTRUCTOR') return all_routes.instructorDashboard;
+    if (user?.role === 'COORDINATEUR') return all_routes.coordinatorStudents;
+    if (user?.accountStatus === 'PENDING_VALIDATION') return all_routes.onboardingDocuments;
     return all_routes.studentDashboard;
   };
 
@@ -100,9 +102,9 @@ const Header = () => {
 
   const getRoleBadgeColor = () => {
     switch (user?.role) {
-      case 'ADMIN': return '#6B1D2A';
-      case 'INSTRUCTOR': return '#2D5F3F';
-      default: return '#C5973E';
+      case 'ADMIN': return '#181818';
+      case 'INSTRUCTOR': return '#2F6F8F';
+      default: return '#4E7D2C';
     }
   };
 
@@ -129,16 +131,16 @@ const Header = () => {
         padding: '11px 20px', cursor: 'pointer',
         display: 'flex', alignItems: 'center', gap: 12,
         transition: 'background 0.15s',
-        color: danger ? '#6B1D2A' : '#2C1810',
+        color: danger ? '#E94F58' : '#33373D',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.background = danger ? '#FFF5F5' : '#FAF0ED';
+        e.currentTarget.style.background = danger ? '#FCE4E6' : '#EAF3E0';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.background = 'transparent';
       }}
     >
-      <i className={`isax ${icon}`} style={{ fontSize: 18, color: danger ? '#6B1D2A' : '#8B6D5E', width: 20, textAlign: 'center' }} />
+      <i className={`isax ${icon}`} style={{ fontSize: 18, color: danger ? '#E94F58' : '#6C727F', width: 20, textAlign: 'center' }} />
       <span style={{ fontWeight: 500, fontSize: 14 }}>{label}</span>
     </div>
   );
@@ -154,10 +156,10 @@ const Header = () => {
           width: '100%',
           zIndex: 1050,
           background: scrolled
-            ? 'rgba(78, 20, 32, 0.97)'
-            : 'linear-gradient(135deg, #4E1420 0%, #3A0F18 100%)',
+            ? 'rgba(24, 24, 24, 0.97)'
+            : 'linear-gradient(135deg, #181818 0%, #0F0F0F 100%)',
           backdropFilter: scrolled ? 'blur(12px)' : 'none',
-          boxShadow: scrolled ? '0 2px 20px rgba(78, 20, 32, 0.25)' : '0 1px 0 rgba(78, 20, 32, 0.08)',
+          boxShadow: scrolled ? '0 2px 20px rgba(24, 24, 24, 0.25)' : '0 1px 0 rgba(24, 24, 24, 0.08)',
           transition: 'all 0.4s ease',
         }}
       >
@@ -191,21 +193,25 @@ const Header = () => {
                   textDecoration: 'none',
                 }}
               >
-                {/* SVG Logo — gold (#c5912c) variant, perfect on dark bg */}
-                <img
-                  src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                  alt="SARALÖWE Academy"
-                  style={{ height: 42, width: 42, objectFit: 'contain' }}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-                <span style={{
-                  fontFamily: '"Playfair Display", serif',
-                  fontSize: 18, fontWeight: 700, color: 'var(--sl-blush, #F5DADF)',
-                  letterSpacing: '0.12em', lineHeight: 1, textTransform: 'uppercase',
+                {/* E-leaders wordmark */}
+                <div style={{
+                  width: 40, height: 40, borderRadius: 10, flexShrink: 0,
+                  background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#fff', fontWeight: 800, fontSize: 20, fontFamily: '"Montserrat", sans-serif',
                 }}>
-                  SARALÖWE
+                  E
+                </div>
+                <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+                  <span style={{
+                    fontFamily: '"Montserrat", sans-serif',
+                    fontSize: 18, fontWeight: 700, color: '#fff', letterSpacing: '0.02em',
+                  }}>
+                    E-leaders
+                  </span>
+                  <span style={{ fontSize: 10, fontWeight: 500, color: '#7CB342', letterSpacing: '0.08em' }}>
+                    by jlmalumni
+                  </span>
                 </span>
               </Link>
             </div>
@@ -219,9 +225,9 @@ const Header = () => {
                 style={{
                   padding: '8px 16px', borderRadius: 8,
                   fontSize: 15, fontWeight: isActive('/', true) ? 600 : 500,
-                  color: isActive('/', true) ? '#C5973E' : 'rgba(255,255,255,0.85)',
+                  color: isActive('/', true) ? '#7CB342' : 'rgba(255,255,255,0.85)',
                   textDecoration: 'none', transition: 'all 0.2s ease',
-                  background: isActive('/', true) ? 'rgba(197,151,62,0.08)' : 'transparent',
+                  background: isActive('/', true) ? 'rgba(124,179,66,0.08)' : 'transparent',
                 }}
                 onMouseEnter={e => { if (!isActive('/', true)) e.currentTarget.style.color = '#fff'; }}
                 onMouseLeave={e => { if (!isActive('/', true)) e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
@@ -235,9 +241,9 @@ const Header = () => {
                 style={{
                   padding: '8px 16px', borderRadius: 8,
                   fontSize: 15, fontWeight: isActive('/masterclass') ? 600 : 500,
-                  color: isActive('/masterclass') ? '#C5973E' : 'rgba(255,255,255,0.85)',
+                  color: isActive('/masterclass') ? '#7CB342' : 'rgba(255,255,255,0.85)',
                   textDecoration: 'none', transition: 'all 0.2s ease',
-                  background: isActive('/masterclass') ? 'rgba(197,151,62,0.08)' : 'transparent',
+                  background: isActive('/masterclass') ? 'rgba(124,179,66,0.08)' : 'transparent',
                 }}
                 onMouseEnter={e => { if (!isActive('/masterclass')) e.currentTarget.style.color = '#fff'; }}
                 onMouseLeave={e => { if (!isActive('/masterclass')) e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
@@ -255,9 +261,9 @@ const Header = () => {
                   style={{
                     padding: '8px 16px', borderRadius: 8, border: 'none', cursor: 'pointer',
                     fontSize: 15, fontWeight: (isActive('/course') || isActive('/blog')) ? 600 : 500,
-                    color: (isActive('/course') || isActive('/blog')) ? '#C5973E' : 'rgba(255,255,255,0.85)',
+                    color: (isActive('/course') || isActive('/blog')) ? '#7CB342' : 'rgba(255,255,255,0.85)',
                     textDecoration: 'none', transition: 'all 0.2s ease',
-                    background: (isActive('/course') || isActive('/blog')) ? 'rgba(197,151,62,0.08)' : 'transparent',
+                    background: (isActive('/course') || isActive('/blog')) ? 'rgba(124,179,66,0.08)' : 'transparent',
                     display: 'flex', alignItems: 'center', gap: 5,
                   }}
                 >
@@ -270,7 +276,7 @@ const Header = () => {
                   <div style={{
                     position: 'absolute', top: '100%', left: 0,
                     background: 'rgba(40, 8, 18, 0.97)',
-                    border: '1px solid rgba(197,145,44,0.18)',
+                    border: '1px solid rgba(124,179,66,0.18)',
                     backdropFilter: 'blur(20px)',
                     WebkitBackdropFilter: 'blur(20px)',
                     borderRadius: 10,
@@ -295,15 +301,15 @@ const Header = () => {
                           transition: 'all 0.2s ease',
                         }}
                         onMouseEnter={e => {
-                          e.currentTarget.style.color = '#C5973E';
-                          e.currentTarget.style.background = 'rgba(197,145,44,0.07)';
+                          e.currentTarget.style.color = '#7CB342';
+                          e.currentTarget.style.background = 'rgba(124,179,66,0.07)';
                         }}
                         onMouseLeave={e => {
                           e.currentTarget.style.color = 'rgba(255,255,255,0.82)';
                           e.currentTarget.style.background = 'transparent';
                         }}
                       >
-                        <i className={`isax ${item.icon}`} style={{ fontSize: 16, color: 'rgba(197,145,44,0.7)' }} />
+                        <i className={`isax ${item.icon}`} style={{ fontSize: 16, color: 'rgba(124,179,66,0.7)' }} />
                         {item.label}
                       </Link>
                     ))}
@@ -351,7 +357,7 @@ const Header = () => {
                   <span style={{
                     position: 'absolute', top: 4, right: 4,
                     minWidth: 15, height: 15, borderRadius: 8,
-                    background: '#C5973E', color: '#fff',
+                    background: '#7CB342', color: '#fff',
                     fontSize: 9, fontWeight: 700,
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     padding: '0 3px', lineHeight: 1,
@@ -371,10 +377,10 @@ const Header = () => {
                         className="d-none d-md-inline-flex"
                         style={{
                           alignItems: 'center', gap: 5,
-                          background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 50%, #C5973E 100%)',
-                          color: '#4E1420', fontWeight: 700, fontSize: 12,
+                          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                          color: '#181818', fontWeight: 700, fontSize: 12,
                           padding: '6px 14px', borderRadius: 20, marginLeft: 4,
-                          boxShadow: '0 2px 10px rgba(212, 175, 55, 0.4)',
+                          boxShadow: '0 2px 10px rgba(124, 179, 66, 0.4)',
                         }}
                       >
                         <i className="isax isax-crown-1" style={{ fontSize: 14 }} />
@@ -386,10 +392,10 @@ const Header = () => {
                         className="d-none d-md-inline-flex"
                         style={{
                           alignItems: 'center', gap: 5, textDecoration: 'none',
-                          background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 50%, #C5973E 100%)',
-                          color: '#4E1420', fontWeight: 600, fontSize: 12,
+                          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                          color: '#181818', fontWeight: 600, fontSize: 12,
                           padding: '7px 16px', borderRadius: 20, marginLeft: 4,
-                          boxShadow: '0 2px 8px rgba(212, 175, 55, 0.3)',
+                          boxShadow: '0 2px 8px rgba(124, 179, 66, 0.3)',
                           transition: 'all 0.2s ease',
                         }}
                       >
@@ -461,13 +467,13 @@ const Header = () => {
                         position: 'absolute', right: 0, top: 'calc(100% + 10px)',
                         minWidth: 260, borderRadius: 14, overflow: 'hidden',
                         background: '#fff', boxShadow: '0 12px 40px rgba(0,0,0,0.18)',
-                        border: '1px solid rgba(107, 29, 42, 0.06)',
+                        border: '1px solid rgba(24, 24, 24, 0.06)',
                         animation: 'fadeInDown 0.2s ease',
                       }}>
                         {/* User Header */}
                         <div style={{
                           padding: '18px 20px',
-                          background: 'linear-gradient(135deg, #4E1420 0%, #2d2d44 100%)',
+                          background: 'linear-gradient(135deg, #181818 0%, #2d2d44 100%)',
                           display: 'flex', alignItems: 'center', gap: 12,
                         }}>
                           <div style={{
@@ -522,7 +528,7 @@ const Header = () => {
                           )}
                         </div>
 
-                        <div style={{ height: 1, background: 'rgba(107, 29, 42, 0.06)' }} />
+                        <div style={{ height: 1, background: 'rgba(24, 24, 24, 0.06)' }} />
 
                         <div style={{ padding: '6px 0' }}>
                           <MenuItem icon="isax-setting-2" label={t('nav.settings')} onClick={() => handleMenuItemClick(getSettingsRoute())} />
@@ -540,14 +546,14 @@ const Header = () => {
                     to={all_routes.pricingPlan}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 5, textDecoration: 'none',
-                      background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 50%, #C5973E 100%)',
-                      color: '#4E1420', fontWeight: 600, fontSize: 13,
+                      background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                      color: '#181818', fontWeight: 600, fontSize: 13,
                       padding: '7px 16px', borderRadius: 20,
-                      boxShadow: '0 2px 8px rgba(212,175,55,0.3)',
+                      boxShadow: '0 2px 8px rgba(124,179,66,0.3)',
                       transition: 'all 0.2s ease',
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(212,175,55,0.45)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(212,175,55,0.3)'; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(124,179,66,0.45)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(124,179,66,0.3)'; }}
                   >
                     <i className="isax isax-crown-1" style={{ fontSize: 14 }} />
                     {t('nav.getPremium')}
@@ -571,9 +577,9 @@ const Header = () => {
                     style={{
                       padding: '8px 20px', borderRadius: 20, fontSize: 14, fontWeight: 600,
                       textDecoration: 'none',
-                      background: 'linear-gradient(135deg, #C5973E 0%, #DEBB6B 50%, #C5973E 100%)',
-                      color: '#4E1420', border: 'none',
-                      boxShadow: '0 2px 8px rgba(212, 175, 55, 0.3)',
+                      background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                      color: '#181818', border: 'none',
+                      boxShadow: '0 2px 8px rgba(124, 179, 66, 0.3)',
                       transition: 'all 0.2s ease',
                     }}
                   >
@@ -598,8 +604,8 @@ const Header = () => {
           <div
             style={{
               position: 'absolute', left: 0, top: 0, bottom: 0,
-              width: 280, background: '#4E1420',
-              boxShadow: '4px 0 24px rgba(78, 20, 32, 0.4)',
+              width: 280, background: '#181818',
+              boxShadow: '4px 0 24px rgba(24, 24, 24, 0.4)',
               overflowY: 'auto', padding: '20px 0',
             }}
             onClick={(e) => e.stopPropagation()}
@@ -608,13 +614,13 @@ const Header = () => {
             <div style={{ padding: '0 20px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)', marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <img
-                    src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                    alt="SARALÖWE"
-                    style={{ height: 34, width: 34, objectFit: 'contain' }}
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                  />
-                  <span style={{ fontFamily: '"Playfair Display", serif', fontSize: 16, fontWeight: 700, color: 'var(--sl-blush, #F5DADF)', letterSpacing: '0.1em' }}>SARALÖWE</span>
+                  <div style={{
+                    width: 32, height: 32, borderRadius: 8,
+                    background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: '#fff', fontWeight: 800, fontSize: 16, fontFamily: '"Montserrat", sans-serif',
+                  }}>E</div>
+                  <span style={{ fontFamily: '"Montserrat", sans-serif', fontSize: 16, fontWeight: 700, color: '#fff', letterSpacing: '0.02em' }}>E-leaders</span>
                 </div>
                 <button
                   type="button" onClick={onhandleCloseMenu}
@@ -647,7 +653,7 @@ const Header = () => {
             ))}
 
             {/* Academy section in mobile */}
-            <div style={{ padding: '10px 24px 4px', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(197,145,44,0.55)', fontWeight: 600 }}>
+            <div style={{ padding: '10px 24px 4px', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(124,179,66,0.55)', fontWeight: 600 }}>
               {t('nav.academy')}
             </div>
             {[
@@ -665,7 +671,7 @@ const Header = () => {
                   transition: 'background 0.15s',
                 }}
               >
-                <i className={`isax ${link.icon}`} style={{ fontSize: 16, width: 20, textAlign: 'center', color: 'rgba(197,145,44,0.5)' }} />
+                <i className={`isax ${link.icon}`} style={{ fontSize: 16, width: 20, textAlign: 'center', color: 'rgba(124,179,66,0.5)' }} />
                 {link.label}
               </Link>
             ))}
@@ -699,7 +705,7 @@ const Header = () => {
                   onClick={(e) => { e.preventDefault(); handleLogout(); onhandleCloseMenu(); }}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '14px 24px', color: '#E8A598',
+                    padding: '14px 24px', color: '#E94F58',
                     textDecoration: 'none', fontSize: 15, fontWeight: 500,
                   }}
                 >
@@ -715,7 +721,7 @@ const Header = () => {
                   onClick={onhandleCloseMenu}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '14px 24px', color: '#C5973E',
+                    padding: '14px 24px', color: '#7CB342',
                     textDecoration: 'none', fontSize: 15, fontWeight: 700,
                   }}
                 >
@@ -739,7 +745,7 @@ const Header = () => {
                   onClick={onhandleCloseMenu}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '14px 24px', color: '#C5973E',
+                    padding: '14px 24px', color: '#7CB342',
                     textDecoration: 'none', fontSize: 15, fontWeight: 600,
                   }}
                 >

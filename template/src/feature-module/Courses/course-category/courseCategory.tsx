@@ -19,7 +19,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
   <>
     {Array.from({ length: 5 }, (_, i) => (
       <i key={i} className="fa-solid fa-star" style={{
-        color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(197,145,44,0.22)',
+        color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(124,179,66,0.22)',
         fontSize: '0.65rem',
       }} />
     ))}
@@ -247,7 +247,7 @@ const CourseCategory = () => {
               {t('nav.masterclasses', 'Masterclasses')}
             </h1>
             <p className="sl-cl-hero__sub" data-aos="fade-up" data-aos-delay="160" data-aos-duration="700">
-              {t('courseCategory.heroSubtitle', 'Explore our programmes by discipline — from sugar flowers to architectural cake design')}
+              {t('courseCategory.heroSubtitle', 'Explore our programmes by discipline — from sugar flowers to architectural formation')}
             </p>
             <nav className="sl-cl-hero__breadcrumb" data-aos="fade-up" data-aos-delay="240" data-aos-duration="700">
               <Link to={route.homeone}>{t('sharedComponents.breadcrumb.home', 'Home')}</Link>
@@ -275,7 +275,7 @@ const CourseCategory = () => {
               className="d-flex flex-wrap gap-2 mb-5"
               data-aos="fade-up" data-aos-duration="600"
               style={{
-                borderBottom: '1px solid rgba(101,28,50,0.10)',
+                borderBottom: '1px solid rgba(24,24,24,0.10)',
                 paddingBottom: '1.25rem',
               }}
             >
@@ -290,11 +290,11 @@ const CourseCategory = () => {
                     letterSpacing: '0.14em', textTransform: 'uppercase',
                     border: activeTab === cat.id
                       ? '1px solid var(--sl-gold)'
-                      : '1px solid rgba(101,28,50,0.15)',
+                      : '1px solid rgba(24,24,24,0.15)',
                     background: activeTab === cat.id
                       ? 'var(--sl-burgundy)'
                       : 'transparent',
-                    color: activeTab === cat.id ? 'var(--sl-gold)' : 'rgba(101,28,50,0.65)',
+                    color: activeTab === cat.id ? 'var(--sl-gold)' : 'rgba(24,24,24,0.65)',
                     cursor: 'pointer',
                     transition: 'all 0.25s ease',
                     display: 'flex', alignItems: 'center', gap: 6,
@@ -304,8 +304,8 @@ const CourseCategory = () => {
                   {cat.coursesCount > 0 && (
                     <span style={{
                       fontSize: '0.58rem', fontWeight: 700,
-                      background: activeTab === cat.id ? 'rgba(197,145,44,0.2)' : 'rgba(101,28,50,0.08)',
-                      color: activeTab === cat.id ? 'var(--sl-gold)' : 'rgba(101,28,50,0.45)',
+                      background: activeTab === cat.id ? 'rgba(124,179,66,0.2)' : 'rgba(24,24,24,0.08)',
+                      color: activeTab === cat.id ? 'var(--sl-gold)' : 'rgba(24,24,24,0.45)',
                       padding: '1px 6px', borderRadius: 2,
                     }}>
                       {cat.coursesCount}

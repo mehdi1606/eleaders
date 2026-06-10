@@ -4,7 +4,7 @@ import LuxuryDashboardLayout from '../../../components/LuxuryDashboardLayout';
 import certificateService from '../../../services/api/certificate.service';
 import { Certificate } from '../../../services/api/types';
 
-// ── Design tokens (Saralöwe pink certificate palette) ─────────────────────────
+// ── Design tokens (E-leaders pink certificate palette) ─────────────────────────
 const PINK_BG  = '#FCE6E8';
 const CRIMSON  = '#9D1C34';
 const CRIM_DK  = '#781224';
@@ -48,21 +48,21 @@ const RibbonSvg = () => (
       fill="none" stroke={CRIMSON} strokeWidth="18" strokeLinecap="round"
     />
 
-    {/* ── "COUTURE PASTRY" ── */}
+    {/* ── "formation de haut niveau" ── */}
     <text
       x="297.5" y="52"
       textAnchor="middle"
       fontFamily="'Cinzel', 'Trajan Pro', Georgia, serif"
       fontSize="11" fill={WHITE} letterSpacing="5"
-    >COUTURE PASTRY</text>
+    >formation de haut niveau</text>
 
-    {/* ── "SARALÖWE" ── */}
+    {/* ── "E-leaders" ── */}
     <text
       x="297.5" y="104"
       textAnchor="middle"
       fontFamily="'Cinzel', 'Trajan Pro', Georgia, serif"
       fontWeight="700" fontSize="52" fill={WHITE} letterSpacing="5"
-    >SARALÖWE</text>
+    >E-leaders</text>
 
     {/* ── "CRAFTED BY SCIENCE, ELEVATED BY ART!" ── */}
     <text
@@ -76,7 +76,7 @@ const RibbonSvg = () => (
 
 // ── Certificate Preview Component ─────────────────────────────────────────────
 const CertificatePreview = ({ cert, formatDate }: { cert: Certificate; formatDate: (d?: string) => string }) => {
-  const instructorDisplay = cert.instructorName || 'Saralöwe Academy';
+  const instructorDisplay = cert.instructorName || 'E-leaders Academy';
 
   return (
     <div style={{
@@ -119,7 +119,7 @@ const CertificatePreview = ({ cert, formatDate }: { cert: Certificate; formatDat
           Certificate
         </div>
 
-        {/* "ISSUED BY SARALÖWE ACADEMY" */}
+        {/* "ISSUED BY E-leaders ACADEMY" */}
         <div style={{
           fontFamily: "'Cinzel', 'Trajan Pro', Georgia, serif",
           fontSize: 'clamp(7px, 1.4vw, 10px)',
@@ -128,7 +128,7 @@ const CertificatePreview = ({ cert, formatDate }: { cert: Certificate; formatDat
           marginTop: '0.5%',
           textAlign: 'center',
         }}>
-          ISSUED BY &nbsp;&nbsp; SARALÖWE ACADEMY
+          ISSUED BY &nbsp;&nbsp; E-leaders ACADEMY
         </div>
 
         {/* Thin rule with diamond */}
@@ -275,7 +275,7 @@ const CertificatePreview = ({ cert, formatDate }: { cert: Certificate; formatDat
               textAlign: 'center',
               lineHeight: 1.5,
             }}>
-              SARALÖWE<br />ACADEMY<br />
+              E-leaders<br />ACADEMY<br />
               <span style={{ fontSize: '0.85em', letterSpacing: '0.06em' }}>EST. 2010</span>
             </div>
           </div>

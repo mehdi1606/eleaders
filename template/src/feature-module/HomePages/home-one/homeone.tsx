@@ -1,5 +1,5 @@
 /**
- * HomeOne — SARALÖWE Academy
+ * HomeOne — E-leaders Academy
  * ─────────────────────────────────────────────────────────────────────────────
  * Cinematic page assembly. Section order follows a storytelling arc:
  *

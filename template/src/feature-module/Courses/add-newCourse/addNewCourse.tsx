@@ -735,11 +735,11 @@ const AddNewCourse = () => {
                                   <div
                                     onClick={() => handleInputChange('courseType', 'PLAN')}
                                     style={{
-                                      border: `2px solid ${formData.courseType === 'PLAN' ? '#651C32' : 'rgba(101,28,50,0.15)'}`,
+                                      border: `2px solid ${formData.courseType === 'PLAN' ? '#4E7D2C' : 'rgba(24,24,24,0.15)'}`,
                                       borderRadius: 12,
                                       padding: '20px 22px',
                                       cursor: 'pointer',
-                                      background: formData.courseType === 'PLAN' ? 'rgba(101,28,50,0.04)' : '#fff',
+                                      background: formData.courseType === 'PLAN' ? 'rgba(24,24,24,0.04)' : '#fff',
                                       transition: 'all 0.2s ease',
                                       position: 'relative',
                                     }}
@@ -748,7 +748,7 @@ const AddNewCourse = () => {
                                       <span style={{
                                         position: 'absolute', top: 12, right: 14,
                                         width: 20, height: 20, borderRadius: '50%',
-                                        background: '#651C32',
+                                        background: '#4E7D2C',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                       }}>
                                         <i className="fa-solid fa-check" style={{ fontSize: 10, color: '#fff' }} />
@@ -757,13 +757,13 @@ const AddNewCourse = () => {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
                                       <span style={{
                                         width: 44, height: 44, borderRadius: 10,
-                                        background: 'rgba(101,28,50,0.08)',
+                                        background: 'rgba(24,24,24,0.08)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                                       }}>
-                                        <i className="isax isax-book-1" style={{ fontSize: 22, color: '#651C32' }} />
+                                        <i className="isax isax-book-1" style={{ fontSize: 22, color: '#4E7D2C' }} />
                                       </span>
                                       <div>
-                                        <h6 style={{ margin: 0, fontWeight: 700, color: '#651C32', fontSize: 15 }}>{t('addCourse.step1.planCourseTitle')}</h6>
+                                        <h6 style={{ margin: 0, fontWeight: 700, color: '#4E7D2C', fontSize: 15 }}>{t('addCourse.step1.planCourseTitle')}</h6>
                                         <span style={{ fontSize: 12, color: 'rgba(58,30,32,0.55)', fontWeight: 400 }}>{t('addCourse.step1.planCourseSubtitle')}</span>
                                       </div>
                                     </div>
@@ -779,11 +779,11 @@ const AddNewCourse = () => {
                                   <div
                                     onClick={() => handleInputChange('courseType', 'MASTERCLASS')}
                                     style={{
-                                      border: `2px solid ${formData.courseType === 'MASTERCLASS' ? '#C5912C' : 'rgba(197,145,44,0.2)'}`,
+                                      border: `2px solid ${formData.courseType === 'MASTERCLASS' ? '#7CB342' : 'rgba(124,179,66,0.2)'}`,
                                       borderRadius: 12,
                                       padding: '20px 22px',
                                       cursor: 'pointer',
-                                      background: formData.courseType === 'MASTERCLASS' ? 'rgba(197,145,44,0.04)' : '#fff',
+                                      background: formData.courseType === 'MASTERCLASS' ? 'rgba(124,179,66,0.04)' : '#fff',
                                       transition: 'all 0.2s ease',
                                       position: 'relative',
                                     }}
@@ -792,7 +792,7 @@ const AddNewCourse = () => {
                                       <span style={{
                                         position: 'absolute', top: 12, right: 14,
                                         width: 20, height: 20, borderRadius: '50%',
-                                        background: '#C5912C',
+                                        background: '#7CB342',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                       }}>
                                         <i className="fa-solid fa-check" style={{ fontSize: 10, color: '#fff' }} />
@@ -801,10 +801,10 @@ const AddNewCourse = () => {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
                                       <span style={{
                                         width: 44, height: 44, borderRadius: 10,
-                                        background: 'rgba(197,145,44,0.1)',
+                                        background: 'rgba(124,179,66,0.1)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                                       }}>
-                                        <i className="isax isax-crown" style={{ fontSize: 22, color: '#C5912C' }} />
+                                        <i className="isax isax-crown" style={{ fontSize: 22, color: '#7CB342' }} />
                                       </span>
                                       <div>
                                         <h6 style={{ margin: 0, fontWeight: 700, color: '#9A6F1A', fontSize: 15 }}>{t('addCourse.step1.masterclassTitle')}</h6>
@@ -870,8 +870,8 @@ const AddNewCourse = () => {
                             <div style={{
                               background: translationDone
                                 ? 'linear-gradient(135deg,rgba(29,60,52,0.07) 0%,rgba(29,60,52,0.03) 100%)'
-                                : 'linear-gradient(135deg,rgba(197,145,44,0.1) 0%,rgba(197,145,44,0.05) 100%)',
-                              border: `1px solid ${translationDone ? 'rgba(29,60,52,0.25)' : 'rgba(197,145,44,0.35)'}`,
+                                : 'linear-gradient(135deg,rgba(124,179,66,0.1) 0%,rgba(124,179,66,0.05) 100%)',
+                              border: `1px solid ${translationDone ? 'rgba(29,60,52,0.25)' : 'rgba(124,179,66,0.35)'}`,
                               borderRadius: 12,
                               padding: '16px 20px',
                               display: 'flex',
@@ -882,9 +882,9 @@ const AddNewCourse = () => {
                             }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                 <i className={`isax ${translationDone ? 'isax-tick-circle' : 'isax-translate'}`}
-                                  style={{ fontSize: 22, color: translationDone ? '#1D3C34' : '#C5912C', flexShrink: 0 }} />
+                                  style={{ fontSize: 22, color: translationDone ? '#2F6F8F' : '#7CB342', flexShrink: 0 }} />
                                 <div>
-                                  <div style={{ fontWeight: 700, fontSize: 14, color: translationDone ? '#1D3C34' : '#9B7B50' }}>
+                                  <div style={{ fontWeight: 700, fontSize: 14, color: translationDone ? '#2F6F8F' : '#9B7B50' }}>
                                     {translationDone
                                       ? t('addCourse.step1.translateDoneTitle')
                                       : t('addCourse.step1.translateTitle')}
@@ -906,8 +906,8 @@ const AddNewCourse = () => {
                                   border: 'none',
                                   background: translationDone
                                     ? 'rgba(29,60,52,0.12)'
-                                    : 'linear-gradient(135deg,#C5912C 0%,#DEBB6B 50%,#C5912C 100%)',
-                                  color: translationDone ? '#1D3C34' : '#4E1420',
+                                    : 'linear-gradient(135deg,#7CB342 0%,#A5D26B 50%,#7CB342 100%)',
+                                  color: translationDone ? '#2F6F8F' : '#181818',
                                   fontWeight: 700,
                                   fontSize: 13,
                                   cursor: isTranslating || !formData.title.trim() ? 'not-allowed' : 'pointer',
@@ -1513,8 +1513,8 @@ const AddNewCourse = () => {
                           {/* Course type context banner */}
                           {formData.courseType === 'MASTERCLASS' ? (
                             <div className="d-flex align-items-center gap-2 mt-2 p-3 rounded-3"
-                              style={{ background: 'rgba(197,145,44,0.07)', border: '1px solid rgba(197,145,44,0.2)' }}>
-                              <i className="isax isax-crown" style={{ fontSize: 18, color: '#C5912C' }} />
+                              style={{ background: 'rgba(124,179,66,0.07)', border: '1px solid rgba(124,179,66,0.2)' }}>
+                              <i className="isax isax-crown" style={{ fontSize: 18, color: '#7CB342' }} />
                               <span style={{ fontSize: 13, color: '#7A5A0A', fontWeight: 500 }}>
                                 {t('addCourse.step5.masterclassBanner')}
                               </span>
@@ -1522,8 +1522,8 @@ const AddNewCourse = () => {
                           ) : formData.courseType === 'PLAN' ? (
                             <div className="d-flex align-items-center gap-2 mt-2 p-3 rounded-3"
                               style={{ background: 'rgba(45,95,63,0.06)', border: '1px solid rgba(45,95,63,0.18)' }}>
-                              <i className="isax isax-tick-circle" style={{ fontSize: 18, color: '#2D5F3F' }} />
-                              <span style={{ fontSize: 13, color: '#2D5F3F', fontWeight: 500 }}>
+                              <i className="isax isax-tick-circle" style={{ fontSize: 18, color: '#2F6F8F' }} />
+                              <span style={{ fontSize: 13, color: '#2F6F8F', fontWeight: 500 }}>
                                 {t('addCourse.step5.planBanner')}
                               </span>
                             </div>

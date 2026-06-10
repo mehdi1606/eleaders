@@ -33,7 +33,7 @@ const AdminDashboard = () => {
   /* Revenue chart */
   const revenueOptions: ApexOptions = {
     chart:       { type: 'area', height: 300, toolbar: { show: false }, background: 'transparent' },
-    colors:      ['#6B1D2A', '#C5973E'],
+    colors:      ['#4E7D2C', '#7CB342'],
     dataLabels:  { enabled: false },
     stroke:      { curve: 'smooth', width: 2 },
     fill: {
@@ -43,7 +43,7 @@ const AdminDashboard = () => {
     xaxis: { categories: dashboard?.revenueHistory?.map((r) => r.month) || [], labels: { style: { colors: '#8B6D75', fontSize: '12px' } } },
     yaxis: { labels: { style: { colors: '#8B6D75', fontSize: '12px' }, formatter: (v: number) => `$${v.toLocaleString()}` } },
     tooltip: { y: { formatter: (v: number) => `$${v.toLocaleString()}` } },
-    grid:   { borderColor: 'rgba(101,28,50,0.08)', strokeDashArray: 4 },
+    grid:   { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
   };
 
   const revenueSeries = [
@@ -107,7 +107,7 @@ const AdminDashboard = () => {
           {/* ── Revenue Stats Row ── */}
           <div className="row g-4 mb-4">
             <div className="col-md-6">
-              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #6B1D2A 0%, #4E1420 100%)', border: 'none' }}>
+              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #4E7D2C 0%, #181818 100%)', border: 'none' }}>
                 <div className="stat-icon" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff' }}>
                   <i className="isax isax-dollar-circle" />
                 </div>
@@ -118,7 +118,7 @@ const AdminDashboard = () => {
               </div>
             </div>
             <div className="col-md-6">
-              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #2D5F3F 0%, #1E4A2E 100%)', border: 'none' }}>
+              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #2F6F8F 0%, #1E4A2E 100%)', border: 'none' }}>
                 <div className="stat-icon" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff' }}>
                   <i className="isax isax-chart-2" />
                 </div>

@@ -2,11 +2,15 @@ package com.academy.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+import java.util.UUID;
 
 @Data
 @Builder
@@ -27,4 +31,15 @@ public class RegisterRequest {
     private String password;
 
     private String phone;
+
+    /**
+     * Date of birth — age is derived from it (never sent by the client as a number).
+     * Required for the public student registration; enforced in the service layer
+     * so that shared internal uses (e.g. admin creation) stay unaffected.
+     */
+    @Past(message = "Date of birth must be in the past")
+    private LocalDate dateOfBirth;
+
+    /** Prefecture the student belongs to (drives course visibility + which coordinator validates). */
+    private UUID prefectureId;
 }

@@ -1,5 +1,5 @@
 /**
- * SARALÖWE Academy — Pricing Plans
+ * E-leaders Academy — Pricing Plans
  * Two subscription tiers: Monthly · Annual
  * Annual plan supports coupon codes (admin-generated, single-use per user).
  */
@@ -52,16 +52,16 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
     <div style={{
       position: 'relative',
       background: isAnnual
-        ? 'linear-gradient(160deg, #1a0810 0%, #2E0D1A 50%, #4E1420 100%)'
+        ? 'linear-gradient(160deg, #1a0810 0%, #2E0D1A 50%, #181818 100%)'
         : '#fff',
       borderRadius: 24,
-      border: isAnnual ? 'none' : '1.5px solid rgba(101,28,50,0.1)',
+      border: isAnnual ? 'none' : '1.5px solid rgba(24,24,24,0.1)',
       padding: '2.25rem 2rem 2rem',
       display: 'flex',
       flexDirection: 'column',
       boxShadow: isAnnual
-        ? '0 24px 60px rgba(78,20,32,0.35), 0 0 0 1px rgba(197,145,44,0.25)'
-        : '0 4px 24px rgba(101,28,50,0.07)',
+        ? '0 24px 60px rgba(24,24,24,0.35), 0 0 0 1px rgba(124,179,66,0.25)'
+        : '0 4px 24px rgba(24,24,24,0.07)',
       transition: 'transform 0.3s ease, box-shadow 0.3s ease',
       overflow: 'visible',
     }}>
@@ -70,13 +70,13 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
       {isAnnual && (
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-          background: 'linear-gradient(135deg, rgba(197,145,44,0.18) 0%, rgba(197,145,44,0.08) 100%)',
-          border: '1px solid rgba(197,145,44,0.4)',
+          background: 'linear-gradient(135deg, rgba(124,179,66,0.18) 0%, rgba(124,179,66,0.08) 100%)',
+          border: '1px solid rgba(124,179,66,0.4)',
           borderRadius: 12, padding: '9px 14px',
           marginBottom: 16, textAlign: 'center', flexWrap: 'wrap',
         }}>
-          <i className="isax isax-timer-1" style={{ fontSize: 14, color: '#C5912C', flexShrink: 0 }} />
-          <span style={{ fontSize: 11.5, fontWeight: 800, color: '#DEBB6B', letterSpacing: '0.04em' }}>
+          <i className="isax isax-timer-1" style={{ fontSize: 14, color: '#7CB342', flexShrink: 0 }} />
+          <span style={{ fontSize: 11.5, fontWeight: 800, color: '#A5D26B', letterSpacing: '0.04em' }}>
             {t('pricing.first100')}
           </span>
         </div>
@@ -86,8 +86,8 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
       {isAnnual && (
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 5,
-          background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-          color: '#4E1420', borderRadius: 20, padding: '5px 14px',
+          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+          color: '#181818', borderRadius: 20, padding: '5px 14px',
           fontSize: 11, fontWeight: 800, letterSpacing: '0.1em',
           textTransform: 'uppercase', marginBottom: 20, alignSelf: 'flex-start',
         }}>
@@ -100,18 +100,18 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
         <div style={{
           width: 52, height: 52, borderRadius: 14, flexShrink: 0,
-          background: isAnnual ? 'rgba(197,145,44,0.15)' : 'rgba(101,28,50,0.06)',
-          border: isAnnual ? '1.5px solid rgba(197,145,44,0.3)' : '1.5px solid rgba(101,28,50,0.08)',
+          background: isAnnual ? 'rgba(124,179,66,0.15)' : 'rgba(24,24,24,0.06)',
+          border: isAnnual ? '1.5px solid rgba(124,179,66,0.3)' : '1.5px solid rgba(24,24,24,0.08)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <i className={`isax ${isAnnual ? 'isax-crown' : 'isax-calendar-1'}`}
-            style={{ fontSize: 24, color: isAnnual ? '#C5912C' : '#651C32' }} />
+            style={{ fontSize: 24, color: isAnnual ? '#7CB342' : '#4E7D2C' }} />
         </div>
         <div>
           <h3 style={{
             fontFamily: '"Playfair Display", serif',
             fontSize: '1.5rem', fontWeight: 800,
-            color: isAnnual ? '#fff' : '#2C1810',
+            color: isAnnual ? '#fff' : '#33373D',
             margin: 0, lineHeight: 1,
           }}>
             {isAnnual ? t('pricing.annual', 'Annual') : t('pricing.monthly', 'Monthly')}
@@ -124,8 +124,8 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
 
       {/* Price block */}
       <div style={{
-        background: isAnnual ? 'rgba(255,255,255,0.06)' : 'rgba(101,28,50,0.03)',
-        border: isAnnual ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(101,28,50,0.07)',
+        background: isAnnual ? 'rgba(255,255,255,0.06)' : 'rgba(24,24,24,0.03)',
+        border: isAnnual ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(24,24,24,0.07)',
         borderRadius: 16, padding: '20px 20px 16px', marginBottom: 24,
       }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 4 }}>
@@ -133,7 +133,7 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
           <span style={{
             fontFamily: '"Playfair Display", serif',
             fontSize: '3.2rem', fontWeight: 900, lineHeight: 1,
-            color: isAnnual ? '#DEBB6B' : '#651C32',
+            color: isAnnual ? '#A5D26B' : '#4E7D2C',
           }}>
             {plan.price.toLocaleString()}
           </span>
@@ -146,9 +146,9 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
             <>
               <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>{t('pricing.approxPerMonth', '≈ 74 MAD/month')}</span>
               <span style={{
-                background: 'rgba(197,145,44,0.18)', color: '#C5912C',
+                background: 'rgba(124,179,66,0.18)', color: '#7CB342',
                 borderRadius: 20, padding: '3px 10px', fontSize: 11, fontWeight: 700,
-                border: '1px solid rgba(197,145,44,0.3)',
+                border: '1px solid rgba(124,179,66,0.3)',
               }}>
                 {t('pricing.limitedOffer', 'Limited offer')}
               </span>
@@ -159,14 +159,14 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
         </div>
         {isAnnual && (
           <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 5 }}>
-            <i className="isax isax-discount-shape" style={{ fontSize: 13, color: '#C5912C' }} />
-            <span style={{ fontSize: 12, color: '#C5912C', fontWeight: 600 }}>{t('pricing.couponEligible', 'Coupon code eligible')}</span>
+            <i className="isax isax-discount-shape" style={{ fontSize: 13, color: '#7CB342' }} />
+            <span style={{ fontSize: 12, color: '#7CB342', fontWeight: 600 }}>{t('pricing.couponEligible', 'Coupon code eligible')}</span>
           </div>
         )}
       </div>
 
       {/* Divider */}
-      <div style={{ height: 1, background: isAnnual ? 'rgba(255,255,255,0.07)' : 'rgba(101,28,50,0.08)', marginBottom: 20 }} />
+      <div style={{ height: 1, background: isAnnual ? 'rgba(255,255,255,0.07)' : 'rgba(24,24,24,0.08)', marginBottom: 20 }} />
 
       {/* Features */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
@@ -183,11 +183,11 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
           <div key={`g${i}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
             <i className="isax isax-crown" style={{
               fontSize: 16, flexShrink: 0, marginTop: 1,
-              color: isAnnual ? '#DEBB6B' : '#C5912C',
+              color: isAnnual ? '#A5D26B' : '#7CB342',
             }} />
             <span style={{
               fontSize: 13.5, lineHeight: 1.4, fontWeight: 600,
-              color: isAnnual ? '#DEBB6B' : '#651C32',
+              color: isAnnual ? '#A5D26B' : '#4E7D2C',
             }}>{f}</span>
           </div>
         ))}
@@ -210,11 +210,11 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
             onClick={() => onSubscribe(plan.id)}
             disabled={!!subscribing}
             style={{
-              width: '100%', height: 52, borderRadius: 14, border: isAnnual ? 'none' : '1.5px solid rgba(101,28,50,0.2)',
+              width: '100%', height: 52, borderRadius: 14, border: isAnnual ? 'none' : '1.5px solid rgba(24,24,24,0.2)',
               background: isAnnual
-                ? 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 50%, #C5912C 100%)'
+                ? 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)'
                 : 'transparent',
-              color: isAnnual ? '#4E1420' : '#651C32',
+              color: isAnnual ? '#181818' : '#4E7D2C',
               fontWeight: 700, fontSize: 14, cursor: !!subscribing ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: !!subscribing ? 0.65 : 1,
@@ -229,16 +229,16 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
             style={{
               width: '100%', height: 54, borderRadius: 14, border: 'none',
               background: isAnnual
-                ? 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 50%, #C5912C 100%)'
-                : 'linear-gradient(135deg, #651C32 0%, #7A2240 100%)',
-              color: isAnnual ? '#4E1420' : '#F2EFE8',
+                ? 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)'
+                : 'linear-gradient(135deg, #4E7D2C 0%, #7A2240 100%)',
+              color: isAnnual ? '#181818' : '#F5F6F8',
               fontWeight: 800, fontSize: 15, cursor: !!subscribing ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: !!subscribing ? 0.65 : 1,
               letterSpacing: '0.04em',
               boxShadow: isAnnual
-                ? '0 6px 24px rgba(197,145,44,0.5)'
-                : '0 4px 16px rgba(101,28,50,0.3)',
+                ? '0 6px 24px rgba(124,179,66,0.5)'
+                : '0 4px 16px rgba(24,24,24,0.3)',
               transition: 'all 0.25s ease',
             }}
           >
@@ -327,7 +327,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
         style={{
           background: '#fff', borderRadius: 20,
           maxWidth: 520, width: '100%',
-          boxShadow: '0 24px 80px rgba(78,20,32,0.22)',
+          boxShadow: '0 24px 80px rgba(24,24,24,0.22)',
           overflow: 'hidden',
           animation: 'fadeInDown 0.25s ease',
           maxHeight: '90vh',
@@ -337,7 +337,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
       >
         {/* Header */}
         <div style={{
-          background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
+          background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
           padding: '28px 32px 24px',
           position: 'relative',
         }}>
@@ -358,12 +358,12 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{
               width: 52, height: 52, borderRadius: 14,
-              background: 'rgba(197,145,44,0.18)',
-              border: '1.5px solid rgba(197,145,44,0.35)',
+              background: 'rgba(124,179,66,0.18)',
+              border: '1.5px solid rgba(124,179,66,0.35)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <i className={`isax ${plan.id === 'yearly' ? 'isax-crown' : 'isax-calendar-1'}`}
-                style={{ fontSize: 24, color: '#C5912C' }} />
+                style={{ fontSize: 24, color: '#7CB342' }} />
             </div>
             <div>
               <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 4 }}>
@@ -383,7 +383,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             background: 'linear-gradient(135deg, #FAF5ED 0%, #FDF8F0 100%)',
-            border: '1.5px solid rgba(197,145,44,0.2)',
+            border: '1.5px solid rgba(124,179,66,0.2)',
             borderRadius: 14, padding: '18px 22px', marginBottom: 22,
           }}>
             <div>
@@ -402,7 +402,7 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
                     </span>
                   </span>
                 ) : (
-                  <span style={{ fontSize: 36, fontWeight: 800, color: '#4E1420', fontFamily: '"Playfair Display", serif', lineHeight: 1 }}>
+                  <span style={{ fontSize: 36, fontWeight: 800, color: '#181818', fontFamily: '"Playfair Display", serif', lineHeight: 1 }}>
                     {plan.price.toLocaleString()}
                   </span>
                 )}
@@ -415,8 +415,8 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
             </div>
             {plan.savings && !couponValidation?.valid && (
               <div style={{
-                background: 'rgba(197,145,44,0.15)', color: '#9B7B50',
-                border: '1px solid rgba(197,145,44,0.3)',
+                background: 'rgba(124,179,66,0.15)', color: '#9B7B50',
+                border: '1px solid rgba(124,179,66,0.3)',
                 borderRadius: 20, padding: '6px 14px',
                 fontSize: 12, fontWeight: 700,
               }}>
@@ -489,8 +489,8 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
                     disabled={!couponInput.trim() || validatingCoupon || subscribing}
                     style={{
                       padding: '11px 18px', borderRadius: 10, border: 'none',
-                      background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-                      color: '#4E1420', fontWeight: 700, fontSize: 13,
+                      background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+                      color: '#181818', fontWeight: 700, fontSize: 13,
                       cursor: (!couponInput.trim() || validatingCoupon) ? 'not-allowed' : 'pointer',
                       opacity: (!couponInput.trim() || validatingCoupon) ? 0.6 : 1,
                       whiteSpace: 'nowrap',
@@ -535,14 +535,14 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
             }}>
               <div style={{
                 width: 36, height: 36, borderRadius: '50%',
-                background: '#6B1D2A', color: '#fff',
+                background: '#4E7D2C', color: '#fff',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 15, fontWeight: 700, flexShrink: 0,
               }}>
                 {user.fullName?.charAt(0).toUpperCase() || 'U'}
               </div>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: '#2C1810' }}>{user.fullName}</div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#33373D' }}>{user.fullName}</div>
                 <div style={{ fontSize: 12, color: '#9B7B50' }}>{user.email}</div>
               </div>
               <div style={{ marginInlineStart: 'auto', fontSize: 11, color: '#1A7F4B', fontWeight: 600 }}>
@@ -605,16 +605,16 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({ plan, user, subscribing, on
               style={{
                 flex: 2, padding: '14px', borderRadius: 12, border: 'none',
                 background: plan.recommended
-                  ? 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 50%, #C5912C 100%)'
-                  : 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
-                color: plan.recommended ? '#4E1420' : '#fff',
+                  ? 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)'
+                  : 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
+                color: plan.recommended ? '#181818' : '#fff',
                 fontWeight: 700, fontSize: 15, cursor: subscribing ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
                 opacity: subscribing ? 0.7 : 1,
                 transition: 'all 0.2s ease',
                 boxShadow: plan.recommended
-                  ? '0 4px 16px rgba(197,145,44,0.4)'
-                  : '0 4px 16px rgba(78,20,32,0.3)',
+                  ? '0 4px 16px rgba(124,179,66,0.4)'
+                  : '0 4px 16px rgba(24,24,24,0.3)',
               }}
             >
               {subscribing ? (
@@ -685,7 +685,7 @@ const PricePlanning: React.FC = () => {
   // ── Why cards (inside component so t() works) ─────────────────────────────
   const WHY_CARDS = [
     { icon: "isax-video-play",   color: "gold",   title: t('pricing.why.card1.title', 'All Course Videos'),    desc: t('pricing.why.card1.desc', 'Stream every lesson in HD with lifetime progress tracking.') },
-    { icon: "isax-award",        color: "burg",   title: t('pricing.why.card2.title', 'Certificates'),         desc: t('pricing.why.card2.desc', 'Earn a SARALÖWE Academy certificate on every completed course.') },
+    { icon: "isax-award",        color: "burg",   title: t('pricing.why.card2.title', 'Certificates'),         desc: t('pricing.why.card2.desc', 'Earn a E-leaders Academy certificate on every completed course.') },
     { icon: "isax-people",       color: "forest", title: t('pricing.why.card3.title', 'Community Access'),     desc: t('pricing.why.card3.desc', 'Join our private community of cake artists worldwide.') },
     { icon: "isax-message-text", color: "gold",   title: t('pricing.why.card4.title', 'Instructor Messaging'), desc: t('pricing.why.card4.desc', 'Ask questions directly to your instructors inside the platform.') },
     { icon: "isax-chart-2",      color: "burg",   title: t('pricing.why.card5.title', 'Progress Dashboard'),   desc: t('pricing.why.card5.desc', 'Track your learning journey with a beautiful student dashboard.') },

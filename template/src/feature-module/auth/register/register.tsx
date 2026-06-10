@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { useAppDispatch, useAppSelector } from "../../../core/redux/hooks";
 import { register, clearError } from "../../../core/redux/authSlice";
+import prefectureService from "../../../services/api/prefecture.service";
+import { Prefecture } from "../../../services/api/types";
 import { Spin, Alert } from "antd";
 import ImageWithBasePath from "../../../core/common/imageWithBasePath";
 import { useTranslation } from "react-i18next";
@@ -12,6 +14,8 @@ interface FieldErrors {
   email?: string;
   password?: string;
   confirmPassword?: string;
+  dateOfBirth?: string;
+  prefectureId?: string;
   terms?: string;
 }
 
@@ -51,7 +55,9 @@ const Register: React.FC = () => {
 
   const [formData, setFormData] = useState({
     fullName: "", email: "", phone: "", password: "", confirmPassword: "",
+    dateOfBirth: "", prefectureId: "",
   });
+  const [prefectures, setPrefectures] = useState<Prefecture[]>([]);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -59,6 +65,28 @@ const Register: React.FC = () => {
   const route = all_routes;
 
   useEffect(() => { dispatch(clearError()); }, [dispatch]);
+  useEffect(() => {
+    prefectureService.getPrefectures().then(setPrefectures).catch(() => {});
+  }, []);
+
+  const computeAge = (dob: string): number | null => {
+    if (!dob) return null;
+    const d = new Date(dob);
+    if (isNaN(d.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - d.getFullYear();
+    const m = today.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < d.getDate())) age--;
+    return age;
+  };
+
+  const handleFieldChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name as keyof FieldErrors]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+    if (error) dispatch(clearError());
+  };
   useEffect(() => {
     if (isAuthenticated) navigate(route.studentDashboard);
   }, [isAuthenticated, navigate, route]);
@@ -105,6 +133,17 @@ const Register: React.FC = () => {
         if (!value) return "Please confirm your password.";
         if (value !== formData.password) return "Passwords do not match.";
         break;
+      case "dateOfBirth": {
+        if (!value) return "Date of birth is required.";
+        const age = computeAge(value);
+        if (age === null) return "Invalid date.";
+        if (age < 10) return "You must be at least 10 years old.";
+        if (age > 100) return "Please enter a valid date of birth.";
+        break;
+      }
+      case "prefectureId":
+        if (!value) return "Please select your prefecture.";
+        break;
     }
     return undefined;
   };
@@ -131,6 +170,8 @@ const Register: React.FC = () => {
       email:           validateField("email", formData.email),
       password:        validateField("password", formData.password),
       confirmPassword: validateField("confirmPassword", formData.confirmPassword),
+      dateOfBirth:     validateField("dateOfBirth", formData.dateOfBirth),
+      prefectureId:    validateField("prefectureId", formData.prefectureId),
     };
     if (!agreeTerms) errors.terms = "You must agree to the Terms of Service and Privacy Policy.";
     if (Object.values(errors).some(Boolean)) { setFieldErrors(errors); return; }
@@ -141,8 +182,10 @@ const Register: React.FC = () => {
         email:    formData.email,
         password: formData.password,
         phone:    formData.phone || undefined,
+        dateOfBirth:  formData.dateOfBirth,
+        prefectureId: formData.prefectureId,
       })).unwrap();
-      navigate(route.login, { state: { registrationSuccess: true, email: formData.email } });
+      navigate(route.confirmCode, { state: { email: formData.email } });
     } catch { /* Error shown via Alert */ }
   };
 
@@ -173,20 +216,20 @@ const Register: React.FC = () => {
         ))}
         <div className="sl-auth__panel-content">
           <div className="sl-auth__panel-logo">
-            <img
-              src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-              alt="SARALÖWE Academy"
-              style={{ height: 56, width: 56, objectFit: "contain" }}
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-            />
+            <span style={{
+              width: 56, height: 56, borderRadius: 14,
+              background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              color: '#fff', fontWeight: 800, fontSize: 26, fontFamily: '"Montserrat", sans-serif',
+            }}>E</span>
           </div>
-          <div className="sl-auth__panel-tagline">{t('auth.register.panelTagline', 'Begin Your Artisan Journey')}</div>
+          <div className="sl-auth__panel-tagline">{t('auth.register.panelTagline', 'Rejoignez E-leaders')}</div>
           <h2 className="sl-auth__panel-headline">
-            {t('auth.register.panelHeadline1', 'Learn. Grow.')}<br />
-            <span className="sl-auth__panel-headline--gold">{t('auth.register.panelHeadline2', 'Excel.')}</span>
+            {t('auth.register.panelHeadline1', 'Apprendre. Grandir.')}<br />
+            <span className="sl-auth__panel-headline--gold">{t('auth.register.panelHeadline2', 'Réussir.')}</span>
           </h2>
           <p className="sl-auth__panel-desc">
-            {t('auth.register.panelDesc', 'Create your free account and unlock access to world-class masterclasses in luxury cake design, sugar artistry, and couture patisserie.')}
+            {t('auth.register.panelDesc', 'Créez votre compte gratuit et accédez aux formations encadrées de E-leaders by jlmalumni, avec le suivi de votre coordinateur.')}
           </p>
         </div>
       </div>
@@ -200,13 +243,13 @@ const Register: React.FC = () => {
           {/* Logo header */}
           <div className="sl-auth__form-header">
             <Link to={route.homeone} className="sl-auth__logo-link">
-              <img
-                src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                alt="SARALÖWE Academy"
-                style={{ height: 42, width: 42, objectFit: "contain" }}
-                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-              />
-              <span className="sl-auth__logo-text">SARALÖWE</span>
+              <span style={{
+                width: 38, height: 38, borderRadius: 9,
+                background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
+                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                color: '#fff', fontWeight: 800, fontSize: 18, fontFamily: '"Montserrat", sans-serif',
+              }}>E</span>
+              <span className="sl-auth__logo-text">E-leaders</span>
             </Link>
             <Link to={route.homeone} className="sl-auth__back-link">
               <i className="isax isax-arrow-left-2 me-1" />{t('common.backToHome', 'Back to Home')}
@@ -285,6 +328,51 @@ const Register: React.FC = () => {
                 />
                 <i className="isax isax-call sl-auth__input-icon" />
               </div>
+            </div>
+
+            {/* Date of birth + auto age */}
+            <div className="sl-auth__field">
+              <label className="sl-auth__label">{t('auth.register.dob', 'Date of birth')} <span className="sl-auth__required">*</span></label>
+              <div className="sl-auth__input-wrap">
+                <input
+                  type="date"
+                  name="dateOfBirth"
+                  value={formData.dateOfBirth}
+                  max={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => handleFieldChange('dateOfBirth', e.target.value)}
+                  onBlur={handleBlur}
+                  className={`sl-auth__input${fieldErrors.dateOfBirth ? " sl-auth__input--error" : ""}`}
+                  disabled={isLoading}
+                />
+                <i className="isax isax-calendar-1 sl-auth__input-icon" />
+              </div>
+              {formData.dateOfBirth && computeAge(formData.dateOfBirth) !== null && !fieldErrors.dateOfBirth && (
+                <div style={{ marginTop: 6, color: '#4E7D2C', fontWeight: 600, fontSize: 13 }}>
+                  <i className="isax isax-calendar-tick me-1" />{t('auth.register.age', 'Age')}: {computeAge(formData.dateOfBirth)} {t('auth.register.years', 'years')}
+                </div>
+              )}
+              {fieldErrors.dateOfBirth && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.dateOfBirth}</div>}
+            </div>
+
+            {/* Prefecture */}
+            <div className="sl-auth__field">
+              <label className="sl-auth__label">{t('auth.register.prefecture', 'Prefecture')} <span className="sl-auth__required">*</span></label>
+              <div className="sl-auth__input-wrap">
+                <select
+                  name="prefectureId"
+                  value={formData.prefectureId}
+                  onChange={(e) => handleFieldChange('prefectureId', e.target.value)}
+                  className={`sl-auth__input${fieldErrors.prefectureId ? " sl-auth__input--error" : ""}`}
+                  disabled={isLoading}
+                >
+                  <option value="">{t('auth.register.selectPrefecture', 'Select your prefecture')}</option>
+                  {prefectures.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
+                <i className="isax isax-location sl-auth__input-icon" />
+              </div>
+              {fieldErrors.prefectureId && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.prefectureId}</div>}
             </div>
 
             {/* Password */}

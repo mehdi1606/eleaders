@@ -15,7 +15,7 @@ interface LuxuryHeroProps {
 
 const LuxuryHero: React.FC<LuxuryHeroProps> = ({
   title = 'Master the Art of',
-  highlightedText = 'Cake Design',
+  highlightedText = 'formation',
   description = 'Transform your passion into expertise with world-class courses from master pastry chefs. Learn luxury cake decoration techniques that will elevate your creations.',
   showSearch = true,
   showStats = true,
@@ -115,7 +115,7 @@ const LuxuryHero: React.FC<LuxuryHeroProps> = ({
               <div className="hero-image-luxury">
                 <img
                   src="assets/img/hero/hero-cake.jpg"
-                  alt={t('luxuryHero.luxuryCakeDesign', 'Luxury Cake Design')}
+                  alt={t('luxuryHero.luxuryCakeDesign', 'la formation professionnelle')}
                   className="main-image"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src =

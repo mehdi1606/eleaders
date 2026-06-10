@@ -101,7 +101,7 @@ const InstructorProfileSettings = () => {
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
                 ) : (
-                  <span style={{ fontSize: 28, fontWeight: 700, color: '#6B1D2A' }}>
+                  <span style={{ fontSize: 28, fontWeight: 700, color: '#4E7D2C' }}>
                     {user?.fullName?.charAt(0).toUpperCase() || 'I'}
                   </span>
                 )}

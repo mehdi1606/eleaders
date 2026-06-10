@@ -115,6 +115,9 @@ const ForgortPassword               = lazy(() => import("../auth/forgot-password
 const ResetPassword                 = lazy(() => import("../auth/reset-password/resetPassword"));
 const SetPassword                   = lazy(() => import("../auth/set-password/setPassword"));
 const Otp                           = lazy(() => import("../auth/otp/otp"));
+const ConfirmCode                   = lazy(() => import("../auth/confirm-code/confirmCode"));
+const OnboardingDocuments           = lazy(() => import("../student/onboarding-documents/onboardingDocuments"));
+const CoordinatorStudents           = lazy(() => import("../coordinator/coordinatorStudents"));
 const LockScreen                    = lazy(() => import("../auth/lock-screen/lockScreen"));
 const Error404                      = lazy(() => import("../auth/error/error-404/error400"));
 const Error500                      = lazy(() => import("../auth/error/error-500/error500"));
@@ -682,6 +685,21 @@ export const authRoutes = [
   {
     path: routes.otp,
     element: <Otp />,
+    route: Route,
+  },
+  {
+    path: routes.confirmCode,
+    element: <ConfirmCode />,
+    route: Route,
+  },
+  {
+    path: routes.onboardingDocuments,
+    element: <OnboardingDocuments />,
+    route: Route,
+  },
+  {
+    path: routes.coordinatorStudents,
+    element: <CoordinatorStudents />,
     route: Route,
   },
   {

@@ -34,7 +34,7 @@ const BadgeAvatar: React.FC<Props> = ({
   name,
   badge,
   size = 'md',
-  roleColor = '#C5973E',
+  roleColor = '#7CB342',
   className,
   style,
 }) => {

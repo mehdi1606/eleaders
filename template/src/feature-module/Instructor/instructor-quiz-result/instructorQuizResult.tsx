@@ -68,8 +68,8 @@ const InstructorQuizResult: React.FC = () => {
 
   const statCards = [
     { label: t('instructor.quiz.totalAttempts', 'Total Attempts'), value: totalAttempts, icon: 'isax-people', color: 'var(--lx-primary)', bg: 'rgba(107, 29, 42, 0.06)' },
-    { label: t('instructor.quiz.averageScore', 'Average Score'), value: `${avgScore}%`, icon: 'isax-chart', color: '#C5973E', bg: 'rgba(197, 151, 62, 0.08)' },
-    { label: t('instructor.quiz.passRate', 'Pass Rate'), value: `${passRate}%`, icon: 'isax-tick-circle', color: '#2D5F3F', bg: 'rgba(45, 95, 63, 0.08)' },
+    { label: t('instructor.quiz.averageScore', 'Average Score'), value: `${avgScore}%`, icon: 'isax-chart', color: '#7CB342', bg: 'rgba(124, 179, 66, 0.08)' },
+    { label: t('instructor.quiz.passRate', 'Pass Rate'), value: `${passRate}%`, icon: 'isax-tick-circle', color: '#2F6F8F', bg: 'rgba(45, 95, 63, 0.08)' },
   ];
 
   return (
@@ -110,7 +110,7 @@ const InstructorQuizResult: React.FC = () => {
             />
           )}
           {quizzes.length === 0 && !loadingQuizzes && (
-            <p style={{ margin: '8px 0 0', fontSize: 13, color: '#C5973E', display: 'flex', alignItems: 'center', gap: 4 }}>
+            <p style={{ margin: '8px 0 0', fontSize: 13, color: '#7CB342', display: 'flex', alignItems: 'center', gap: 4 }}>
               <i className="isax isax-info-circle" /> {t('instructor.quiz.noQuizzesYetCreate', 'You have no quizzes yet. Create a quiz first.')}
             </p>
           )}
@@ -148,13 +148,13 @@ const InstructorQuizResult: React.FC = () => {
                     <i className="isax isax-message-question" style={{ color: 'var(--lx-primary)' }} /> {selectedQuiz.questionCount} {t('instructor.quiz.questions', 'Questions')}
                   </span>
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <i className="isax isax-clock" style={{ color: '#C5973E' }} /> {selectedQuiz.duration} {t('instructor.quiz.minutes', 'Minutes')}
+                    <i className="isax isax-clock" style={{ color: '#7CB342' }} /> {selectedQuiz.duration} {t('instructor.quiz.minutes', 'Minutes')}
                   </span>
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <i className="isax isax-star" style={{ color: '#C5973E' }} /> {selectedQuiz.totalPoints} {t('instructor.quiz.pts', 'Points')}
+                    <i className="isax isax-star" style={{ color: '#7CB342' }} /> {selectedQuiz.totalPoints} {t('instructor.quiz.pts', 'Points')}
                   </span>
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <i className="isax isax-chart" style={{ color: '#2D5F3F' }} /> {t('instructor.quiz.pass', 'Pass')}: {selectedQuiz.passingScore}%
+                    <i className="isax isax-chart" style={{ color: '#2F6F8F' }} /> {t('instructor.quiz.pass', 'Pass')}: {selectedQuiz.passingScore}%
                   </span>
                 </div>
               </div>
@@ -245,7 +245,7 @@ const InstructorQuizResult: React.FC = () => {
                               <div style={{
                                 height: '100%', borderRadius: 3,
                                 width: `${attempt.percentage}%`,
-                                background: attempt.percentage >= selectedQuiz.passingScore ? '#2D5F3F' : '#8B2335',
+                                background: attempt.percentage >= selectedQuiz.passingScore ? '#2F6F8F' : '#8B2335',
                                 transition: 'width 0.3s ease',
                               }} />
                             </div>

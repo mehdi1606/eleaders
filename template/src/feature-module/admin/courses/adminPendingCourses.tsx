@@ -96,10 +96,10 @@ const AdminPendingCourses = () => {
       {/* Info Banner */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: 16, padding: '16px 20px', marginBottom: 24,
-        borderRadius: 'var(--lx-radius)', background: 'rgba(197, 151, 62, 0.08)',
-        border: '1px solid rgba(197, 151, 62, 0.15)',
+        borderRadius: 'var(--lx-radius)', background: 'rgba(124, 179, 66, 0.08)',
+        border: '1px solid rgba(124, 179, 66, 0.15)',
       }}>
-        <i className="isax isax-info-circle" style={{ fontSize: 24, color: '#C5973E', flexShrink: 0 }} />
+        <i className="isax isax-info-circle" style={{ fontSize: 24, color: '#7CB342', flexShrink: 0 }} />
         <div>
           <strong style={{ color: 'var(--lx-text)', fontSize: 14 }}>{t('admin.sidebar.pendingApprovals', 'Pending Approvals')}</strong>
           <p style={{ margin: 0, fontSize: 13, color: 'var(--lx-text-mid)' }}>
@@ -116,7 +116,7 @@ const AdminPendingCourses = () => {
             {pendingCourses.length > 0 && (
               <span style={{
                 marginLeft: 8, padding: '2px 10px', borderRadius: 12,
-                background: 'rgba(197, 151, 62, 0.12)', color: '#C5973E', fontSize: 12, fontWeight: 600,
+                background: 'rgba(124, 179, 66, 0.12)', color: '#7CB342', fontSize: 12, fontWeight: 600,
               }}>
                 {pendingCourses.length}
               </span>
@@ -135,7 +135,7 @@ const AdminPendingCourses = () => {
           ) : pendingCourses.length === 0 ? (
             <div className="lx-empty-state">
               <span className="empty-icon" style={{ background: 'rgba(45, 95, 63, 0.08)' }}>
-                <i className="isax isax-tick-circle" style={{ fontSize: 28, color: '#2D5F3F' }} />
+                <i className="isax isax-tick-circle" style={{ fontSize: 28, color: '#2F6F8F' }} />
               </span>
               <h6 style={{ fontWeight: 600, color: 'var(--lx-text)' }}>{t('admin.courses.allCaughtUp', 'All Caught Up!')}</h6>
               <p>{t('admin.courses.noPendingCourses', 'No courses pending approval at the moment.')}</p>
@@ -202,7 +202,7 @@ const AdminPendingCourses = () => {
                         </Link>
                         <button
                           className="lx-btn lx-btn-sm"
-                          style={{ background: 'rgba(45, 95, 63, 0.1)', color: '#2D5F3F', border: '1px solid rgba(45, 95, 63, 0.15)' }}
+                          style={{ background: 'rgba(45, 95, 63, 0.1)', color: '#2F6F8F', border: '1px solid rgba(45, 95, 63, 0.15)' }}
                           onClick={() => handleApproveCourse(course.id)}
                           title="Approve & Publish"
                         >

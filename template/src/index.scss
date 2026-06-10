@@ -551,7 +551,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Video.js — SARALÖWE skin override
+   Video.js — E-leaders skin override
    Applied to every .video-js element (course-watch player, resource player…)
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -566,7 +566,7 @@
   width:          72px;
   height:         72px;
   border-radius:  50%;
-  border:         2px solid rgba(197, 151, 62, 0.8);
+  border:         2px solid rgba(124, 179, 66, 0.8);
   background:     rgba(14, 5, 8, 0.72);
   backdrop-filter: blur(6px);
   top:   50%;
@@ -578,12 +578,12 @@
   .vjs-icon-placeholder::before {
     font-size:   26px;
     line-height: 72px;
-    color:       #C5973E;
+    color:       #7CB342;
   }
 }
 .video-js:hover .vjs-big-play-button {
-  background:    rgba(101, 28, 50, 0.85);
-  border-color:  #C5973E;
+  background:    rgba(24, 24, 24, 0.85);
+  border-color:  #7CB342;
   transform:     translate(-50%, -50%) scale(1.08);
 }
 
@@ -603,7 +603,7 @@
 }
 .video-js .vjs-play-progress,
 .video-js .vjs-play-progress::before {
-  background:   #C5973E;
+  background:   #7CB342;
   border-radius: 2px;
 }
 .video-js .vjs-play-progress::before {
@@ -612,7 +612,7 @@
   top:    -4px;
 }
 .video-js .vjs-load-progress {
-  background: rgba(197, 151, 62, 0.2);
+  background: rgba(124, 179, 66, 0.2);
 }
 
 /* Volume bar */
@@ -620,10 +620,10 @@
   height: 3px;
 }
 .video-js .vjs-volume-level {
-  background: #C5973E;
+  background: #7CB342;
 }
 .video-js .vjs-volume-level::before {
-  color: #C5973E;
+  color: #7CB342;
 }
 
 /* Time display */
@@ -646,7 +646,7 @@
 }
 .video-js .vjs-menu-button-popup .vjs-menu .vjs-menu-content {
   background: rgba(14, 5, 8, 0.96);
-  border:     1px solid rgba(197, 151, 62, 0.2);
+  border:     1px solid rgba(124, 179, 66, 0.2);
   border-radius: 8px;
   bottom:     44px;
 }
@@ -658,8 +658,8 @@
 }
 .video-js .vjs-menu li:hover,
 .video-js .vjs-menu li.vjs-selected {
-  background: rgba(197, 151, 62, 0.12);
-  color:      #C5973E;
+  background: rgba(124, 179, 66, 0.12);
+  color:      #7CB342;
 }
 
 /* Fullscreen / Pip button colour */
@@ -669,7 +669,7 @@
   transition: color 0.15s;
 }
 .video-js .vjs-button:hover > .vjs-icon-placeholder::before {
-  color: #C5973E;
+  color: #7CB342;
 }
 
 /* Buffering spinner — gold */
@@ -677,13 +677,13 @@
 .vjs-waiting .vjs-loading-spinner::before,
 .vjs-seeking .vjs-loading-spinner::after,
 .vjs-waiting .vjs-loading-spinner::after {
-  border-top-color: #C5973E !important;
+  border-top-color: #7CB342 !important;
 }
 
 /* Tooltip */
 .video-js .vjs-time-tooltip {
   background:   rgba(14, 5, 8, 0.88);
-  color:        #C5973E;
+  color:        #7CB342;
   font-weight:  700;
   font-size:    11px;
   border-radius: 4px;

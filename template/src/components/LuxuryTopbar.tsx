@@ -51,12 +51,12 @@ function notifColor(type: string): string {
     case 'NEW_MESSAGE':        return '#3B82F6';
     case 'COURSE_ENROLLED':
     case 'COURSE_COMPLETED':   return '#10B981';
-    case 'CERTIFICATE_ISSUED': return '#C5973E';
+    case 'CERTIFICATE_ISSUED': return '#7CB342';
     case 'PAYMENT_RECEIVED':   return '#8B5CF6';
     case 'NEW_REVIEW':         return '#F59E0B';
     case 'SUBSCRIPTION_EXPIRING': return '#EF4444';
     case 'SUBSCRIPTION_RENEWED':  return '#10B981';
-    default:                   return '#6B1D2A';
+    default:                   return '#4E7D2C';
   }
 }
 
@@ -279,9 +279,9 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
   };
 
   const getRoleColor = () => {
-    if (user?.role === 'ADMIN')      return '#6B1D2A';
-    if (user?.role === 'INSTRUCTOR') return '#2D5F3F';
-    return '#C5973E';
+    if (user?.role === 'ADMIN')      return '#4E7D2C';
+    if (user?.role === 'INSTRUCTOR') return '#2F6F8F';
+    return '#7CB342';
   };
 
   const getRoleLabel = () => {
@@ -319,11 +319,11 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
         <Link to={all_routes.homeone} className="topbar-logo">
           <img
             src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-            alt="SARALÖWE Academy"
+            alt="E-leaders Academy"
             className="topbar-logo-img"
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
           />
-          <span className="topbar-logo-text">SARALÖWE</span>
+          <span className="topbar-logo-text">E-leaders</span>
         </Link>
       </div>
 
@@ -397,7 +397,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
                   </h6>
                   {unreadCount > 0 && (
                     <span style={{
-                      background: '#6B1D2A', color: '#fff',
+                      background: '#4E7D2C', color: '#fff',
                       fontSize: 11, fontWeight: 700,
                       padding: '2px 7px', borderRadius: 10,
                     }}>
@@ -411,7 +411,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
                     disabled={markingAll}
                     style={{
                       background: 'none', border: 'none', cursor: 'pointer',
-                      fontSize: 12, fontWeight: 600, color: '#6B1D2A',
+                      fontSize: 12, fontWeight: 600, color: '#4E7D2C',
                       padding: '4px 8px', borderRadius: 6,
                     }}
                   >
@@ -426,7 +426,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
                   <div style={{ textAlign: 'center', padding: '32px 0' }}>
                     <div style={{
                       width: 26, height: 26, borderRadius: '50%',
-                      border: '3px solid #6B1D2A', borderTopColor: 'transparent',
+                      border: '3px solid #4E7D2C', borderTopColor: 'transparent',
                       animation: 'spin 1s linear infinite', margin: '0 auto',
                     }} />
                   </div>
@@ -507,7 +507,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
                         {!notif.isRead && (
                           <div style={{
                             width: 8, height: 8, borderRadius: '50%',
-                            background: '#6B1D2A', flexShrink: 0, marginTop: 4,
+                            background: '#4E7D2C', flexShrink: 0, marginTop: 4,
                           }} />
                         )}
 
@@ -546,7 +546,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
                     }}
                     style={{
                       background: 'none', border: 'none', cursor: 'pointer',
-                      fontSize: 12, fontWeight: 600, color: '#6B1D2A',
+                      fontSize: 12, fontWeight: 600, color: '#4E7D2C',
                     }}
                   >
                     {t('common.refresh', 'Refresh')}

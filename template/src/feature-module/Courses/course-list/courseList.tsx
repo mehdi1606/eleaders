@@ -35,7 +35,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
       <i
         key={i}
         className="fa-solid fa-star"
-        style={{ color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(197,145,44,0.22)', fontSize: '0.65rem' }}
+        style={{ color: i < Math.floor(rating) ? 'var(--sl-gold)' : 'rgba(124,179,66,0.22)', fontSize: '0.65rem' }}
       />
     ))}
   </>
@@ -485,7 +485,7 @@ const CourseList: React.FC = () => {
               data-aos-delay="160"
               data-aos-duration="700"
             >
-              {t('courseList.heroSubtitle', 'Curated by master pastry artists — discover your perfect atelier experience')}
+              {t('courseList.heroSubtitle', 'Curated by master apprenants — discover your perfect atelier experience')}
             </p>
 
             {/* Search */}

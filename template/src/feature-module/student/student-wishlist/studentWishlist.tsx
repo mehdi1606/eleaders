@@ -216,7 +216,7 @@ const StudentWishlist = () => {
 
                 {/* Rating */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 12 }}>
-                  <i className="fa-solid fa-star" style={{ fontSize: 12, color: '#C5973E' }} />
+                  <i className="fa-solid fa-star" style={{ fontSize: 12, color: '#7CB342' }} />
                   <span style={{ fontSize: 13, color: 'var(--lx-text-muted)' }}>
                     {course.ratingAverage
                       ? `${Number(course.ratingAverage).toFixed(1)} (${course.ratingCount ?? 0})`
@@ -226,7 +226,7 @@ const StudentWishlist = () => {
 
                 {/* Footer */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 12, borderTop: '1px solid rgba(107, 29, 42, 0.06)' }}>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: !course.requiresPurchase ? '#2D5F3F' : 'var(--lx-primary)' }}>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: !course.requiresPurchase ? '#2F6F8F' : 'var(--lx-primary)' }}>
                     {formatPrice(course)}
                   </span>
                   <Link

@@ -51,12 +51,4 @@ public interface LessonService {
      * is not ADMIN and does not own the course that contains this lesson.
      */
     void verifyInstructorCanModifyLesson(UUID lessonId, UUID userId, UserRole userRole);
-
-    /**
-     * Persist a freshly stored local video: creates/replaces the VideoAsset row
-     * and updates {@code course_lessons.video_file_path}.
-     * Runs in a single atomic transaction.
-     */
-    void registerLocalVideo(UUID lessonId, String filePath, String originalFilename,
-                            String contentType, long fileSize);
 }

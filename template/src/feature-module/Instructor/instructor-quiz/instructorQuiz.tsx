@@ -279,7 +279,7 @@ const InstructorQuiz: React.FC = () => {
                 <strong style={{ color: 'var(--lx-text)', fontSize: 14 }}>{t('instructor.quiz.linkedQuiz', 'Linked Quiz')}: {linkedQuiz.title}</strong>
                 <p style={{ margin: 0, color: 'var(--lx-text-muted)', fontSize: 12 }}>
                   {linkedQuiz.questionCount ?? 0} questions · {linkedQuiz.duration ?? 0} min · Pass at {linkedQuiz.passingScore ?? 70}% ·{' '}
-                  <span style={{ color: linkedQuiz.status === 'PUBLISHED' ? '#1a6e1a' : '#C5973E', fontWeight: 600 }}>{linkedQuiz.status}</span>
+                  <span style={{ color: linkedQuiz.status === 'PUBLISHED' ? '#1a6e1a' : '#7CB342', fontWeight: 600 }}>{linkedQuiz.status}</span>
                 </p>
               </div>
               <button
@@ -311,10 +311,10 @@ const InstructorQuiz: React.FC = () => {
           {urlLessonId && !linkedQuiz && (
             <div style={{
               marginBottom: 20, padding: '14px 18px', borderRadius: 'var(--lx-radius)',
-              background: 'rgba(197, 151, 62, 0.06)', border: '1px solid rgba(197, 151, 62, 0.22)',
+              background: 'rgba(124, 179, 66, 0.06)', border: '1px solid rgba(124, 179, 66, 0.22)',
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: showLinkPanel ? 14 : 0, flexWrap: 'wrap' }}>
-                <i className="isax isax-link" style={{ color: '#C5973E', fontSize: 18 }} />
+                <i className="isax isax-link" style={{ color: '#7CB342', fontSize: 18 }} />
                 <div style={{ flex: 1 }}>
                   <strong style={{ color: 'var(--lx-text)', fontSize: 14 }}>{t('instructor.quiz.noLinkedQuiz', 'No quiz linked to this lesson yet')}</strong>
                   <p style={{ margin: 0, color: 'var(--lx-text-muted)', fontSize: 12 }}>
@@ -323,7 +323,7 @@ const InstructorQuiz: React.FC = () => {
                 </div>
                 <button
                   className="lx-btn lx-btn-sm"
-                  style={{ background: 'rgba(197,151,62,0.12)', color: '#C5973E', border: '1px solid rgba(197,151,62,0.28)', whiteSpace: 'nowrap' }}
+                  style={{ background: 'rgba(124,179,66,0.12)', color: '#7CB342', border: '1px solid rgba(124,179,66,0.28)', whiteSpace: 'nowrap' }}
                   onClick={() => setShowLinkPanel((v) => !v)}
                 >
                   <i className={`isax ${showLinkPanel ? 'isax-minus-cirlce' : 'isax-link'}`} style={{ marginRight: 4 }} />
@@ -338,7 +338,7 @@ const InstructorQuiz: React.FC = () => {
                     onChange={(e) => setLinkingQuizId(e.target.value)}
                     style={{
                       flex: 1, minWidth: 200, padding: '9px 12px',
-                      border: '1.5px solid rgba(197,151,62,0.25)', borderRadius: 'var(--lx-radius-sm)',
+                      border: '1.5px solid rgba(124,179,66,0.25)', borderRadius: 'var(--lx-radius-sm)',
                       fontSize: 13, background: 'rgba(255,255,255,0.7)', color: 'var(--lx-text)', outline: 'none',
                     }}
                   >
@@ -393,7 +393,7 @@ const InstructorQuiz: React.FC = () => {
                 <h5 style={{ fontSize: 16, fontWeight: 700, color: 'var(--lx-text)', marginBottom: 4 }}>{t('instructor.quiz.noQuizzes', 'No Quizzes Yet')}</h5>
                 <p style={{ color: 'var(--lx-text-muted)', fontSize: 14, margin: 0 }}>{t('instructor.quiz.noQuizzesSubtitle', 'Create your first quiz to test your students.')}</p>
                 {!loadingCourses && courses.length === 0 && (
-                  <p style={{ color: '#C5973E', marginTop: 12, fontSize: 13 }}>{t('instructor.quiz.needCourseFirst', 'You need to create a course first.')}</p>
+                  <p style={{ color: '#7CB342', marginTop: 12, fontSize: 13 }}>{t('instructor.quiz.needCourseFirst', 'You need to create a course first.')}</p>
                 )}
               </div>
             </div>
@@ -423,7 +423,7 @@ const InstructorQuiz: React.FC = () => {
                         disabled={publishingId === quiz.id}
                         onClick={() => handleTogglePublish(quiz)}
                         style={quiz.status === 'PUBLISHED'
-                          ? { background: 'rgba(107, 29, 42, 0.08)', color: '#6B1D2A', border: '1px solid rgba(107, 29, 42, 0.18)' }
+                          ? { background: 'rgba(107, 29, 42, 0.08)', color: '#4E7D2C', border: '1px solid rgba(107, 29, 42, 0.18)' }
                           : { background: 'rgba(34, 139, 34, 0.08)', color: '#1a6e1a', border: '1px solid rgba(34, 139, 34, 0.2)' }
                         }
                         title={quiz.status === 'PUBLISHED' ? 'Move to Draft' : 'Publish Quiz'}
@@ -497,10 +497,10 @@ const InstructorQuiz: React.FC = () => {
                     </select>
                   )}
                   {!loadingCourses && !coursesError && courses.length === 0 && (
-                    <p style={{ margin: '8px 0 0', fontSize: 12, color: '#C5973E' }}>{t('instructor.quiz.noCoursesYet', 'You have no courses yet. Create a course first.')}</p>
+                    <p style={{ margin: '8px 0 0', fontSize: 12, color: '#7CB342' }}>{t('instructor.quiz.noCoursesYet', 'You have no courses yet. Create a course first.')}</p>
                   )}
                   {urlLessonId && (
-                    <p style={{ margin: '6px 0 0', fontSize: 11, color: '#C5973E' }}>
+                    <p style={{ margin: '6px 0 0', fontSize: 11, color: '#7CB342' }}>
                       <i className="isax isax-award" style={{ marginRight: 4 }} />
                       {t('instructor.quiz.linkedToLesson', 'This quiz will be linked to the lesson automatically.')}
                     </p>
@@ -735,9 +735,9 @@ const InstructorQuiz: React.FC = () => {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     {[
                       { value: quizForm.questions.length, label: t('instructor.quiz.questions', 'Questions'), bg: 'var(--lx-primary)' },
-                      { value: totalPoints, label: t('instructor.quiz.totalPoints', 'Total Points'), bg: '#2D5F3F' },
-                      { value: quizForm.duration, label: t('instructor.quiz.minutes', 'Minutes'), bg: '#C5973E' },
-                      { value: `${quizForm.passingScore}%`, label: t('instructor.quiz.passScore', 'Pass Score'), bg: '#8B6D5E' },
+                      { value: totalPoints, label: t('instructor.quiz.totalPoints', 'Total Points'), bg: '#2F6F8F' },
+                      { value: quizForm.duration, label: t('instructor.quiz.minutes', 'Minutes'), bg: '#7CB342' },
+                      { value: `${quizForm.passingScore}%`, label: t('instructor.quiz.passScore', 'Pass Score'), bg: '#6C727F' },
                     ].map((s) => (
                       <div key={s.label} style={{ padding: 16, borderRadius: 'var(--lx-radius)', background: s.bg, color: '#fff', textAlign: 'center' }}>
                         <div style={{ fontSize: 22, fontWeight: 700 }}>{s.value}</div>
@@ -757,7 +757,7 @@ const InstructorQuiz: React.FC = () => {
                       </div>
                       <div style={{ marginTop: 8, paddingLeft: 16 }}>
                         {q.options.map((opt, optIdx) => (
-                          <div key={opt.id} style={{ fontSize: 13, color: opt.isCorrect ? '#2D5F3F' : 'var(--lx-text-muted)', fontWeight: opt.isCorrect ? 600 : 400, marginBottom: 2 }}>
+                          <div key={opt.id} style={{ fontSize: 13, color: opt.isCorrect ? '#2F6F8F' : 'var(--lx-text-muted)', fontWeight: opt.isCorrect ? 600 : 400, marginBottom: 2 }}>
                             {String.fromCharCode(65 + optIdx)}. {opt.text}
                           </div>
                         ))}

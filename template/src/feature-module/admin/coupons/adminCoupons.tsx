@@ -164,7 +164,7 @@ const AdminCoupons: React.FC = () => {
             <div style={{ fontSize: 12, color: '#9B7B50', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 4 }}>
               {t('admin.sidebar.panel', 'Admin Panel')}
             </div>
-            <h1 style={{ fontSize: 26, fontWeight: 800, color: '#2C1810', fontFamily: '"Playfair Display", serif', margin: 0 }}>
+            <h1 style={{ fontSize: 26, fontWeight: 800, color: '#33373D', fontFamily: '"Playfair Display", serif', margin: 0 }}>
               {t('admin.coupons.title', 'Coupon Management')}
             </h1>
             <p style={{ fontSize: 14, color: '#9B7B50', margin: '6px 0 0' }}>
@@ -176,9 +176,9 @@ const AdminCoupons: React.FC = () => {
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '12px 22px', borderRadius: 12, border: 'none',
-              background: 'linear-gradient(135deg, #C5912C 0%, #DEBB6B 100%)',
-              color: '#4E1420', fontWeight: 700, fontSize: 14, cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(197,145,44,0.35)',
+              background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+              color: '#181818', fontWeight: 700, fontSize: 14, cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(124,179,66,0.35)',
             }}
           >
             <i className="isax isax-add-circle" />
@@ -212,12 +212,12 @@ const AdminCoupons: React.FC = () => {
         {showForm && (
           <div style={{
             background: '#fff', borderRadius: 16,
-            border: '1.5px solid rgba(197,145,44,0.15)',
-            boxShadow: '0 8px 32px rgba(78,20,32,0.08)',
+            border: '1.5px solid rgba(124,179,66,0.15)',
+            boxShadow: '0 8px 32px rgba(24,24,24,0.08)',
             padding: '28px 32px', marginBottom: 28,
           }}>
-            <h3 style={{ fontSize: 18, fontWeight: 700, color: '#2C1810', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <i className="isax isax-discount-shape" style={{ color: '#C5912C' }} />
+            <h3 style={{ fontSize: 18, fontWeight: 700, color: '#33373D', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <i className="isax isax-discount-shape" style={{ color: '#7CB342' }} />
               {t('admin.coupons.createNewCoupon', 'Create New Coupon')}
             </h3>
 
@@ -316,13 +316,13 @@ const AdminCoupons: React.FC = () => {
               {form.code && form.discountPercent && (
                 <div style={{
                   background: 'linear-gradient(135deg, #FAF5ED 0%, #FDF8F0 100%)',
-                  border: '1.5px solid rgba(197,145,44,0.2)',
+                  border: '1.5px solid rgba(124,179,66,0.2)',
                   borderRadius: 12, padding: '14px 18px', marginBottom: 20,
                   display: 'flex', alignItems: 'center', gap: 12,
                 }}>
-                  <i className="isax isax-discount-shape" style={{ fontSize: 20, color: '#C5912C' }} />
+                  <i className="isax isax-discount-shape" style={{ fontSize: 20, color: '#7CB342' }} />
                   <div>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: '#4E1420' }}>{form.code}</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: '#181818' }}>{form.code}</div>
                     <div style={{ fontSize: 12, color: '#9B7B50' }}>
                       {form.discountPercent}% off Annual plan (3,900 MAD → {Math.round(3900 * (1 - Number(form.discountPercent) / 100)).toLocaleString()} MAD)
                       {form.maxUses ? ` · Max ${form.maxUses} use${Number(form.maxUses) > 1 ? 's' : ''}` : ' · Unlimited'}
@@ -348,7 +348,7 @@ const AdminCoupons: React.FC = () => {
                   disabled={creating}
                   style={{
                     padding: '12px 28px', borderRadius: 10, border: 'none',
-                    background: 'linear-gradient(135deg, #4E1420 0%, #6B1D2A 100%)',
+                    background: 'linear-gradient(135deg, #181818 0%, #4E7D2C 100%)',
                     color: '#fff', fontWeight: 700, cursor: creating ? 'not-allowed' : 'pointer',
                     opacity: creating ? 0.7 : 1,
                     display: 'flex', alignItems: 'center', gap: 8,
@@ -364,20 +364,20 @@ const AdminCoupons: React.FC = () => {
         {/* Table */}
         <div style={{
           background: '#fff', borderRadius: 16,
-          border: '1.5px solid rgba(197,145,44,0.1)',
-          boxShadow: '0 4px 24px rgba(78,20,32,0.07)',
+          border: '1.5px solid rgba(124,179,66,0.1)',
+          boxShadow: '0 4px 24px rgba(24,24,24,0.07)',
           overflow: 'hidden',
         }}>
           <div style={{
             padding: '18px 24px',
-            borderBottom: '1px solid rgba(197,145,44,0.1)',
+            borderBottom: '1px solid rgba(124,179,66,0.1)',
             display: 'flex', alignItems: 'center', gap: 10,
-            fontWeight: 700, color: '#2C1810',
+            fontWeight: 700, color: '#33373D',
           }}>
-            <i className="isax isax-discount-shape" style={{ color: '#C5912C' }} />
+            <i className="isax isax-discount-shape" style={{ color: '#7CB342' }} />
             All Coupons
             <span style={{
-              background: 'rgba(197,145,44,0.1)', color: '#C5912C',
+              background: 'rgba(124,179,66,0.1)', color: '#7CB342',
               borderRadius: 20, padding: '2px 10px', fontSize: 12, fontWeight: 700,
             }}>
               {coupons.length}
@@ -390,7 +390,7 @@ const AdminCoupons: React.FC = () => {
             </div>
           ) : coupons.length === 0 ? (
             <div style={{ padding: 56, textAlign: 'center' }}>
-              <i className="isax isax-discount-shape" style={{ fontSize: 40, color: 'rgba(197,145,44,0.3)', display: 'block', marginBottom: 12 }} />
+              <i className="isax isax-discount-shape" style={{ fontSize: 40, color: 'rgba(124,179,66,0.3)', display: 'block', marginBottom: 12 }} />
               <div style={{ fontWeight: 600, color: '#9B7B50' }}>{t('admin.coupons.noCoupons', 'No coupons yet')}</div>
               <div style={{ fontSize: 13, color: '#B5967A', marginTop: 4 }}>
                 {t('admin.coupons.clickNewCoupon', 'Click "New Coupon" to create your first discount code.')}
@@ -400,13 +400,13 @@ const AdminCoupons: React.FC = () => {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
                 <thead>
-                  <tr style={{ background: 'rgba(197,145,44,0.04)' }}>
+                  <tr style={{ background: 'rgba(124,179,66,0.04)' }}>
                     {[t('admin.coupons.code', 'Code'), t('admin.coupons.discount', 'Discount'), t('admin.coupons.usage', 'Usage'), t('common.status', 'Status'), t('admin.coupons.expires', 'Expires'), t('common.date', 'Created'), t('common.actions', 'Actions')].map(h => (
                       <th key={h} style={{
                         padding: '12px 16px', textAlign: 'left',
                         fontWeight: 700, color: '#9B7B50',
                         fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em',
-                        borderBottom: '1px solid rgba(197,145,44,0.1)',
+                        borderBottom: '1px solid rgba(124,179,66,0.1)',
                       }}>
                         {h}
                       </th>
@@ -418,13 +418,13 @@ const AdminCoupons: React.FC = () => {
                     <tr
                       key={coupon.id}
                       style={{
-                        borderBottom: i < coupons.length - 1 ? '1px solid rgba(197,145,44,0.07)' : 'none',
+                        borderBottom: i < coupons.length - 1 ? '1px solid rgba(124,179,66,0.07)' : 'none',
                       }}
                     >
                       <td style={{ padding: '14px 16px' }}>
                         <div style={{
                           fontFamily: 'monospace', fontWeight: 700, fontSize: 14,
-                          color: coupon.isActive ? '#4E1420' : '#9B7B50',
+                          color: coupon.isActive ? '#181818' : '#9B7B50',
                           letterSpacing: '0.05em',
                         }}>
                           {coupon.code}
@@ -437,22 +437,22 @@ const AdminCoupons: React.FC = () => {
                       </td>
                       <td style={{ padding: '14px 16px' }}>
                         <span style={{
-                          background: 'rgba(197,145,44,0.12)', color: '#C5912C',
+                          background: 'rgba(124,179,66,0.12)', color: '#7CB342',
                           borderRadius: 8, padding: '4px 10px', fontWeight: 700, fontSize: 13,
                         }}>
                           {coupon.discountPercent}% OFF
                         </span>
                       </td>
                       <td style={{ padding: '14px 16px' }}>
-                        <div style={{ fontWeight: 600, color: '#2C1810' }}>
+                        <div style={{ fontWeight: 600, color: '#33373D' }}>
                           {coupon.usedCount}{coupon.maxUses != null ? ` / ${coupon.maxUses}` : ' / ∞'}
                         </div>
                         {coupon.maxUses != null && (
-                          <div style={{ height: 4, borderRadius: 2, marginTop: 4, width: 64, background: 'rgba(197,145,44,0.15)', overflow: 'hidden' }}>
+                          <div style={{ height: 4, borderRadius: 2, marginTop: 4, width: 64, background: 'rgba(124,179,66,0.15)', overflow: 'hidden' }}>
                             <div style={{
                               height: '100%',
                               width: `${Math.min((coupon.usedCount / coupon.maxUses) * 100, 100)}%`,
-                              background: coupon.usedCount >= coupon.maxUses ? '#E85454' : '#C5912C',
+                              background: coupon.usedCount >= coupon.maxUses ? '#E85454' : '#7CB342',
                               borderRadius: 2,
                             }} />
                           </div>
@@ -482,7 +482,7 @@ const AdminCoupons: React.FC = () => {
                               title="Deactivate"
                               style={{
                                 padding: '6px 12px', borderRadius: 8, border: 'none',
-                                background: 'rgba(197,145,44,0.1)', color: '#C5912C',
+                                background: 'rgba(124,179,66,0.1)', color: '#7CB342',
                                 cursor: actionId ? 'not-allowed' : 'pointer', fontSize: 12, fontWeight: 600,
                                 opacity: actionId ? 0.6 : 1,
                               }}
@@ -516,11 +516,11 @@ const AdminCoupons: React.FC = () => {
         {/* Info box */}
         <div style={{
           marginTop: 20,
-          background: 'rgba(197,145,44,0.06)', border: '1.5px solid rgba(197,145,44,0.15)',
+          background: 'rgba(124,179,66,0.06)', border: '1.5px solid rgba(124,179,66,0.15)',
           borderRadius: 12, padding: '14px 18px',
           display: 'flex', alignItems: 'flex-start', gap: 12,
         }}>
-          <i className="isax isax-info-circle" style={{ fontSize: 18, color: '#C5912C', flexShrink: 0, marginTop: 1 }} />
+          <i className="isax isax-info-circle" style={{ fontSize: 18, color: '#7CB342', flexShrink: 0, marginTop: 1 }} />
           <div style={{ fontSize: 13, color: '#9B7B50', lineHeight: 1.6 }}>
             <strong style={{ color: '#6B4A2A' }}>How coupons work:</strong> Each coupon can be applied only once per user,
             exclusively on the <strong style={{ color: '#6B4A2A' }}>Annual plan (3,900 MAD)</strong>.

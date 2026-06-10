@@ -10,9 +10,9 @@ import BadgeAvatar from '../../../components/BadgeAvatar';
 import { getBadgeFromRole } from '../../../config/badges';
 
 /* ── Design tokens ── */
-const GOLD   = '#C5973E';
-const GOLD_L = '#DEBB6B';
-const BURG   = '#651C32';
+const GOLD   = '#7CB342';
+const GOLD_L = '#A5D26B';
+const BURG   = '#4E7D2C';
 const BURG_D = '#8B2335';
 const IVORY  = '#F7F4EE';
 const DARK   = '#1A1614';
