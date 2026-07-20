@@ -132,8 +132,6 @@ const CourseDetails = () => {
       const serverMsg: string = err?.response?.data?.message ?? '';
       if (serverMsg.toLowerCase().includes('already enrolled')) {
         message.info('You are already enrolled'); navigate(`${route.courseWatch}/${course.slug}`);
-      } else if (serverMsg.toLowerCase().includes('subscription')) {
-        message.warning('Active subscription required.'); navigate(route.pricingPlan);
       } else if (serverMsg.toLowerCase().includes('purchase') || serverMsg.toLowerCase().includes('masterclass')) {
         message.warning('This masterclass requires purchase.');
       } else {
@@ -222,9 +220,6 @@ const CourseDetails = () => {
   const isAdmin       = isAuthenticated && user?.role === 'ADMIN';
   const isInstructor  = isAuthenticated && user?.role === 'INSTRUCTOR';
   const _isStaff      = isAdmin || isInstructor;
-  const hasActiveSub  = isAuthenticated && user?.subscriptionStatus === 'ACTIVE'
-    && !!user?.subscriptionEndDate && new Date(user.subscriptionEndDate) > new Date();
-  const isPlan        = c.courseType === 'PLAN' || !c.courseType;
   const isMasterclass = c.courseType === 'MASTERCLASS';
 
   const thumb        = getFileUrl(c.thumbnailUrl) ?? 'assets/img/course/course-01.jpg';
@@ -848,50 +843,8 @@ const CourseDetails = () => {
                       <div style={{ fontSize: 17, fontWeight: 800, color: '#4E7D2C' }}>Admin Access</div>
                       <p style={{ fontSize: 12, color: '#9A8080', margin: '6px 0 0' }}>Full access — no payment required</p>
                     </div>
-                  ) : isPlan ? (
-                    hasActiveSub ? (
-                      <div>
-                        <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(197,145,62,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                          <i className="fa-solid fa-crown" style={{ fontSize: 24, color: '#7CB342' }} />
-                        </div>
-                        <div style={{ fontSize: 16, fontWeight: 800, color: '#7CB342' }}>Included in your Plan</div>
-                        <p style={{ fontSize: 12, color: '#9A8080', margin: '6px 0 0' }}>Access with your active subscription</p>
-                      </div>
-                    ) : (
-                      <div>
-                        <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'rgba(107,29,42,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px' }}>
-                          <i className="fa-solid fa-lock" style={{ fontSize: 24, color: '#9ca3af' }} />
-                        </div>
-                        <div style={{ fontSize: 16, fontWeight: 800, color: '#374151' }}>Subscription Required</div>
-                        <p style={{ fontSize: 12, color: '#9A8080', margin: '6px 0 0' }}>Subscribe to access all Plan courses</p>
-                      </div>
-                    )
-                  ) : isMasterclass ? (
-                    !c.requiresPurchase ? (
-                      <div>
-                        <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 40, fontWeight: 800, color: '#10B981' }}>Free</span>
-                        <div style={{ fontSize: 12, color: '#9A8080', marginTop: 4 }}>No payment required</div>
-                      </div>
-                    ) : (
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 12, marginBottom: 6 }}>
-                          <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#33373D' }}>{c.price}</span>
-                          <span style={{ fontSize: 16, fontWeight: 600, color: '#9A8080' }}>MAD</span>
-                          {hasDiscount && (
-                            <del style={{ fontSize: 16, color: '#c4b5b5' }}>{c.originalPrice} MAD</del>
-                          )}
-                        </div>
-                        {hasDiscount && (
-                          <span style={{ background: 'rgba(220,38,38,0.08)', color: '#DC2626', fontSize: 12, fontWeight: 800, padding: '4px 12px', borderRadius: 20, border: '1px solid rgba(220,38,38,0.15)' }}>
-                            {discountPct}% OFF
-                          </span>
-                        )}
-                      </div>
-                    )
                   ) : (
-                    !c.requiresPurchase
-                      ? <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 40, fontWeight: 800, color: '#10B981' }}>Free</span>
-                      : <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 38, fontWeight: 800, color: '#33373D' }}>{c.price} MAD</span>
+                    <span style={{ fontFamily: "'Playfair Display',serif", fontSize: 40, fontWeight: 800, color: '#10B981' }}>Gratuit</span>
                   )}
                 </div>
 
@@ -929,44 +882,6 @@ const CourseDetails = () => {
                       {enrolling ? <Spin size="small" /> : <i className="fa-solid fa-shield-halved" />}
                       {enrolling ? 'Opening...' : 'Access Course'}
                     </button>
-                  ) : isPlan ? (
-                    hasActiveSub ? (
-                      <button onClick={handleEnroll} disabled={enrolling} style={{
-                        width: '100%', padding: '14px 20px', borderRadius: 12, border: 'none',
-                        fontWeight: 800, fontSize: 15, cursor: enrolling ? 'not-allowed' : 'pointer',
-                        background: 'linear-gradient(135deg,#7CB342,#A67825)', color: '#fff',
-                        boxShadow: '0 6px 20px rgba(124,179,66,0.3)', marginBottom: 10,
-                        opacity: enrolling ? 0.7 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                      }}>
-                        {enrolling ? <Spin size="small" /> : <i className="fa-solid fa-graduation-cap" />}
-                        {enrolling ? 'Enrolling...' : 'Start Learning'}
-                      </button>
-                    ) : (
-                      <React.Fragment>
-                        {!isAuthenticated ? (
-                          <Link to={route.login} style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                            width: '100%', padding: '13px 16px', borderRadius: 12, fontWeight: 800, fontSize: 14, boxSizing: 'border-box' as const,
-                            background: 'linear-gradient(135deg,#4E7D2C,#8B2335)', color: '#fff', textDecoration: 'none',
-                            boxShadow: '0 6px 20px rgba(24,24,24,0.28)', marginBottom: 10,
-                          }}>
-                            <i className="fa-solid fa-right-to-bracket" />Login to Enroll
-                          </Link>
-                        ) : (
-                          <Link to={route.pricingPlan} style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                            width: '100%', padding: '13px 16px', borderRadius: 12, fontWeight: 800, fontSize: 14, boxSizing: 'border-box' as const,
-                            background: 'linear-gradient(135deg,#7CB342,#A67825)', color: '#fff', textDecoration: 'none',
-                            boxShadow: '0 6px 20px rgba(124,179,66,0.3)', marginBottom: 10,
-                          }}>
-                            <i className="fa-solid fa-crown" />Subscribe to Access
-                          </Link>
-                        )}
-                        <p style={{ fontSize: 11, color: '#9A8080', textAlign: 'center', margin: '0 0 10px' }}>
-                          Included in the subscription plan
-                        </p>
-                      </React.Fragment>
-                    )
                   ) : (
                     <React.Fragment>
                       {!isAuthenticated ? (

@@ -79,6 +79,20 @@ public interface CourseRepository extends JpaRepository<Course, UUID>, JpaSpecif
     @Query("SELECT c FROM Course c WHERE c.instructor = :instructor AND c.status = 'PUBLISHED'")
     Page<Course> findPublishedByInstructor(@Param("instructor") User instructor, Pageable pageable);
 
+    @Query("SELECT c FROM Course c WHERE c.status = 'PUBLISHED' AND c.prefecture.id = :prefectureId")
+    Page<Course> findPublishedByPrefecture(@Param("prefectureId") UUID prefectureId, Pageable pageable);
+
+    @Query("SELECT c FROM Course c WHERE c.status = 'PUBLISHED' AND c.prefecture.id = :prefectureId AND c.category = :category")
+    Page<Course> findPublishedByPrefectureAndCategory(@Param("prefectureId") UUID prefectureId, @Param("category") CourseCategory category, Pageable pageable);
+
+    @Query("SELECT c FROM Course c WHERE c.status = 'PUBLISHED' AND c.prefecture.id = :prefectureId AND c.level = :level")
+    Page<Course> findPublishedByPrefectureAndLevel(@Param("prefectureId") UUID prefectureId, @Param("level") CourseLevel level, Pageable pageable);
+
+    @Query("SELECT c FROM Course c WHERE c.status = 'PUBLISHED' AND c.prefecture.id = :prefectureId AND " +
+           "(LOWER(c.title) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
+           "LOWER(c.description) LIKE LOWER(CONCAT('%', :search, '%')))")
+    Page<Course> searchPublishedByPrefecture(@Param("prefectureId") UUID prefectureId, @Param("search") String search, Pageable pageable);
+
     @Query("SELECT COUNT(c) FROM Course c WHERE c.status = 'PUBLISHED'")
     long countPublishedCourses();
 

@@ -258,48 +258,6 @@ const StudentProfile = () => {
               </div>
             </div>
 
-            {/* Subscription Status */}
-            <div className="col-md-6">
-              <div
-                style={{
-                  padding: 16,
-                  borderRadius: 'var(--lx-radius)',
-                  background: 'rgba(107, 29, 42, 0.02)',
-                  border: '1px solid rgba(107, 29, 42, 0.04)',
-                }}
-              >
-                <p style={{ fontSize: 12, color: 'var(--lx-text-muted)', marginBottom: 4, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  {t('student.subscription.status', 'Subscription Status')}
-                </p>
-                <span
-                  className={`lx-badge ${user?.subscriptionStatus === 'ACTIVE' ? 'badge-success' : 'badge-slate'}`}
-                >
-                  {user?.subscriptionStatus || 'None'}
-                </span>
-              </div>
-            </div>
-
-            {/* Subscription Expires */}
-            {user?.subscriptionEndDate && (
-              <div className="col-md-6">
-                <div
-                  style={{
-                    padding: 16,
-                    borderRadius: 'var(--lx-radius)',
-                    background: 'rgba(107, 29, 42, 0.02)',
-                    border: '1px solid rgba(107, 29, 42, 0.04)',
-                  }}
-                >
-                  <p style={{ fontSize: 12, color: 'var(--lx-text-muted)', marginBottom: 4, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    {t('student.subscription.validUntil', 'Subscription Expires')}
-                  </p>
-                  <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>
-                    {formatDate(user.subscriptionEndDate)}
-                  </span>
-                </div>
-              </div>
-            )}
-
             {/* Bio */}
             <div className="col-12">
               <div

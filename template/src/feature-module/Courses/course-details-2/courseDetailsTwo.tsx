@@ -72,7 +72,7 @@ const CourseDetailsTwo = () => {
                                             <h6 className="fs-18 text-white">
                                                 <Link to={route.instructorDetails}>Nicole Brown</Link>
                                             </h6>
-                                            <p className="text-white fs-14">Instructor</p>
+                                            <p className="text-white fs-14">Formateur</p>
                                         </div>
                                     </div>
                                     <div className="d-flex mt-sm-0 mt-2 align-items-center justify-content-sm-start justify-content-center">
@@ -129,7 +129,7 @@ const CourseDetailsTwo = () => {
                                                     Build &amp; test a full mobile app.
                                                 </li>
                                             </ul>
-                                            <h6 className="mb-3 mt-4">Requirements</h6>
+                                            <h6 className="mb-3 mt-4">Prérequis</h6>
                                             <ul className="custom-list mb-0">
                                                 <li className="list-items">
                                                     You will need a copy of Adobe XD 2019 or above. A free trial

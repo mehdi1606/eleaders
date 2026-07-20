@@ -4,21 +4,19 @@ import { Spin } from 'antd';
 import { useTranslation } from 'react-i18next';
 import LuxuryDashboardLayout from '../../../components/LuxuryDashboardLayout';
 import CircleProgress from '../../Instructor/instructor-dashboard/circleProgress';
+import { ConferenceDashboardSection } from '../../conferences/components/ConferenceWidgets';
 import { all_routes } from '../../router/all_routes';
 import { useAppDispatch, useAppSelector } from '../../../core/redux/hooks';
 import {
   fetchRecentEnrollments,
-  fetchPaymentHistory,
   fetchStudentStats,
 } from '../../../core/redux/studentSlice';
 import { getFileUrl } from '../../../environment';
-import BadgePopup from '../../../components/BadgePopup';
-import { getBadgeForUser } from '../../../config/badges';
 
 const StudentDashboard = () => {
   const { t } = useTranslation();
   const dispatch = useAppDispatch();
-  const { recentEnrollments, transactions, stats, isLoading } = useAppSelector(
+  const { recentEnrollments, stats, isLoading } = useAppSelector(
     (s) => s.student
   );
   const { user } = useAppSelector((s) => s.auth);
@@ -26,32 +24,12 @@ const StudentDashboard = () => {
   useEffect(() => {
     dispatch(fetchStudentStats());
     dispatch(fetchRecentEnrollments());
-    dispatch(fetchPaymentHistory({ page: 0, size: 5 }));
   }, [dispatch]);
 
-  const statusBadgeClass = (status: string) => {
-    const map: Record<string, string> = {
-      COMPLETED: 'badge-success',
-      PENDING:   'badge-warning',
-      FAILED:    'badge-danger',
-      REFUNDED:  'badge-info',
-    };
-    return map[status] || 'badge-pending';
-  };
-
   const firstName = user?.fullName?.split(' ')[0] || 'Student';
-  const userBadge = getBadgeForUser(user?.role || 'STUDENT', stats.completedCourses ?? 0);
 
   return (
     <LuxuryDashboardLayout>
-      {/* ── Badge Popup (shown once per badge level) ── */}
-      {user && (
-        <BadgePopup
-          badge={userBadge}
-          userId={user.id}
-          completedCourses={stats.completedCourses ?? 0}
-        />
-      )}
       {/* ── Welcome Banner ── */}
       <div className="lx-dashboard-welcome">
         <div className="welcome-text">
@@ -70,6 +48,9 @@ const StudentDashboard = () => {
           </Link>
         </div>
       </div>
+
+      {/* ── Live Conferences widgets ── */}
+      <ConferenceDashboardSection />
 
       {/* ── Stats Cards ── */}
       <div className="row g-4 mb-4">
@@ -163,47 +144,29 @@ const StudentDashboard = () => {
         </div>
       )}
 
-      {/* ── Bottom row: Invoices + Progress ── */}
+      {/* ── Bottom row: Programme info + Progress ── */}
       <div className="row g-4">
-        {/* Recent Invoices */}
+        {/* Programme E-Leaders */}
         <div className="col-xl-7">
           <div className="lx-card h-100">
             <div className="lx-card-header">
-              <h6>{t('student.dashboard.recentInvoices', 'Recent Invoices')}</h6>
-              <Link to={all_routes.studentOrderHistory} className="lx-view-all">
-                {t('common.viewAll', 'View All')}
-              </Link>
+              <h6>{t('student.dashboard.programme', 'Programme E-Leaders')}</h6>
             </div>
             <div className="lx-card-body">
-              {isLoading ? (
-                <div className="text-center py-4"><Spin /></div>
-              ) : transactions.length === 0 ? (
-                <div className="lx-empty-state" style={{ padding: '32px 0' }}>
-                  <div className="empty-icon"><i className="isax isax-card" /></div>
-                  <p>{t('student.orders.noOrders', 'No transactions yet.')}</p>
-                </div>
-              ) : (
-                transactions.map((txn) => (
-                  <div key={txn.id} className="lx-transaction-item">
-                    <div className="txn-icon"><i className="isax isax-card" /></div>
-                    <div className="txn-info">
-                      <p className="txn-name">
-                        {txn.courseName ||
-                          (txn.transactionType === 'SUBSCRIPTION' ? t('student.subscription.title', 'Subscription') : t('student.dashboard.coursePurchase', 'Course Purchase'))}
-                      </p>
-                      <span className="txn-id">
-                        #{txn.payzoneOrderId || txn.id.substring(0, 8).toUpperCase()}
-                      </span>
-                    </div>
-                    <div className="d-flex flex-column align-items-end gap-1">
-                      <span className="txn-amount">${txn.amount}</span>
-                      <span className={`lx-badge ${statusBadgeClass(txn.status)}`}>
-                        {txn.status}
-                      </span>
-                    </div>
+              {[
+                { icon: 'isax-timer-1',       label: '180h de formation',                 sub: 'Digital Skills For Future' },
+                { icon: 'isax-medal-star',     label: 'Certification Stellantis',          sub: 'Reconnue par les partenaires' },
+                { icon: 'isax-briefcase',      label: 'Insertion professionnelle',         sub: '≥ 50 % en stage à l\'issue' },
+                { icon: 'isax-profile-2user',  label: '120 jeunes par an',                 sub: 'Dont ≥ 30 % de femmes' },
+              ].map((item, i) => (
+                <div key={i} className="lx-transaction-item" style={{ borderBottom: i < 3 ? '1px solid var(--lx-cream-border)' : 'none' }}>
+                  <div className="txn-icon"><i className={`isax ${item.icon}`} /></div>
+                  <div className="txn-info">
+                    <p className="txn-name">{item.label}</p>
+                    <span className="txn-id">{item.sub}</span>
                   </div>
-                ))
-              )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

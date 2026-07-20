@@ -72,7 +72,7 @@ const InstructorDetails = () => {
   if (loading) {
     return (
       <>
-        <Breadcrumb title="Instructor Details" />
+        <Breadcrumb title="Détails du formateur" />
         <div className="d-flex justify-content-center align-items-center py-5" style={{ minHeight: '60vh' }}>
           <Spin size="large" />
         </div>
@@ -83,7 +83,7 @@ const InstructorDetails = () => {
   if (!instructor) {
     return (
       <>
-        <Breadcrumb title="Instructor Not Found" />
+        <Breadcrumb title="Formateur introuvable" />
         <div className="container py-5 text-center">
           <i className="isax isax-user fs-1 text-muted mb-3 d-block" />
           <h3>Instructor Not Found</h3>
@@ -96,7 +96,7 @@ const InstructorDetails = () => {
 
   return (
     <>
-      <Breadcrumb title="Instructor Details" />
+      <Breadcrumb title="Détails du formateur" />
 
       <div className="instructor-detail-content">
         <div className="container">

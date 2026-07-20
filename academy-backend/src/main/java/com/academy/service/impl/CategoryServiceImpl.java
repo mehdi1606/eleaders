@@ -190,7 +190,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     private void verifyAdmin() {
         User currentUser = getCurrentUser();
-        if (currentUser.getRole() != UserRole.ADMIN) {
+        if (currentUser.getRole() != UserRole.ADMIN
+                && currentUser.getRole() != UserRole.CHEF_DE_MATIERE) {
             throw new ForbiddenException("Admin access required");
         }
     }

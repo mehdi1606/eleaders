@@ -319,7 +319,7 @@ const StudentQuizQuestion = () => {
       <div className="mb-3">
         <i className="isax isax-close-circle fs-1 text-danger" />
       </div>
-      <h5 className="text-danger mb-2">Unable to Load Quiz</h5>
+      <h5 className="text-danger mb-2">Impossible de charger le quiz</h5>
       <p className="text-muted mb-4">{errorMsg}</p>
       <Link to={route.studentQuiz} className="btn btn-primary">
         Back to Quizzes

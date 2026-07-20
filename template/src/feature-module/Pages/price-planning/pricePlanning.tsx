@@ -230,7 +230,7 @@ const PlanCard: React.FC<PlanCardProps> = ({ plan, isSubscribed, currentPlanId, 
               width: '100%', height: 54, borderRadius: 14, border: 'none',
               background: isAnnual
                 ? 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)'
-                : 'linear-gradient(135deg, #4E7D2C 0%, #7A2240 100%)',
+                : 'linear-gradient(135deg, #4E7D2C 0%, #3a6b1c 100%)',
               color: isAnnual ? '#181818' : '#F5F6F8',
               fontWeight: 800, fontSize: 15, cursor: !!subscribing ? 'not-allowed' : 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

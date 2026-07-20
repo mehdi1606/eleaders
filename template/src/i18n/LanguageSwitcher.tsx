@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import ReactCountryFlag from 'react-country-flag';
 
 const languages = [
-  { code: 'en', countryCode: 'GB', label: 'English', native: 'English' },
-  { code: 'ar', countryCode: 'SA', label: 'Arabic',  native: 'العربية' },
+  { code: 'fr', countryCode: 'FR', label: 'French',  native: 'Français' },
+  { code: 'en', countryCode: 'GB', label: 'English', native: 'English'  },
+  { code: 'ar', countryCode: 'SA', label: 'Arabic',  native: 'العربية'  },
 ];
 
 interface LanguageSwitcherProps {

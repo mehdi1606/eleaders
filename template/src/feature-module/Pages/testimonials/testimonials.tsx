@@ -12,7 +12,7 @@ const Testimonials = () => {
 
   return (
     <>
-      <Breadcrumb title="Testimonials" />
+      <Breadcrumb title="Témoignages" />
 
       <div className="testimonials-sec-two mb-0 position-relative">
         <div className="container">

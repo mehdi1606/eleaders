@@ -237,7 +237,7 @@ const StudentList: React.FC = () => {
                         <Link
                           to={`${all_routes.studentsDetails}?studentId=${student.id}`}
                           className="d-inline-flex fs-14 action-icon"
-                          title="View details"
+                          title="Voir les détails"
                         >
                           <i className="isax isax-eye" />
                         </Link>
@@ -247,7 +247,7 @@ const StudentList: React.FC = () => {
                             student.fullName
                           )}`}
                           className="d-inline-flex fs-14 action-icon"
-                          title="Send message"
+                          title="Envoyer le message"
                         >
                           <i className="isax isax-messages-3" />
                         </Link>

@@ -2,7 +2,6 @@ package com.academy.repository;
 
 import com.academy.entity.User;
 import com.academy.entity.enums.AccountStatus;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,22 +31,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     Page<User> findByRole(UserRole role, Pageable pageable);
 
-    @Query("SELECT u FROM User u WHERE u.subscriptionStatus = :status AND u.subscriptionEndDate < :date")
-    List<User> findExpiredSubscriptions(
-            @Param("status") SubscriptionStatus status,
-            @Param("date") LocalDateTime date
-    );
-
-    @Query("SELECT u FROM User u WHERE u.subscriptionStatus = 'ACTIVE' AND u.subscriptionEndDate BETWEEN :start AND :end")
-    List<User> findSubscriptionsExpiringBetween(
-            @Param("start") LocalDateTime start,
-            @Param("end") LocalDateTime end
-    );
-
-    @Modifying
-    @Query("UPDATE User u SET u.subscriptionStatus = :status WHERE u.id = :userId")
-    void updateSubscriptionStatus(@Param("userId") UUID userId, @Param("status") SubscriptionStatus status);
-
     @Query("SELECT u FROM User u WHERE " +
             "(LOWER(u.fullName) LIKE LOWER(CONCAT('%', :search, '%')) OR " +
             "LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')))")
@@ -60,9 +43,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     @Query("SELECT COUNT(u) FROM User u WHERE u.role = :role")
     long countByRole(@Param("role") UserRole role);
-
-    @Query("SELECT COUNT(u) FROM User u WHERE u.subscriptionStatus = 'ACTIVE'")
-    long countActiveSubscriptions();
 
     @Query("SELECT COUNT(u) FROM User u WHERE u.createdAt >= :since")
     long countNewUsersSince(@Param("since") LocalDateTime since);
@@ -83,4 +63,7 @@ public interface UserRepository extends JpaRepository<User, UUID> {
             @Param("search") String search, Pageable pageable);
 
     long countByRoleAndPrefectureIdAndAccountStatus(UserRole role, UUID prefectureId, AccountStatus status);
+
+    @Query("SELECT u.prefecture.id, u.prefecture.name, COUNT(u) FROM User u WHERE u.role = :role AND u.prefecture IS NOT NULL GROUP BY u.prefecture.id, u.prefecture.name ORDER BY COUNT(u) DESC")
+    List<Object[]> countStudentsByPrefecture(@Param("role") UserRole role);
 }

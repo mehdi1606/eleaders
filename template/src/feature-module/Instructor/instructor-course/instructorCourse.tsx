@@ -247,7 +247,7 @@ const InstructorCourse = () => {
           <button
             type="button"
             onClick={() => handleDeleteClick(record.id)}
-            title="Delete"
+            title="Supprimer"
             style={{
               width: 30, height: 30, borderRadius: 6, border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',

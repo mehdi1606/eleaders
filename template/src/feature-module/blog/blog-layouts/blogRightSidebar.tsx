@@ -27,7 +27,7 @@ const BlogRightSidebar = () => {
                 </Link>
               </div>
               <div className="blog-item">
-                <span className="badge bg-success mb-2">Education</span>
+                <span className="badge bg-success mb-2">Éducation</span>
                 <h5 className="mb-2">
                   <Link to={all_routes.blogDetails}>
                     Learn Web App Development from Experts in 2024
@@ -129,7 +129,7 @@ const BlogRightSidebar = () => {
                 </Link>
               </div>
               <div className="blog-item">
-                <span className="badge bg-success mb-2">Technical</span>
+                <span className="badge bg-success mb-2">Technique</span>
                 <h5 className="mb-2">
                   <Link to={all_routes.blogDetails}>
                     Learn Mobile Applications Development from Experts
@@ -231,7 +231,7 @@ const BlogRightSidebar = () => {
                 </Link>
               </div>
               <div className="blog-item">
-                <span className="badge bg-success mb-2">Education</span>
+                <span className="badge bg-success mb-2">Éducation</span>
                 <h5 className="mb-2">
                   <Link to={all_routes.blogDetails}>
                     The Complete JavaScript Course for Beginners
@@ -365,12 +365,12 @@ const BlogRightSidebar = () => {
         {/* Search */}
         <div className="search-widget blog-search blog-widget">
           <div>
-            <h5 className="mb-3 fs-18">Search</h5>
+            <h5 className="mb-3 fs-18">Rechercher</h5>
             <form className="search-form">
               <div className="position-relative">
                 <input
                   type="text"
-                  placeholder="Search..."
+                  placeholder="Rechercher..."
                   className="form-control"
                 />
                 <button type="submit" className="search-btn">
@@ -383,7 +383,7 @@ const BlogRightSidebar = () => {
         {/* /Search */}
         {/* Categories */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Categories</h5>
+          <h5 className="fs-18 mb-3">Catégories</h5>
           <div className="categories-list">
             <h6>
               <Link to="#">
@@ -420,7 +420,7 @@ const BlogRightSidebar = () => {
         {/* /Categories */}
         {/* Latest Posts */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Recent Blogs</h5>
+          <h5 className="fs-18 mb-3">Articles récents</h5>
           <ul className="recent-blog-list">
             <li>
               <div className="post-thumb">
@@ -505,7 +505,7 @@ const BlogRightSidebar = () => {
         {/* /Latest Posts */}
         {/* Tags */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Latest Tags</h5>
+          <h5 className="fs-18 mb-3">Étiquettes récentes</h5>
           <div className="card-body">
             <ul className="latest-tags">
               <li>

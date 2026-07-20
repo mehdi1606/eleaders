@@ -122,7 +122,7 @@ class AdminService {
   }
 
   // Create user (admin) — generates password and sends credentials email
-  async createUser(data: { fullName: string; email: string; role: 'STUDENT' | 'INSTRUCTOR' | 'ADMIN' }): Promise<AdminUser> {
+  async createUser(data: { fullName: string; email: string; role: string }): Promise<AdminUser> {
     const response = await api.post<{ data: AdminUser; message: string }>('/admin/users', data);
     return response.data.data;
   }

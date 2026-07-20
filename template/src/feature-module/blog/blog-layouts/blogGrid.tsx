@@ -1115,21 +1115,6 @@ const BlogGrid = () => {
 
               {/* CTA buttons */}
               <button
-                onClick={() => { setShowUpgradePrompt(false); navigate(route.pricingPlan); }}
-                style={{
-                  width: '100%', padding: '13px',
-                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
-                  color: '#181818', border: 'none', borderRadius: 12,
-                  fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                  boxShadow: '0 4px 16px rgba(124,179,66,0.35)',
-                  marginBottom: 10,
-                }}
-              >
-                <i className="isax isax-crown-1" style={{ fontSize: 18 }} />
-                {t('community.viewPlans')}
-              </button>
-              <button
                 onClick={() => setShowUpgradePrompt(false)}
                 style={{
                   width: '100%', padding: '11px',

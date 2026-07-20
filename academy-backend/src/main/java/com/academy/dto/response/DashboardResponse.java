@@ -51,6 +51,18 @@ public class DashboardResponse {
         private List<CourseStats> topCourses;
         private List<UserStats> topInstructors;
         private List<MonthlyRevenue> revenueHistory;
+        private List<PrefectureStat> prefectureStats;
+        private Integer totalPrefectures;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PrefectureStat {
+        private String prefectureId;
+        private String prefectureName;
+        private Long studentCount;
     }
 
     @Data

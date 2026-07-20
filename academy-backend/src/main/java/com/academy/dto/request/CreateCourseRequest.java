@@ -31,6 +31,8 @@ public class CreateCourseRequest {
 
     private UUID categoryId;
 
+    private UUID prefectureId;
+
     private Boolean isBeginner = false;
 
     /** PLAN = subscription-included, MASTERCLASS = one-time purchase */

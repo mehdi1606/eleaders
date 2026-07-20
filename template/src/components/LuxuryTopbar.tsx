@@ -10,9 +10,6 @@ import { all_routes } from '../feature-module/router/all_routes';
 import { getFileUrl } from '../environment';
 import { notificationService } from '../services/api/notification.service';
 import { Notification } from '../services/api/types';
-import BadgeAvatar from './BadgeAvatar';
-import BadgeGuide from './BadgeGuide';
-import { getBadgeForUser } from '../config/badges';
 
 interface LuxuryTopbarProps {
   onSidebarToggle: () => void;
@@ -66,7 +63,6 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
   const [notifOpen,      setNotifOpen]      = useState(false);
   const [searchFocused,  setSearchFocused]  = useState(false);
   const [searchQuery,    setSearchQuery]    = useState('');
-  const [guideOpen,      setGuideOpen]      = useState(false);
 
   /* notifications state */
   const [notifications,  setNotifications]  = useState<Notification[]>([]);
@@ -81,7 +77,6 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
   const location     = useLocation();
   const { user }     = useAppSelector((s) => s.auth);
   const { stats }    = useAppSelector((s) => s.student);
-  const userBadge    = getBadgeForUser(user?.role || 'STUDENT', stats?.completedCourses ?? 0);
 
   /* ── fetch unread count silently (poll every 60s) ── */
   const fetchUnreadCount = useCallback(async () => {
@@ -201,7 +196,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
       case 'CERTIFICATE_ISSUED':
         return all_routes.studentCertificates;
       case 'PAYMENT_RECEIVED':
-        return all_routes.studentOrderHistory;
+        return all_routes.studentCourses;
       case 'NEW_REVIEW':
         if (role === 'INSTRUCTOR') return all_routes.instructorDashboard;
         return null;
@@ -261,14 +256,20 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
 
   /* ── role helpers ── */
   const getDashboardRoute = () => {
-    if (user?.role === 'ADMIN')      return all_routes.adminDashboard;
-    if (user?.role === 'INSTRUCTOR') return all_routes.instructorDashboard;
+    if (user?.role === 'ADMIN')           return all_routes.adminDashboard;
+    if (user?.role === 'INSTRUCTOR')      return all_routes.instructorDashboard;
+    if (user?.role === 'CHEF_DE_MATIERE') return all_routes.instructorDashboard;
+    if (user?.role === 'COORDINATEUR')    return all_routes.coordinatorStudents;
+    if (user?.role === 'CHEF_DE_PROJET')  return all_routes.coordinatorStudents;
     return all_routes.studentDashboard;
   };
 
   const getProfileRoute = () => {
-    if (user?.role === 'ADMIN')      return all_routes.adminSettings;
-    if (user?.role === 'INSTRUCTOR') return all_routes.instructorProfile;
+    if (user?.role === 'ADMIN')           return all_routes.adminSettings;
+    if (user?.role === 'INSTRUCTOR')      return all_routes.instructorProfile;
+    if (user?.role === 'CHEF_DE_MATIERE') return all_routes.instructorProfile;
+    if (user?.role === 'COORDINATEUR')    return all_routes.studentSettings;
+    if (user?.role === 'CHEF_DE_PROJET')  return all_routes.studentSettings;
     return all_routes.studentProfile;
   };
 
@@ -279,14 +280,20 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
   };
 
   const getRoleColor = () => {
-    if (user?.role === 'ADMIN')      return '#4E7D2C';
-    if (user?.role === 'INSTRUCTOR') return '#2F6F8F';
+    if (user?.role === 'ADMIN')           return '#4E7D2C';
+    if (user?.role === 'INSTRUCTOR')      return '#2F6F8F';
+    if (user?.role === 'CHEF_DE_MATIERE') return '#8B5CF6';
+    if (user?.role === 'COORDINATEUR')    return '#F2A626';
+    if (user?.role === 'CHEF_DE_PROJET')  return '#DB7015';
     return '#7CB342';
   };
 
   const getRoleLabel = () => {
-    if (user?.role === 'ADMIN')      return t('common.admin', 'Admin');
-    if (user?.role === 'INSTRUCTOR') return t('common.instructor', 'Instructor');
+    if (user?.role === 'ADMIN')           return t('common.admin', 'Admin');
+    if (user?.role === 'INSTRUCTOR')      return t('common.instructor', 'Instructor');
+    if (user?.role === 'CHEF_DE_MATIERE') return 'Chef de Matière';
+    if (user?.role === 'COORDINATEUR')    return 'Coordinateur';
+    if (user?.role === 'CHEF_DE_PROJET')  return 'Chef de Projet';
     return t('common.student', 'Student');
   };
 
@@ -299,16 +306,6 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
 
   return (
     <>
-    {/* Badge Guide – auto-open once + openable via icon */}
-    {user && (
-      <BadgeGuide
-        userId={user.id}
-        currentBadge={userBadge}
-        completedCourses={stats?.completedCourses ?? 0}
-        forceOpen={guideOpen}
-        onClose={() => setGuideOpen(false)}
-      />
-    )}
     <header className="luxury-topbar">
       {/* ── Left: sidebar toggle + logo ── */}
       <div className="topbar-left">
@@ -318,12 +315,12 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
 
         <Link to={all_routes.homeone} className="topbar-logo">
           <img
-            src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-            alt="E-leaders Academy"
+            src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs.webp`}
+            alt="E-Leaders by JLM Alumni"
             className="topbar-logo-img"
+            style={{ height: 36, width: 'auto', objectFit: 'contain' }}
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
           />
-          <span className="topbar-logo-text">E-leaders</span>
         </Link>
       </div>
 
@@ -557,54 +554,7 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
           )}
         </div>
 
-        {/* ── Badge guide trigger icon ── */}
-        {user && (
-          <button
-            onClick={() => setGuideOpen(true)}
-            title={t('badgeGuide.intro.title', 'Badge Guide')}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              transition: 'transform 0.2s',
-            }}
-            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.transform = 'scale(1.12)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.transform = 'scale(1)'; }}
-          >
-            <img
-              src={userBadge.image}
-              alt=""
-              style={{
-                width: 30,
-                height: 30,
-                objectFit: 'contain',
-                filter: `drop-shadow(0 1px 4px ${userBadge.color}99)`,
-              }}
-            />
-          </button>
-        )}
 
-        {/* Premium badge / upgrade button (students only) */}
-        {user?.role === 'STUDENT' && (
-          user?.subscriptionStatus === 'ACTIVE' ? (
-            <span className="premium-badge">
-              <i className="isax isax-crown-1" />
-              {t('nav.premium', 'Premium')}
-            </span>
-          ) : (
-            <Link to={all_routes.pricingPlan} className="upgrade-btn">
-              <i className="isax isax-crown-1" />
-              {t('nav.getPremium', 'Upgrade')}
-            </Link>
-          )
-        )}
 
         {/* Profile dropdown */}
         <div className="topbar-profile" ref={dropdownRef}>
@@ -612,15 +562,26 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
             className="profile-trigger"
             onClick={() => setDropdownOpen(!dropdownOpen)}
           >
-            {/* Avatar with badge ring */}
-            <BadgeAvatar
-              avatarUrl={user?.avatarUrl ? (getFileUrl(user.avatarUrl) ?? user.avatarUrl) : null}
-              name={user?.fullName}
-              badge={userBadge}
-              size="sm"
-              roleColor={roleColor}
-              className="topbar-avatar"
-            />
+            {user?.avatarUrl ? (
+              <img
+                src={getFileUrl(user.avatarUrl) ?? user.avatarUrl}
+                alt={user.fullName}
+                className="topbar-avatar"
+                style={{ width: 34, height: 34, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${roleColor}` }}
+              />
+            ) : (
+              <div
+                className="topbar-avatar"
+                style={{
+                  width: 34, height: 34, borderRadius: '50%', flexShrink: 0,
+                  background: `${roleColor}22`, border: `2px solid ${roleColor}`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: 13, fontWeight: 700, color: roleColor,
+                }}
+              >
+                {(user?.fullName || 'U').charAt(0).toUpperCase()}
+              </div>
+            )}
 
             {/* Name + role */}
             <div className="profile-info">
@@ -638,14 +599,26 @@ const LuxuryTopbar: React.FC<LuxuryTopbarProps> = ({ onSidebarToggle }) => {
             <div className="profile-dropdown">
               {/* Header */}
               <div className="dropdown-header">
-                <BadgeAvatar
-                  avatarUrl={user?.avatarUrl ? (getFileUrl(user.avatarUrl) ?? user.avatarUrl) : null}
-                  name={user?.fullName}
-                  badge={userBadge}
-                  size="md"
-                  roleColor={roleColor}
-                  className="dropdown-avatar"
-                />
+                {user?.avatarUrl ? (
+                  <img
+                    src={getFileUrl(user.avatarUrl) ?? user.avatarUrl}
+                    alt={user?.fullName}
+                    className="dropdown-avatar"
+                    style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${roleColor}`, flexShrink: 0 }}
+                  />
+                ) : (
+                  <div
+                    className="dropdown-avatar"
+                    style={{
+                      width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
+                      background: `${roleColor}22`, border: `2px solid ${roleColor}`,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 16, fontWeight: 700, color: roleColor,
+                    }}
+                  >
+                    {(user?.fullName || 'U').charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <div>
                   <p className="dropdown-name">{user?.fullName || 'User'}</p>
                   <p className="dropdown-email">{user?.email}</p>

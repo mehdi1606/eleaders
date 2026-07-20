@@ -156,7 +156,7 @@ const InstructorCourseGrid = () => {
             }}>
               <Link
                 to={all_routes.instructorCourse}
-                title="List View"
+                title="Vue liste"
                 style={{
                   width: 34, height: 34, borderRadius: 8,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -526,7 +526,7 @@ const InstructorCourseGrid = () => {
                     <div style={{ display: 'flex', gap: 4 }}>
                       <Link
                         to={`${all_routes.addNewCourse}?edit=${course.id}`}
-                        title="Edit Course"
+                        title="Modifier le cours"
                         style={{
                           width: 34, height: 34, borderRadius: 8, textDecoration: 'none',
                           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -549,7 +549,7 @@ const InstructorCourseGrid = () => {
                       </Link>
                       <button
                         type="button"
-                        title="Delete Course"
+                        title="Supprimer le cours"
                         onClick={() => handleDeleteClick(course.id)}
                         style={{
                           width: 34, height: 34, borderRadius: 8, cursor: 'pointer',

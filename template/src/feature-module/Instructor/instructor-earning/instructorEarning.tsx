@@ -118,7 +118,7 @@ const PayoutFormFields = ({ form, pending, onChange }: PayoutFormProps) => (
       </label>
       <textarea
         rows={3}
-        placeholder="IBAN, account number, PayPal email, etc."
+        placeholder="IBAN, numéro de compte, e-mail PayPal, etc."
         value={form.bankAccountInfo}
         onChange={(e) => onChange('bankAccountInfo', e.target.value)}
         style={{
@@ -141,7 +141,7 @@ const PayoutFormFields = ({ form, pending, onChange }: PayoutFormProps) => (
       </label>
       <textarea
         rows={2}
-        placeholder="Any additional notes for the admin…"
+        placeholder="Notes supplémentaires pour l'administrateur…"
         value={form.notes ?? ''}
         onChange={(e) => onChange('notes', e.target.value)}
         style={{
@@ -553,7 +553,7 @@ const InstructorEarning = () => {
                           <th style={{ textAlign: 'right' }}>Gross</th>
                           <th style={{ textAlign: 'right' }}>Platform Fee</th>
                           <th style={{ textAlign: 'right' }}>Net</th>
-                          <th>Status</th>
+                          <th>Statut</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -635,10 +635,10 @@ const InstructorEarning = () => {
                       <thead>
                         <tr>
                           <th>Date</th>
-                          <th style={{ textAlign: 'right' }}>Amount</th>
+                          <th style={{ textAlign: 'right' }}>Montant</th>
                           <th>Method</th>
                           <th>Reference</th>
-                          <th>Status</th>
+                          <th>Statut</th>
                           <th>Completed</th>
                         </tr>
                       </thead>

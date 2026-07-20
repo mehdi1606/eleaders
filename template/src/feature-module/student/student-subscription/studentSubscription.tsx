@@ -200,8 +200,8 @@ const StudentSubscription: React.FC = () => {
                   </button>
                 )}
                 {!subscription && (
-                  <Link to={all_routes.pricingPlan} className="btn btn-primary btn-sm">
-                    View Plans
+                  <Link to={all_routes.studentCourses} className="btn btn-primary btn-sm">
+                    Mes formations
                   </Link>
                 )}
               </div>
@@ -244,7 +244,7 @@ const StudentSubscription: React.FC = () => {
       {/* Cancel Confirm */}
       <ConfirmModal
         open={cancelModal}
-        title="Cancel Subscription?"
+        title="Annuler l'abonnement ?"
         message="Your access will remain active until the end of the current billing period. You can reactivate at any time."
         confirmLabel="Yes, Cancel"
         confirmClass="btn-danger"
@@ -256,7 +256,7 @@ const StudentSubscription: React.FC = () => {
       {/* Reactivate Confirm */}
       <ConfirmModal
         open={reactivateModal}
-        title="Reactivate Subscription?"
+        title="Réactiver l'abonnement ?"
         message="Your subscription will be reactivated and you will retain access beyond the current billing period."
         confirmLabel="Yes, Reactivate"
         confirmClass="btn-primary"

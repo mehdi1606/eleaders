@@ -20,7 +20,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/instructor/assignments")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+@PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE')")
 @Tag(name = "Assignment", description = "Instructor assignment management endpoints")
 public class AssignmentController {
 

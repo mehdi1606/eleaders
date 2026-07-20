@@ -70,15 +70,15 @@ const AssignmentFormFields: React.FC<FormFieldsProps> = ({ form, courses, onChan
     </div>
     <div>
       <label style={labelStyle}>Assignment Title <span style={{ color: '#8B2335' }}>*</span></label>
-      <input type="text" style={inputStyle} placeholder="Enter assignment title" value={form.title} onChange={(e) => onChange('title', e.target.value)} required />
+      <input type="text" style={inputStyle} placeholder="Saisir le titre du devoir" value={form.title} onChange={(e) => onChange('title', e.target.value)} required />
     </div>
     <div>
       <label style={labelStyle}>Description</label>
-      <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={3} placeholder="Enter description" value={form.description} onChange={(e) => onChange('description', e.target.value)} />
+      <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={3} placeholder="Saisir la description" value={form.description} onChange={(e) => onChange('description', e.target.value)} />
     </div>
     <div>
       <label style={labelStyle}>Instructions</label>
-      <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={4} placeholder="Enter instructions" value={form.instructions} onChange={(e) => onChange('instructions', e.target.value)} />
+      <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={4} placeholder="Saisir les instructions" value={form.instructions} onChange={(e) => onChange('instructions', e.target.value)} />
     </div>
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
       <div>
@@ -294,8 +294,8 @@ const InstructorAssignment: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 16 }}>
         <span style={{ fontSize: 13, color: 'var(--lx-text-muted)' }}>Page {currentPage + 1} of {totalPages} · {totalElements} assignments</span>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={currentPage === 0} onClick={() => fetchAssignments(currentPage - 1)}>Previous</button>
-          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={currentPage >= totalPages - 1} onClick={() => fetchAssignments(currentPage + 1)}>Next</button>
+          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={currentPage === 0} onClick={() => fetchAssignments(currentPage - 1)}>Précédent</button>
+          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={currentPage >= totalPages - 1} onClick={() => fetchAssignments(currentPage + 1)}>Suivant</button>
         </div>
       </div>
     )
@@ -336,10 +336,10 @@ const InstructorAssignment: React.FC = () => {
               <thead>
                 <tr>
                   <th>Title</th>
-                  <th>Course</th>
+                  <th>Cours</th>
                   <th>Due Date</th>
                   <th>Mark</th>
-                  <th>Status</th>
+                  <th>Statut</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -353,10 +353,10 @@ const InstructorAssignment: React.FC = () => {
                     <td><StatusBadge status={a.status} /></td>
                     <td>
                       <div style={{ display: 'flex', gap: 6 }}>
-                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openSubmissions(a)} title="Submissions"><i className="isax isax-document-text" /></button>
-                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openView(a)} title="View"><i className="isax isax-eye" /></button>
-                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openEdit(a)} title="Edit"><i className="isax isax-edit-2" /></button>
-                        <button type="button" className="lx-btn lx-btn-sm" onClick={() => openDelete(a)} title="Delete" style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1px solid rgba(139, 35, 53, 0.12)' }}><i className="isax isax-trash" /></button>
+                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openSubmissions(a)} title="Soumissions"><i className="isax isax-document-text" /></button>
+                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openView(a)} title="Voir"><i className="isax isax-eye" /></button>
+                        <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" onClick={() => openEdit(a)} title="Modifier"><i className="isax isax-edit-2" /></button>
+                        <button type="button" className="lx-btn lx-btn-sm" onClick={() => openDelete(a)} title="Supprimer" style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1px solid rgba(139, 35, 53, 0.12)' }}><i className="isax isax-trash" /></button>
                       </div>
                     </td>
                   </tr>
@@ -372,11 +372,11 @@ const InstructorAssignment: React.FC = () => {
       {/* Add Modal */}
       {modal === 'add' && (
         <GlassModal>
-          <ModalHeader title="Add New Assignment" />
+          <ModalHeader title="Ajouter un devoir" />
           <form onSubmit={handleAdd}>
             <div style={{ padding: 24 }}><AssignmentFormFields form={form} courses={courses} onChange={updateForm} /></div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Annuler</button>
               <button type="submit" className="lx-btn lx-btn-gold" disabled={submitting || !form.title.trim() || !form.courseId}>
                 {submitting ? <div style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid #fff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite', display: 'inline-block' }} /> : 'Create'}
               </button>
@@ -388,7 +388,7 @@ const InstructorAssignment: React.FC = () => {
       {/* View Modal */}
       {modal === 'view' && selected && (
         <GlassModal>
-          <ModalHeader title="Assignment Details" />
+          <ModalHeader title="Détails du devoir" />
           <div style={{ padding: 24 }}>
             {[
               { label: 'Title', value: selected.title },
@@ -409,7 +409,7 @@ const InstructorAssignment: React.FC = () => {
             </div>
           </div>
           <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-            <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Close</button>
+            <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Fermer</button>
             <button type="button" className="lx-btn lx-btn-gold" onClick={() => openEdit(selected)}><i className="isax isax-edit-2" style={{ marginRight: 4 }} /> Edit</button>
           </div>
         </GlassModal>
@@ -418,11 +418,11 @@ const InstructorAssignment: React.FC = () => {
       {/* Edit Modal */}
       {modal === 'edit' && selected && (
         <GlassModal>
-          <ModalHeader title="Edit Assignment" />
+          <ModalHeader title="Modifier le devoir" />
           <form onSubmit={handleEdit}>
             <div style={{ padding: 24 }}><AssignmentFormFields form={form} courses={courses} onChange={updateForm} /></div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Annuler</button>
               <button type="submit" className="lx-btn lx-btn-gold" disabled={submitting || !form.title.trim()}>
                 {submitting ? <div style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid #fff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite', display: 'inline-block' }} /> : 'Save Changes'}
               </button>
@@ -501,7 +501,7 @@ const InstructorAssignment: React.FC = () => {
                               type="text"
                               value={gradeFeedback}
                               onChange={e => setGradeFeedback(e.target.value)}
-                              placeholder="Great work! / Needs improvement…"
+                              placeholder="Excellent travail ! / À améliorer…"
                               style={{ width: '100%', padding: '7px 10px', borderRadius: 6, border: '1px solid var(--lx-border)', fontSize: 13, outline: 'none' }}
                             />
                           </div>
@@ -510,7 +510,7 @@ const InstructorAssignment: React.FC = () => {
                           <button type="button" className="lx-btn lx-btn-sm lx-btn-primary" disabled={grading || gradeValue === ''} onClick={() => submitGrade(sub.id)}>
                             {grading ? 'Saving…' : 'Save Grade'}
                           </button>
-                          <button type="button" className="lx-btn lx-btn-sm lx-btn-outline" onClick={cancelGrading}>Cancel</button>
+                          <button type="button" className="lx-btn lx-btn-sm lx-btn-outline" onClick={cancelGrading}>Annuler</button>
                         </div>
                       </div>
                     )}
@@ -520,7 +520,7 @@ const InstructorAssignment: React.FC = () => {
             )}
           </div>
           <div style={{ padding: '14px 24px', borderTop: '1px solid rgba(107,29,42,0.08)', display: 'flex', justifyContent: 'flex-end' }}>
-            <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Close</button>
+            <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Fermer</button>
           </div>
         </GlassModal>
       )}
@@ -536,7 +536,7 @@ const InstructorAssignment: React.FC = () => {
             <p style={{ fontWeight: 500, color: 'var(--lx-text)', marginBottom: 4 }}>"{selected.title}"</p>
             <p style={{ color: 'var(--lx-text-muted)', fontSize: 14, marginBottom: 24 }}>This cannot be undone.</p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal} disabled={deleteSubmitting}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal} disabled={deleteSubmitting}>Annuler</button>
               <button type="button" className="lx-btn" style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1.5px solid rgba(139, 35, 53, 0.15)' }} onClick={handleDelete} disabled={deleteSubmitting}>
                 {deleteSubmitting ? <div style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid #8B2335', borderTopColor: 'transparent', animation: 'spin 1s linear infinite', display: 'inline-block' }} /> : 'Yes, Delete'}
               </button>

@@ -435,7 +435,7 @@ const StudentCertificates = () => {
                     <th>Certificate Name</th>
                     <th>Date</th>
                     <th>Certificate #</th>
-                    <th>Instructor</th>
+                    <th>Formateur</th>
                     <th style={{ width: 90 }} />
                   </tr>
                 </thead>
@@ -475,12 +475,12 @@ const StudentCertificates = () => {
                       <td>
                         <div className="d-flex align-items-center gap-2">
                           <button className="lx-btn lx-btn-outline lx-btn-sm"
-                            title="Preview certificate"
+                            title="Aperçu du certificat"
                             onClick={() => setSelected(cert)}>
                             <i className="isax isax-eye" />
                           </button>
                           <button className="lx-btn lx-btn-outline lx-btn-sm"
-                            title="Download PDF"
+                            title="Télécharger le PDF"
                             onClick={() => handleDownload(cert)}
                             disabled={downloadingId === cert.id}>
                             {downloadingId === cert.id

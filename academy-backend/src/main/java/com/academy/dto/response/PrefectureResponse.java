@@ -22,6 +22,8 @@ public class PrefectureResponse {
     private String code;
     private String region;
     private boolean hasGuide;
+    private boolean isActive;
+    private Integer orderIndex;
     private List<RequiredDocumentResponse> requiredDocuments;
 
     /** Lightweight — for dropdown lists (no documents). */
@@ -33,6 +35,8 @@ public class PrefectureResponse {
                 .code(p.getCode())
                 .region(p.getRegion())
                 .hasGuide(p.getGuidePdfPath() != null && !p.getGuidePdfPath().isBlank())
+                .isActive(Boolean.TRUE.equals(p.getIsActive()))
+                .orderIndex(p.getOrderIndex())
                 .build();
     }
 

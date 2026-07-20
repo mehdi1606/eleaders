@@ -849,7 +849,7 @@ const CourseWatch: React.FC = () => {
                     )}
                     {course?.requirements && (
                       <div style={panelStyle}>
-                        <h6 style={panelTitle}>Requirements</h6>
+                        <h6 style={panelTitle}>Prérequis</h6>
                         <ul style={{ listStyle:'none', padding:0, margin:0, display:'flex', flexDirection:'column', gap:8 }}>
                           {course.requirements.split('\n').filter(Boolean).map((item, i) => (
                             <li key={i} style={{ display:'flex', alignItems:'flex-start', gap:8, color:'#4b5563', fontSize:13 }}>
@@ -1052,9 +1052,9 @@ const CourseWatch: React.FC = () => {
               {quizPhase === 'error' && (
                 <div style={{ textAlign:'center', padding:'48px 0' }}>
                   <i className="fa-solid fa-circle-xmark" style={{ fontSize:54, color:BURG_D, display:'block', marginBottom:16 }} />
-                  <h5 style={{ color:BURG_D, marginBottom:8 }}>Unable to Load Quiz</h5>
+                  <h5 style={{ color:BURG_D, marginBottom:8 }}>Impossible de charger le quiz</h5>
                   <p style={{ color:'#9A8080', marginBottom:28, fontSize:14 }}>{quizErr}</p>
-                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>Close</button>
+                  <button onClick={closeQuiz} style={{ padding:'10px 28px', borderRadius:10, border:`1.5px solid rgba(24,24,24,0.2)`, background:'transparent', color:BURG, fontWeight:700, cursor:'pointer', fontSize:14 }}>Fermer</button>
                 </div>
               )}
 

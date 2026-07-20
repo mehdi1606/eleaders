@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Header from "../core/common/header/header";
 import BackToTop from "../core/common/backtotop/backToTop";
 import Footer from "./HomePages/home-one/footer";
+import ELeadersChatBot from "../components/ELeadersChatBot";
 
 /* Prefixes for dashboard/instructor/admin pages — they provide their
    own luxury layout (topbar + sidebar) via LuxuryDashboardLayout.
@@ -14,6 +15,7 @@ const DASHBOARD_PREFIXES = [
   '/admin/',
   '/course/add-course',
   '/course/course-watch',
+  '/conference/',          // live conference room owns its full viewport
 ];
 
 const Feature = () => {
@@ -54,6 +56,7 @@ const Feature = () => {
         </div>
         <div className="sidebar-overlay" />
       </div>
+      <ELeadersChatBot />
     </>
   );
 };

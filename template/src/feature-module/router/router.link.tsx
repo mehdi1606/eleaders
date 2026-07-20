@@ -8,7 +8,6 @@ import RoleGuard from "../common/RoleGuard";
 const HomeOne                       = lazy(() => import("../HomePages/home-one/homeone"));
 const CourseGrid                    = lazy(() => import("../Courses/courses-grid/courseGrid"));
 const CourseList                    = lazy(() => import("../Courses/course-list/courseList"));
-const MasterclassPage               = lazy(() => import("../Courses/masterclass/masterclassPage"));
 const CourseCategory                = lazy(() => import("../Courses/course-category/courseCategory"));
 const CourseCategoryTwo             = lazy(() => import("../Courses/course-category-two/courseCategoryTwo"));
 const CourseCategoryThree           = lazy(() => import("../Courses/course-category-three/courseCategoryThree"));
@@ -59,8 +58,6 @@ const StudentReviews                = lazy(() => import("../student/student-revi
 const StudentQuiz                   = lazy(() => import("../student/student-quiz/studentQuiz"));
 const StudentQuizQuestion           = lazy(() => import("../student/student-quiz-question/studentQuizQuestion"));
 const StudentAssignment             = lazy(() => import("../student/student-assignment/studentAssignment"));
-const StudentSubscription           = lazy(() => import("../student/student-subscription/studentSubscription"));
-const StudentOrder                  = lazy(() => import("../student/student-order-history/studentOrder"));
 const StudentRefferal               = lazy(() => import("../student/student-refferal/studentRefferal"));
 const StudentMessage                = lazy(() => import("../student/student-message/studentMessage"));
 const StudentTickets                = lazy(() => import("../student/student-tickets/studentTickets"));
@@ -80,9 +77,9 @@ const AdminTransactions             = lazy(() => import("../admin/transactions/a
 const AdminTickets                  = lazy(() => import("../admin/tickets/adminTickets"));
 const AdminSettings                 = lazy(() => import("../admin/settings/adminSettings"));
 const AdminAnalytics                = lazy(() => import("../admin/analytics/adminAnalytics"));
-const AdminSubscriptions            = lazy(() => import("../admin/subscriptions/adminSubscriptions"));
 const AdminReports                  = lazy(() => import("../admin/reports/adminReports"));
 const AdminCoupons                  = lazy(() => import("../admin/coupons/adminCoupons"));
+const AdminPrefectures              = lazy(() => import("../admin/prefectures/adminPrefectures"));
 
 const BlogGrid                      = lazy(() => import("../blog/blog-layouts/blogGrid"));
 const BlogGrid2                     = lazy(() => import("../blog/blog-layouts/blogGrid2"));
@@ -95,6 +92,11 @@ const BlogDetailsLeftSidebar        = lazy(() => import("../blog/blog-details/bl
 const BlogDetailsRightSidebar       = lazy(() => import("../blog/blog-details/blogDetailsRightSidebar"));
 const CommunityPage                 = lazy(() => import("../community/CommunityPage"));
 const CommunityPostDetail           = lazy(() => import("../community/CommunityPostDetail"));
+const ConferencesList               = lazy(() => import("../conferences/ConferencesList"));
+const ConferenceRoom                = lazy(() => import("../conferences/ConferenceRoom"));
+const ConferenceManageList          = lazy(() => import("../conferences/manage/ConferenceManageList"));
+const ConferenceForm                = lazy(() => import("../conferences/manage/ConferenceForm"));
+const ConferenceDetails             = lazy(() => import("../conferences/manage/ConferenceDetails"));
 const InstructorGrid                = lazy(() => import("../Pages/instructor/instructor-grid/instructorGrid"));
 const InstructorList                = lazy(() => import("../Pages/instructor/instructor-list/instructorList"));
 const InstructorDetails             = lazy(() => import("../Pages/instructor/instructor-details/instructor-details"));
@@ -103,7 +105,6 @@ const ContactUs                     = lazy(() => import("../Pages/contact-us/con
 const Notification                  = lazy(() => import("../Pages/notification/notification"));
 const BecomeInstructor              = lazy(() => import("../Pages/become-instructor/becomeInstructor"));
 const Testimonials                  = lazy(() => import("../Pages/testimonials/testimonials"));
-const PricePlanning                 = lazy(() => import("../Pages/price-planning/pricePlanning"));
 const PaymentCallback               = lazy(() => import("../Pages/payment-callback/paymentCallback"));
 const Faq                           = lazy(() => import("../Pages/faq/faq"));
 const TermsCondition                = lazy(() => import("../Pages/terms-condition/termsCondition"));
@@ -117,7 +118,9 @@ const SetPassword                   = lazy(() => import("../auth/set-password/se
 const Otp                           = lazy(() => import("../auth/otp/otp"));
 const ConfirmCode                   = lazy(() => import("../auth/confirm-code/confirmCode"));
 const OnboardingDocuments           = lazy(() => import("../student/onboarding-documents/onboardingDocuments"));
+const StudentDocumentsUpload        = lazy(() => import("../student/student-documents/studentDocumentsUpload"));
 const CoordinatorStudents           = lazy(() => import("../coordinator/coordinatorStudents"));
+const ChefPendingCourses            = lazy(() => import("../chef/chefPendingCourses"));
 const LockScreen                    = lazy(() => import("../auth/lock-screen/lockScreen"));
 const Error404                      = lazy(() => import("../auth/error/error-404/error400"));
 const Error500                      = lazy(() => import("../auth/error/error-500/error500"));
@@ -140,11 +143,6 @@ export const publicRoutes = [
   {
     path: routes.courseList,
     element: <CourseList />,
-    route: Route,
-  },
-  {
-    path: routes.masterclass,
-    element: <MasterclassPage />,
     route: Route,
   },
   {
@@ -189,32 +187,32 @@ export const publicRoutes = [
   },
   {
     path: routes.addNewCourse,
-    element: <AddNewCourse />,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><AddNewCourse /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorDashboard,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorDashboard  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorDashboard  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorProfile,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorProfile  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorProfile  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorCourse,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorCourse  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorCourse  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorAnnouncements,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorAnnouncements  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorAnnouncements  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorAssignment,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorAssignment  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorAssignment  /></RoleGuard>,
     route: Route,
   },
   {
@@ -224,22 +222,22 @@ export const publicRoutes = [
   },
   {
     path: routes.studentsList,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><StudentList /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><StudentList /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorQuiz,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorQuiz  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorQuiz  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorQuizResult,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorQuizResult  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorQuizResult  /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorCertificate,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorCertificate  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorCertificate  /></RoleGuard>,
     route: Route,
   },
   {
@@ -304,7 +302,7 @@ export const publicRoutes = [
   },
   {
     path: routes.instructorQuizAttempts,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorQuizResult /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorQuizResult /></RoleGuard>,
     route: Route,
   },
   {
@@ -428,11 +426,6 @@ export const publicRoutes = [
     route: Route,
   },
   {
-    path: routes.pricingPlan,
-    element: <PricePlanning />,
-    route: Route,
-  },
-  {
     path: routes.paymentCallback,
     element: <PaymentCallback />,
     route: Route,
@@ -483,11 +476,6 @@ export const publicRoutes = [
     route: Route,
   },
   {
-    path: routes.studentOrderHistory,
-    element: <SubscriptionGuard><StudentOrder /></SubscriptionGuard>,
-    route: Route,
-  },
-  {
     path: routes.studentReferral,
     element: <SubscriptionGuard><StudentRefferal /></SubscriptionGuard>,
     route: Route,
@@ -504,17 +492,17 @@ export const publicRoutes = [
   },
   {
     path: `${routes.instructorCourseManage}/:courseId`,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><CourseManage /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><CourseManage /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.studentsDetails,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><StudentsDetails /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><StudentsDetails /></RoleGuard>,
     route: Route,
   },
   {
     path: routes.instructorQA,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorQuizQuestions  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorQuizQuestions  /></RoleGuard>,
     route: Route,
   },
   {
@@ -558,18 +546,13 @@ export const publicRoutes = [
     route: Route,
   },
   {
-    path: routes.studentSubscription,
-    element: <RoleGuard allowedRoles={['STUDENT']}><StudentSubscription /></RoleGuard>,
-    route: Route,
-  },
-  {
     path: '/student/student-assignments',
     element: <SubscriptionGuard><StudentAssignment /></SubscriptionGuard>,
     route: Route,
   },
   {
     path: routes.instructorsettings,
-    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN']}><InstructorProfileSettings  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><InstructorProfileSettings  /></RoleGuard>,
     route: Route,
   },
   // Admin Routes
@@ -595,7 +578,12 @@ export const publicRoutes = [
   },
   {
     path: routes.adminCategories,
-    element: <RoleGuard allowedRoles={['ADMIN']}><AdminCategories  /></RoleGuard>,
+    element: <RoleGuard allowedRoles={['ADMIN', 'CHEF_DE_MATIERE']}><AdminCategories  /></RoleGuard>,
+    route: Route,
+  },
+  {
+    path: routes.chefPendingCourses,
+    element: <RoleGuard allowedRoles={['CHEF_DE_MATIERE', 'ADMIN']}><ChefPendingCourses /></RoleGuard>,
     route: Route,
   },
   {
@@ -619,11 +607,6 @@ export const publicRoutes = [
     route: Route,
   },
   {
-    path: routes.adminSubscriptions,
-    element: <RoleGuard allowedRoles={['ADMIN']}><AdminSubscriptions /></RoleGuard>,
-    route: Route,
-  },
-  {
     path: routes.adminReports,
     element: <RoleGuard allowedRoles={['ADMIN']}><AdminReports /></RoleGuard>,
     route: Route,
@@ -631,6 +614,11 @@ export const publicRoutes = [
   {
     path: routes.adminCoupons,
     element: <RoleGuard allowedRoles={['ADMIN']}><AdminCoupons /></RoleGuard>,
+    route: Route,
+  },
+  {
+    path: routes.adminPrefectures,
+    element: <RoleGuard allowedRoles={['ADMIN']}><AdminPrefectures /></RoleGuard>,
     route: Route,
   },
   {
@@ -647,6 +635,38 @@ export const publicRoutes = [
     // Alias: notifications + shared links use /community/posts/:postId
     path: routes.communityPostDetail,
     element: <CommunityPostDetail />,
+    route: Route,
+  },
+
+  // ── Live Conferences ──────────────────────────────────────────────
+  {
+    path: routes.conferences,
+    element: <ConferencesList />,
+    route: Route,
+  },
+  {
+    path: routes.conferenceRoom,
+    element: <ConferenceRoom />,
+    route: Route,
+  },
+  {
+    path: routes.conferenceManage,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><ConferenceManageList /></RoleGuard>,
+    route: Route,
+  },
+  {
+    path: routes.conferenceCreate,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><ConferenceForm mode="create" /></RoleGuard>,
+    route: Route,
+  },
+  {
+    path: routes.conferenceEdit,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><ConferenceForm mode="edit" /></RoleGuard>,
+    route: Route,
+  },
+  {
+    path: routes.conferenceManageDetails,
+    element: <RoleGuard allowedRoles={['INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE']}><ConferenceDetails /></RoleGuard>,
     route: Route,
   },
 ];
@@ -695,6 +715,11 @@ export const authRoutes = [
   {
     path: routes.onboardingDocuments,
     element: <OnboardingDocuments />,
+    route: Route,
+  },
+  {
+    path: routes.studentDocumentsUpload,
+    element: <StudentDocumentsUpload />,
     route: Route,
   },
   {

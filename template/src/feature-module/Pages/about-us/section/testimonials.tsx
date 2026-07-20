@@ -92,7 +92,7 @@ const Testimonials = () => {
                 <h6 className="mb-1">
                   <Link to={route.instructorDetails}>Adrian Dennis</Link>
                 </h6>
-                <p className="fs-14 mb-3">Developer</p>
+                <p className="fs-14 mb-3">Développeur</p>
                 <p className="mb-3 text-truncate line-clamb-2">
                   I’ve learned so much from my mentor’s personal experience.
                 </p>

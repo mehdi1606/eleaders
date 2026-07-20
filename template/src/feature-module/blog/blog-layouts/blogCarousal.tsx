@@ -58,7 +58,7 @@ const BlogCarousal = () => {
           </Link>
         </div>
         <div className="blog-item">
-          <span className="badge bg-success mb-2">Education</span>
+          <span className="badge bg-success mb-2">Éducation</span>
           <h5 className="mb-2">
             <Link to={all_routes.blogDetails}>
               Learn Web App Development from Experts in 2024
@@ -156,7 +156,7 @@ const BlogCarousal = () => {
           </Link>
         </div>
         <div className="blog-item">
-          <span className="badge bg-success mb-2">Technical</span>
+          <span className="badge bg-success mb-2">Technique</span>
           <h5 className="mb-2">
             <Link to={all_routes.blogDetails}>
               Learn Mobile Applications Development from Experts
@@ -254,7 +254,7 @@ const BlogCarousal = () => {
           </Link>
         </div>
         <div className="blog-item">
-          <span className="badge bg-success mb-2">Education</span>
+          <span className="badge bg-success mb-2">Éducation</span>
           <h5 className="mb-2">
             <Link to={all_routes.blogDetails}>
               The Complete JavaScript Course for Beginners

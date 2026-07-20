@@ -4,7 +4,10 @@ import com.academy.dto.request.DocumentReviewRequest;
 import com.academy.dto.response.PageResponse;
 import com.academy.dto.response.StudentDetailResponse;
 import com.academy.dto.response.StudentDocumentResponse;
+import com.academy.dto.response.StudentQuizAttemptSummary;
 import com.academy.dto.response.StudentSummaryResponse;
+import com.academy.entity.Quiz;
+import com.academy.entity.QuizAttempt;
 import com.academy.entity.StudentDocument;
 import com.academy.entity.User;
 import com.academy.entity.enums.AccountStatus;
@@ -13,6 +16,8 @@ import com.academy.entity.enums.UserRole;
 import com.academy.exception.BadRequestException;
 import com.academy.exception.ResourceNotFoundException;
 import com.academy.exception.UnauthorizedException;
+import com.academy.repository.QuizAttemptRepository;
+import com.academy.repository.QuizRepository;
 import com.academy.repository.StudentDocumentRepository;
 import com.academy.repository.UserRepository;
 import com.academy.security.UserPrincipal;
@@ -30,6 +35,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -40,6 +48,8 @@ public class CoordinatorServiceImpl implements CoordinatorService {
 
     private final UserRepository userRepository;
     private final StudentDocumentRepository documentRepository;
+    private final QuizAttemptRepository quizAttemptRepository;
+    private final QuizRepository quizRepository;
     private final UserService userService;
 
     @Override
@@ -141,6 +151,76 @@ public class CoordinatorServiceImpl implements CoordinatorService {
         return StudentSummaryResponse.fromEntity(student, documentRepository.countByUserId(student.getId()));
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<StudentQuizAttemptSummary> getStudentQuizAttempts(UUID studentId) {
+        User me = getCurrentUser();
+        User student = userRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found"));
+        requireCanManage(me, student);
+
+        List<QuizAttempt> all = quizAttemptRepository.findByStudentOrderByCreatedAtDesc(student);
+
+        Map<UUID, List<QuizAttempt>> byQuiz = all.stream()
+                .collect(Collectors.groupingBy(a -> a.getQuiz().getId()));
+
+        return byQuiz.values().stream()
+                .map(attempts -> {
+                    Quiz quiz = attempts.get(0).getQuiz();
+                    int maxAttempts = quiz.getMaxAttempts() != null ? quiz.getMaxAttempts() : 3;
+                    boolean allowRetake = Boolean.TRUE.equals(quiz.getAllowRetake());
+                    int count = attempts.size();
+                    boolean passed = attempts.stream().anyMatch(a -> Boolean.TRUE.equals(a.getPassed()));
+                    Double best = attempts.stream()
+                            .filter(a -> a.getPercentage() != null)
+                            .mapToDouble(QuizAttempt::getPercentage)
+                            .max()
+                            .orElse(0.0);
+                    boolean maxed = (!allowRetake && count > 0) || (allowRetake && count >= maxAttempts);
+                    String courseTitle = quiz.getCourse() != null ? quiz.getCourse().getTitle() : null;
+
+                    return StudentQuizAttemptSummary.builder()
+                            .quizId(quiz.getId())
+                            .quizTitle(quiz.getTitle())
+                            .courseTitle(courseTitle)
+                            .attemptCount(count)
+                            .maxAttempts(maxAttempts)
+                            .allowRetake(allowRetake)
+                            .passed(passed)
+                            .bestPercentage(best)
+                            .maxed(maxed)
+                            .build();
+                })
+                .sorted(Comparator.comparing(StudentQuizAttemptSummary::getQuizTitle))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public void grantQuizAttempt(UUID studentId, UUID quizId) {
+        User me = getCurrentUser();
+        User student = userRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found"));
+        requireCanManage(me, student);
+
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new ResourceNotFoundException("Quiz not found"));
+
+        long count = quizAttemptRepository.countByQuizAndStudent(quiz, student);
+        if (count == 0) return; // nothing to grant
+
+        boolean allowRetake = Boolean.TRUE.equals(quiz.getAllowRetake());
+        int maxAttempts = quiz.getMaxAttempts() != null ? quiz.getMaxAttempts() : 3;
+        if (allowRetake && count < maxAttempts) return; // not maxed yet
+
+        QuizAttempt oldest = quizAttemptRepository
+                .findFirstByQuizAndStudentOrderByCreatedAtAsc(quiz, student)
+                .orElseThrow(() -> new ResourceNotFoundException("No attempts found"));
+
+        quizAttemptRepository.delete(oldest);
+        log.info("Coordinator {} granted attempt to student {} on quiz {}", me.getId(), studentId, quizId);
+    }
+
     // ── helpers ─────────────────────────────────────────────────────────────
 
     private User loadManageableStudent(User me, UUID studentId) {
@@ -154,16 +234,20 @@ public class CoordinatorServiceImpl implements CoordinatorService {
     }
 
     private boolean isGlobal(User me) {
-        return (me.getRole() == UserRole.ADMIN || me.getRole() == UserRole.CHEF_DE_PROJET)
-                && me.getPrefecture() == null;
+        // admin/chef_de_projet are always global; any role without a prefecture gets global view too
+        return me.getRole() == UserRole.ADMIN
+                || me.getRole() == UserRole.CHEF_DE_PROJET
+                || me.getPrefecture() == null;
     }
 
     private void requireCanManage(User me, User student) {
         if (me.getRole() == UserRole.ADMIN || me.getRole() == UserRole.CHEF_DE_PROJET) {
             return;
         }
+        if (me.getPrefecture() == null) {
+            return; // no prefecture assigned → global access
+        }
         if (me.getRole() == UserRole.COORDINATEUR
-                && me.getPrefecture() != null
                 && student.getPrefecture() != null
                 && me.getPrefecture().getId().equals(student.getPrefecture().getId())) {
             return;

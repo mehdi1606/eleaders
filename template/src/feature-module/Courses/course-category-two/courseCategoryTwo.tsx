@@ -38,7 +38,7 @@ const CourseCategoryTwo = () => {
                     <input
                       className="form-control"
                       type="text"
-                      placeholder="Search School, Online educational centres, etc"
+                      placeholder="Rechercher une école, un centre de formation, etc."
                     />
                     <button type="submit" className="btn btn-primary">
                       Search

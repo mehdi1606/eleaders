@@ -192,8 +192,8 @@ const VerifyEmailPage: React.FC = () => {
       {/* Logo */}
       <div className="sl-vem__logo-wrap">
         <img
-          src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-          alt="E-leaders"
+          src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs.webp`}
+          alt="E-Leaders"
           className="sl-vem__logo-img"
         />
         <span className="sl-vem__logo-text">E-leaders</span>

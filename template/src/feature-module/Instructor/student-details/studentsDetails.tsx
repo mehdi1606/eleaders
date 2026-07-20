@@ -224,7 +224,7 @@ const StudentsDetails = () => {
                         <i className="fa-regular fa-envelope" />
                       </span>
                       <div>
-                        <h6 className="mb-0">Email</h6>
+                        <h6 className="mb-0">E-mail</h6>
                         <p className="fs-14 mb-0">{student.email}</p>
                       </div>
                     </div>

@@ -90,7 +90,7 @@ const AdminReports: React.FC = () => {
                     <th className="ps-4 py-3">Reporter</th>
                     <th>Target</th>
                     <th>Reason</th>
-                    <th>Status</th>
+                    <th>Statut</th>
                     <th className="pe-4">Date</th>
                   </tr>
                 </thead>
@@ -138,8 +138,8 @@ const AdminReports: React.FC = () => {
           <div className="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
             <p className="text-muted fs-13 mb-0">Page {page + 1} of {totalPages}</p>
             <div className="d-flex gap-2">
-              <button className="btn btn-outline-secondary btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Previous</button>
-              <button className="btn btn-outline-secondary btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Next</button>
+              <button className="btn btn-outline-secondary btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Précédent</button>
+              <button className="btn btn-outline-secondary btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Suivant</button>
             </div>
           </div>
         )}

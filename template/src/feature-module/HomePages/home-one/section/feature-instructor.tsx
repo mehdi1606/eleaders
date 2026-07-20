@@ -1,63 +1,27 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-const CAKE_PATTERN_SVG = `
-<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340'>
-  <g fill='none' stroke='rgba(222,140,160,0.18)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'>
-    <g transform='translate(28,24)'>
-      <path d='M10,44 L18,62 L42,62 L50,44 Z'/>
-      <path d='M8,44 C8,24 18,12 30,12 C42,12 52,24 52,44 Z'/>
-      <path d='M26,12 Q30,2 34,12'/><circle cx='30' cy='8' r='4'/>
-    </g>
-    <g transform='translate(260,18)'>
-      <rect x='0' y='20' width='60' height='36' rx='3'/>
-      <line x1='0' y1='36' x2='60' y2='36'/>
-      <path d='M10,20 Q20,8 30,20'/><path d='M30,20 Q40,8 50,20'/>
-      <circle cx='20' cy='14' r='3'/><circle cx='40' cy='14' r='3'/>
-    </g>
-    <g transform='translate(14,148)'>
-      <ellipse cx='28' cy='14' rx='28' ry='14'/>
-      <ellipse cx='28' cy='44' rx='28' ry='14'/>
-      <rect x='4' y='14' width='48' height='30' rx='2'/>
-    </g>
-    <g transform='translate(276,140)'>
-      <path d='M6,40 L14,58 L46,58 L54,40 Z'/>
-      <path d='M4,40 C4,22 14,10 30,10 C46,10 56,22 56,40 Z'/>
-      <path d='M22,10 Q30,0 38,10'/><circle cx='30' cy='6' r='4'/>
-    </g>
-    <g transform='translate(20,252)'>
-      <rect x='4'  y='44' width='72' height='22' rx='3'/>
-      <rect x='10' y='24' width='60' height='22' rx='3'/>
-      <rect x='16' y='8'  width='48' height='18' rx='3'/>
-      <path d='M28,8 Q40,-4 52,8'/><circle cx='40' cy='4' r='4'/>
-    </g>
-    <g transform='translate(268,254)'>
-      <line x1='10' y1='0' x2='10' y2='70'/>
-      <path d='M4,0 L4,28 Q10,32 16,28 L16,0'/>
-      <line x1='4'  y1='0' x2='4'  y2='22'/>
-      <line x1='10' y1='0' x2='10' y2='22'/>
-      <line x1='16' y1='0' x2='16' y2='22'/>
-    </g>
-    <g stroke='rgba(222,140,160,0.22)'>
-      <path d='M168,40 L171,48 L179,48 L173,54 L175,62 L168,57 L161,62 L163,54 L157,48 L165,48 Z'/>
-      <path d='M168,188 L170,194 L176,194 L171,198 L173,204 L168,200 L163,204 L165,198 L160,194 L166,194 Z'/>
-      <path d='M90,120 L92,126 L98,126 L93,130 L95,136 L90,132 L85,136 L87,130 L82,126 L88,126 Z'/>
-      <path d='M248,108 L250,114 L256,114 L251,118 L253,124 L248,120 L243,124 L245,118 L240,114 L246,114 Z'/>
-    </g>
+const GEO_PATTERN_SVG = `
+<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'>
+  <g fill='none' stroke='rgba(124,179,66,0.12)' stroke-width='1'>
+    <circle cx='160' cy='160' r='140'/><circle cx='160' cy='160' r='100'/><circle cx='160' cy='160' r='60'/>
+    <line x1='20' y1='160' x2='300' y2='160'/><line x1='160' y1='20' x2='160' y2='300'/>
+    <line x1='60' y1='60' x2='260' y2='260'/><line x1='260' y1='60' x2='60' y2='260'/>
+    <polygon points='160,20 300,140 240,300 80,300 20,140'/>
   </g>
 </svg>`
 
-const PATTERN_URL = `url("data:image/svg+xml,${encodeURIComponent(CAKE_PATTERN_SVG)}")`
+const PATTERN_URL = `url("data:image/svg+xml,${encodeURIComponent(GEO_PATTERN_SVG)}")`
 
 const Featureinstructor = () => {
   const { t } = useTranslation()
-  const avatarSrc = 'assets/img/avatar/avatar1.jpeg'
+  const logoSrc = `${process.env.PUBLIC_URL}/assets/img/Logos/JLM-ALUMNI-WHITE.png`
 
   const STATS = [
-    { icon: 'isax isax-medal-star',    value: '15+',      label: t('home.instructor.yearsExperience', 'Years of\nExperience')  },
-    { icon: 'isax isax-star',          value: '500+',     label: t('home.instructor.recipesCreated',  'Recipes\nCreated')       },
-    { icon: 'isax isax-profile-2user', value: '5 000+',   label: t('home.instructor.studentsTrained', 'Students\nTrained')      },
-    { icon: 'isax isax-instagram',     value: '100K+',    label: t('home.instructor.instagramFollowers','Instagram\nFollowers')  },
+    { icon: 'isax isax-profile-2user', value: '120',   label: 'Jeunes\npar an'           },
+    { icon: 'isax isax-briefcase',     value: '10+',   label: 'Partenaires\nentreprises'  },
+    { icon: 'isax isax-medal-star',    value: '90%+',  label: 'Taux de\nrétention'        },
+    { icon: 'isax isax-buildings',     value: '3',     label: 'Centres à\nCasablanca'     },
   ]
 
   return (
@@ -65,7 +29,7 @@ const Featureinstructor = () => {
       <style>{`
         /* ── Instructor section responsive ─────────────────────── */
         .sl-instr-section {
-          background: #5C1228;
+          background: #181818;
           background-image: ${PATTERN_URL};
           background-repeat: repeat;
           background-size: 340px 340px;
@@ -79,9 +43,9 @@ const Featureinstructor = () => {
           gap: 64px;
           align-items: center;
         }
-        .sl-instr-circle {
-          width: 320px;
-          height: 320px;
+        .sl-instr-logo-wrap {
+          width: 340px;
+          max-width: 100%;
         }
         .sl-instr-stats {
           display: grid;
@@ -105,9 +69,8 @@ const Featureinstructor = () => {
             grid-template-columns: 1fr;
             gap: 40px;
           }
-          .sl-instr-circle {
-            width: 240px;
-            height: 240px;
+          .sl-instr-logo-wrap {
+            width: 260px;
           }
           .sl-instr-stats {
             grid-template-columns: repeat(2, 1fr);
@@ -118,10 +81,7 @@ const Featureinstructor = () => {
         /* ── Mobile (≤ 480px): tighter ─────────────────────────── */
         @media (max-width: 480px) {
           .sl-instr-section { padding: 56px 0 52px; }
-          .sl-instr-circle {
-            width: 200px;
-            height: 200px;
-          }
+          .sl-instr-logo-wrap { width: 220px; }
           .sl-instr-stat-val { font-size: 18px; }
           .sl-instr-name {
             font-size: clamp(32px, 9vw, 52px) !important;
@@ -135,63 +95,72 @@ const Featureinstructor = () => {
           border-right: 4px solid #7CB342 !important;
           border-radius: 12px 0 0 12px !important;
         }
-        [dir="rtl"] .sl-instr-medal {
-          right: auto !important;
-          left: 16px !important;
-        }
       `}</style>
 
       <section className="sl-instr-section">
         {/* Vignette overlay */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'radial-gradient(ellipse at center, rgba(80,14,28,0) 30%, rgba(50,6,18,0.55) 100%)',
+          background: 'radial-gradient(ellipse at center, rgba(18,18,18,0) 30%, rgba(10,14,6,0.65) 100%)',
           pointerEvents: 'none',
         }} />
 
         <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className="sl-instr-grid">
 
-            {/* ── Portrait ─────────────────────────────────────────── */}
+            {/* ── Logo panel ───────────────────────────────────────── */}
             <div
               data-aos="fade-right"
               data-aos-duration="900"
               style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
             >
-              <div style={{ position: 'relative', display: 'inline-block' }}>
-                {/* Outer ring */}
-                <div style={{
-                  position: 'absolute', inset: -10,
+              <div style={{ position: 'relative' }}>
+                {/* Decorative concentric rings behind the card */}
+                <div aria-hidden="true" style={{
+                  position: 'absolute', inset: -40,
                   borderRadius: '50%',
-                  border: '1.5px solid rgba(124,179,66,0.35)',
+                  border: '1px solid rgba(124,179,66,0.12)',
+                  pointerEvents: 'none',
                 }} />
-                {/* Circle */}
+                <div aria-hidden="true" style={{
+                  position: 'absolute', inset: -20,
+                  borderRadius: '50%',
+                  border: '1px solid rgba(124,179,66,0.2)',
+                  pointerEvents: 'none',
+                }} />
+
+                {/* Logo card */}
                 <div
-                  className="sl-instr-circle"
+                  className="sl-instr-logo-wrap"
                   style={{
-                    borderRadius: '50%',
-                    overflow: 'hidden',
-                    border: '5px solid rgba(124,179,66,0.55)',
-                    boxShadow: '0 0 0 12px rgba(92,18,40,0.6), 0 24px 64px rgba(0,0,0,0.5)',
-                    background: '#3a0c1a',
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1.5px solid rgba(124,179,66,0.35)',
+                    borderRadius: 24,
+                    backdropFilter: 'blur(12px)',
+                    boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+                    padding: '40px 32px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 20,
                   }}
                 >
                   <img
-                    src={avatarSrc}
-                    alt={t('home.instructor.avatarAlt', 'Sara Alöwe')}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    src={logoSrc}
+                    alt="JLM Alumni — E-Leaders"
+                    style={{ width: '100%', maxWidth: 240, height: 'auto', display: 'block', objectFit: 'contain' }}
                   />
-                </div>
-                {/* Medal */}
-                <div className="sl-instr-medal" style={{
-                  position: 'absolute', bottom: 16, right: 16,
-                  width: 52, height: 52, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
-                  border: '3px solid #5C1228',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <i className="isax isax-medal-star" style={{ fontSize: 24, color: '#5C1228' }} />
+                  {/* Badge */}
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: 8,
+                    background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 100%)',
+                    borderRadius: 30, padding: '7px 18px',
+                  }}>
+                    <i className="isax isax-medal-star" style={{ fontSize: 15, color: '#181818' }} />
+                    <span style={{ fontSize: 12, fontWeight: 700, color: '#181818', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      Partenaire Stellantis
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -204,7 +173,7 @@ const Featureinstructor = () => {
                 color: '#7CB342', marginBottom: 10,
                 fontWeight: 600, textTransform: 'uppercase',
               }}>
-                {t('home.instructor.meetTheAuthor', 'Meet The Author')}
+                {t('home.instructor.meetTheAuthor', 'Notre Équipe')}
               </p>
 
               <h2
@@ -212,25 +181,29 @@ const Featureinstructor = () => {
                 style={{
                   fontFamily: "'Playfair Display',Georgia,serif",
                   fontSize: 'clamp(36px, 5vw, 58px)',
-                  fontWeight: 800, margin: '0 0 24px', lineHeight: 1.1,
+                  fontWeight: 800, margin: '0 0 8px', lineHeight: 1.1,
                 }}
               >
-                <span style={{ color: '#fff' }}>Sara </span>
-                <span style={{ color: '#7CB342' }}>Alöwe</span>
+                <span style={{ color: '#fff' }}>JLM </span>
+                <span style={{ color: '#7CB342' }}>Alumni</span>
               </h2>
+
+              <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: 13, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 24 }}>
+                Jeunes Leaders Marocains Alumni
+              </p>
 
               <div
                 className="sl-instr-bio"
                 style={{
-                  color: 'rgba(255,235,240,0.88)',
+                  color: 'rgba(245,246,248,0.88)',
                   fontSize: 15, lineHeight: 1.8, marginBottom: 32,
                 }}
               >
                 <p style={{ margin: '0 0 14px' }}>
-                  {t('home.instructor.bio1', 'Sara Alöwe is a formationer and passionate instructor, known for her attention to detail and artistic approach to pastry. After many requests from her students, she compiled her expertise into a three-volume collection featuring 30 innovative cake recipes for modern formation.')}
+                  {t('home.instructor.bio1', "JLM Alumni est l'association des anciens lauréats du mouvement Jeunes Leaders Marocains. Fondée sur la solidarité et l'engagement citoyen, elle œuvre à l'insertion des jeunes à travers des programmes structurés.")}
                 </p>
                 <p style={{ margin: 0 }}>
-                  {t('home.instructor.bio2', 'Cupcake Evolution – 10 Innovative Cake Recipes is the first volume in this series, dedicated to stability, creativity, and excellence in contemporary pastry.')}
+                  {t('home.instructor.bio2', "Le programme E-Leaders — Digital Skills For Future — est notre initiative phare : 120 jeunes par an, 180 h de formation aux compétences digitales, en partenariat avec Stellantis et des entreprises partenaires à Casablanca.")}
                 </p>
               </div>
 

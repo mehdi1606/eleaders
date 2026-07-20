@@ -284,7 +284,7 @@ const CommunityPostDetail: React.FC = () => {
           {/* Challenge header strip */}
           {isChallenge && (
             <div style={{
-              background: 'linear-gradient(90deg, #181818 0%, #7A2240 100%)',
+              background: 'linear-gradient(90deg, #181818 0%, #3a6b1c 100%)',
               padding: '10px 24px',
               display: 'flex', alignItems: 'center', gap: 8,
               borderRadius: '8px 8px 0 0',
@@ -396,7 +396,7 @@ const CommunityPostDetail: React.FC = () => {
               ref={commentInputRef}
               className="form-control mb-3"
               rows={3}
-              placeholder="Share your thoughts…"
+              placeholder="Partagez vos idées…"
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitComment(); } }}
@@ -526,7 +526,7 @@ const CommunityPostDetail: React.FC = () => {
                             type="button"
                             className="btn btn-sm btn-outline-danger py-0 px-2"
                             onClick={removeAchievementFile}
-                            title="Remove file"
+                            title="Retirer le fichier"
                           >
                             <i className="isax isax-close-circle fs-14" />
                           </button>

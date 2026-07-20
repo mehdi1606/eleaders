@@ -14,9 +14,9 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:dev}
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:academy_db}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:eleaders_db}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:0000}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -26,7 +26,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     show-sql: false
     properties:
       hibernate:
@@ -34,12 +34,6 @@ spring:
         format_sql: true
         default_schema: public
     open-in-view: false
-
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
-    locations: classpath:db/migration
-    validate-on-migrate: false
 
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
@@ -111,12 +105,6 @@ app:
     secure-dir: ${SECURE_DOCS_DIR:./secure-documents}
     max-size: 10485760  # 10MB
 
-  subscription:
-    monthly-price: 390.00
-    yearly-price: 3900.00
-    currency: MAD
-    platform-fee-percentage: 20
-
 # MUX Configuration
 mux:
   token-id: ${MUX_TOKEN_ID:}
@@ -124,34 +112,6 @@ mux:
   signing-key-id: ${MUX_SIGNING_KEY_ID:}
   signing-private-key: ${MUX_SIGNING_PRIVATE_KEY:}
   webhook-secret: ${MUX_WEBHOOK_SECRET:}
-
-# PayZone Configuration (legacy – kept for backward-compat)
-payzone:
-  api-url: ${PAYZONE_API_URL:https://api.payzone.ma}
-  merchant-id: ${PAYZONE_MERCHANT_ID:}
-  api-key: ${PAYZONE_API_KEY:}
-  secret-key: ${PAYZONE_SECRET_KEY:}
-  callback-url: ${PAYZONE_CALLBACK_URL:http://localhost:8080/api/v1/payments/webhook}
-  return-url: ${PAYZONE_RETURN_URL:http://localhost:3000/payment/callback}
-
-# ── CMI Chaabi Payment ──────────────────────────────────────────────────────
-# store-key MUST match the key set in CMI back office:
-#   https://test-chaabipayment.cmi.co.ma/chaabipayment/report
-#   Administration → Changer les clés du magasin
-# callbackUrl MUST be reachable from the internet (use ngrok in local dev)
-cmi:
-  client-id:    ${CMI_CLIENT_ID:820010043}
-  store-key:    ${CMI_STORE_KEY:saralowe@CMI2026}
-  gateway-url:  ${CMI_GATEWAY_URL:https://chaabipayment.cmi.co.ma/fim/est3dgate}
-  currency:     "504"                   # ISO 4217 numeric – 504 = MAD
-  # callbackUrl  = CMI server-to-server (must be public; use ngrok locally for real CMI tests)
-  # okUrl/failUrl = CMI POSTs browser here → /cmi/return/{success|failed} redirects to
-  #                 React /payment/callback?txn=…&oid=…&result=… (distinct URLs so the
-  #                 outcome is unambiguous). Works on localhost AND production.
-  callback-url: ${CMI_CALLBACK_URL:http://localhost:8080/api/v1/payments/cmi/callback}
-  ok-url:       ${CMI_OK_URL:http://localhost:8080/api/v1/payments/cmi/return/success}
-  fail-url:     ${CMI_FAIL_URL:http://localhost:8080/api/v1/payments/cmi/return/failed}
-  shop-url:     ${CMI_SHOP_URL:https://www.saralowe.ma}
 
 # Swagger/OpenAPI
 springdoc:
@@ -215,10 +175,3 @@ logging:
 springdoc:
   swagger-ui:
     enabled: false
-
-# CMI URL overrides for production — /cmi/return handles POST→GET for both envs
-cmi:
-  callback-url: ${CMI_CALLBACK_URL:https://www.saralowe.ma/api/v1/payments/cmi/callback}
-  ok-url:       ${CMI_OK_URL:https://www.saralowe.ma/api/v1/payments/cmi/return/success}
-  fail-url:     ${CMI_FAIL_URL:https://www.saralowe.ma/api/v1/payments/cmi/return/failed}
-  shop-url:     ${CMI_SHOP_URL:https://www.saralowe.ma}

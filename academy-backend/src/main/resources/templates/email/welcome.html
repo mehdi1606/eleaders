@@ -1,54 +1,79 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to E-leaders by jlmalumni</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bienvenue sur E-leaders</title>
 </head>
-<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
-    <table role="presentation" style="width: 100%; border-collapse: collapse;">
+<body style="margin:0;padding:0;background:#F5F6F8;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#33373D;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F6F8;padding:40px 0;">
         <tr>
-            <td style="padding: 40px 0;">
-                <table role="presentation" style="width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+            <td align="center">
+                <table role="presentation" width="480" cellpadding="0" cellspacing="0"
+                       style="background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">
+
+                    <!-- Header -->
                     <tr>
-                        <td style="background-color: #8B4513; padding: 30px; text-align: center;">
-                            <h1 style="color: #ffffff; margin: 0; font-size: 28px;">E-leaders by jlmalumni</h1>
+                        <td style="background:#181818;padding:26px 32px;text-align:center;">
+                            <span style="color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:.5px;">E-leaders</span><span style="color:#7CB342;font-size:13px;font-weight:500;">&nbsp;by jlmalumni</span>
                         </td>
                     </tr>
+
+                    <!-- Icon strip -->
                     <tr>
-                        <td style="padding: 40px 30px;">
-                            <h2 style="color: #333333; margin-top: 0;">Welcome to E-leaders by jlmalumni!</h2>
-                            <p style="color: #666666; font-size: 16px; line-height: 1.6;">
-                                Hello <span th:text="${name}">User</span>,
+                        <td style="background:#EAF3E0;padding:20px 32px;text-align:center;">
+                            <div style="display:inline-block;width:52px;height:52px;background:#4E7D2C;border-radius:50%;text-align:center;line-height:52px;font-size:24px;">🎓</div>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding:32px;">
+                            <h1 style="margin:0 0 12px;font-size:20px;font-weight:700;color:#181818;">Bienvenue sur E-leaders !</h1>
+                            <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#33373D;">
+                                Bonjour <strong th:text="${name}">étudiant</strong>,
                             </p>
-                            <p style="color: #666666; font-size: 16px; line-height: 1.6;">
-                                Your email has been verified and your account is now active. We're thrilled to have you join our community of cake design enthusiasts!
+                            <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#6C727F;">
+                                Votre email est confirmé et votre compte est maintenant actif. Nous sommes ravis de vous accueillir sur la plateforme de formation <strong style="color:#181818;">E-leaders by jlmalumni</strong>.
                             </p>
-                            <p style="color: #666666; font-size: 16px; line-height: 1.6;">
-                                Here's what you can do now:
-                            </p>
-                            <ul style="color: #666666; font-size: 16px; line-height: 1.8;">
-                                <li>Browse our course catalog</li>
-                                <li>Subscribe to access beginner courses and community</li>
-                                <li>Purchase premium courses</li>
-                                <li>Connect with other cake designers</li>
-                            </ul>
-                            <table role="presentation" style="width: 100%; margin: 30px 0;">
+
+                            <!-- Feature list -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                                   style="background:#EAF3E0;border-radius:10px;margin:0 0 24px;">
                                 <tr>
-                                    <td style="text-align: center;">
-                                        <a th:href="${loginUrl}" style="display: inline-block; padding: 14px 32px; background-color: #8B4513; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold;">Start Learning</a>
+                                    <td style="padding:20px 24px;">
+                                        <p style="margin:0 0 12px;font-size:12px;font-weight:700;color:#4E7D2C;text-transform:uppercase;letter-spacing:.8px;">Ce qui vous attend</p>
+                                        <table role="presentation" cellpadding="0" cellspacing="0">
+                                            <tr><td style="padding:4px 0;font-size:14px;color:#33373D;">✔&nbsp;&nbsp;Accès aux formations de votre programme</td></tr>
+                                            <tr><td style="padding:4px 0;font-size:14px;color:#33373D;">✔&nbsp;&nbsp;Suivi de progression personnalisé</td></tr>
+                                            <tr><td style="padding:4px 0;font-size:14px;color:#33373D;">✔&nbsp;&nbsp;Quiz et évaluations interactifs</td></tr>
+                                            <tr><td style="padding:4px 0;font-size:14px;color:#33373D;">✔&nbsp;&nbsp;Certificats de réussite</td></tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- CTA -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td align="center" style="padding:4px 0 16px;">
+                                        <a th:href="${loginUrl}"
+                                           style="display:inline-block;padding:14px 40px;background:#4E7D2C;color:#FFFFFF;text-decoration:none;border-radius:8px;font-size:15px;font-weight:700;letter-spacing:.3px;">
+                                            Commencer à apprendre
+                                        </a>
                                     </td>
                                 </tr>
                             </table>
                         </td>
                     </tr>
+
+                    <!-- Footer -->
                     <tr>
-                        <td style="background-color: #f8f8f8; padding: 20px 30px; text-align: center;">
-                            <p style="color: #999999; font-size: 12px; margin: 0;">
-                                © 2024 E-leaders by jlmalumni. All rights reserved.
-                            </p>
+                        <td style="background:#F5F6F8;padding:16px 32px;text-align:center;font-size:12px;color:#6C727F;border-top:1px solid #EBEBEB;">
+                            © E-leaders by jlmalumni — Plateforme de formation
                         </td>
                     </tr>
+
                 </table>
             </td>
         </tr>

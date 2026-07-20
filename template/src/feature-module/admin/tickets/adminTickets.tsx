@@ -243,11 +243,11 @@ const ContactMessagesPanel: React.FC = () => {
             Page {page + 1} of {totalPages} ({totalElements} messages)
           </span>
           <div style={{ display: 'flex', gap: 6 }}>
-            <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Previous</button>
+            <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Précédent</button>
             {Array.from({ length: totalPages }, (_, i) => i).map(i => (
               <button key={i} className={`lx-btn lx-btn-sm ${i === page ? 'lx-btn-gold' : 'lx-btn-outline'}`} onClick={() => setPage(i)}>{i + 1}</button>
             ))}
-            <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Next</button>
+            <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Suivant</button>
           </div>
         </div>
       )}

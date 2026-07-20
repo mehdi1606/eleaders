@@ -188,7 +188,7 @@ const AdminCourses = () => {
                       <td>{getLevelBadge(course.level)}</td>
                       <td>
                         {!course.requiresPurchase ? (
-                          <span className="lx-badge badge-success">Free</span>
+                          <span className="lx-badge badge-success">Gratuit</span>
                         ) : (
                           <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--lx-text)' }}>
                             {formatCurrency(course.price)}
@@ -206,12 +206,12 @@ const AdminCourses = () => {
                           <Link
                             to={`${all_routes.courseDetails}/${course.slug || course.id}`}
                             className="lx-btn lx-btn-outline lx-btn-sm"
-                            title="View Course"
+                            title="Voir le cours"
                           >
                             <i className="isax isax-eye" />
                           </Link>
                           <Popconfirm
-                            title="Delete Course"
+                            title="Supprimer le cours"
                             description="Are you sure you want to delete this course? This action cannot be undone."
                             onConfirm={() => handleDeleteCourse(course.id)}
                             okText="Yes, Delete"
@@ -225,7 +225,7 @@ const AdminCourses = () => {
                                 color: '#8B2335',
                                 border: '1.5px solid rgba(139, 35, 53, 0.15)',
                               }}
-                              title="Delete Course"
+                              title="Supprimer le cours"
                             >
                               <i className="isax isax-trash" />
                             </button>

@@ -1,11 +1,14 @@
 # ╔══════════════════════════════════════════════════════════════════╗
-# ║  SARALÖWE ACADEMY — Docker Compose (Production / Server)        ║
+# ║  E-LEADERS — Docker Compose (Production / Server)               ║
 # ║                                                                  ║
 # ║  Usage:                                                         ║
-# ║    1. Edit .env.docker — set SERVER_IP and any passwords        ║
-# ║    2. docker compose --env-file .env.docker up -d --build       ║
+# ║    1. Copy .env.docker.example → .env.docker                    ║
+# ║    2. Fill in your domain, passwords, and API keys              ║
+# ║    3. docker compose --env-file .env.docker up -d --build       ║
 # ║                                                                  ║
-# ║  Local development is UNCHANGED — use npm / Maven directly.     ║
+# ║  SSL quick-start (Let's Encrypt):                               ║
+# ║    certbot certonly --standalone -d ${DOMAIN}                   ║
+# ║    Then set SSL_ENABLED=true and APP_URL=https://${DOMAIN}      ║
 # ╚══════════════════════════════════════════════════════════════════╝
 
 services:
@@ -50,32 +53,30 @@ services:
       # JWT
       JWT_SECRET:      ${JWT_SECRET}
 
-      # CORS — allow both www and non-www so no-www visitors aren't blocked
-      CORS_ALLOWED_ORIGINS: https://${SERVER_IP},https://saralowe.ma
+      # CORS — allow the app origin (set APP_URL in .env.docker)
+      CORS_ALLOWED_ORIGINS: ${APP_URL}
 
-      # Frontend & file URLs (all traffic goes through Nginx on port 443)
-      FRONTEND_URL:    https://${SERVER_IP}
-      FILE_BASE_URL:   https://${SERVER_IP}
+      # Frontend & file URLs (all traffic goes through Nginx)
+      FRONTEND_URL:    ${APP_URL}
+      FILE_BASE_URL:   ${APP_URL}
       FILE_UPLOAD_DIR: /app/uploads
 
-      # PayZone (legacy)
+      # PayZone (legacy — leave empty if not used)
       PAYZONE_API_URL:      https://api.payzone.ma
       PAYZONE_MERCHANT_ID:  ${PAYZONE_MERCHANT_ID}
       PAYZONE_API_KEY:      ${PAYZONE_API_KEY}
       PAYZONE_SECRET_KEY:   ${PAYZONE_SECRET_KEY}
-      PAYZONE_CALLBACK_URL: https://${SERVER_IP}/api/v1/payments/webhook
-      PAYZONE_RETURN_URL:   https://${SERVER_IP}/payment/callback
+      PAYZONE_CALLBACK_URL: ${APP_URL}/api/v1/payments/webhook
+      PAYZONE_RETURN_URL:   ${APP_URL}/payment/callback
 
       # CMI Chaabi Payment
       CMI_CLIENT_ID:    ${CMI_CLIENT_ID}
       CMI_STORE_KEY:    ${CMI_STORE_KEY}
       CMI_GATEWAY_URL:  ${CMI_GATEWAY_URL}
-      # Server-to-server callback — CMI posts here directly (must be public)
-      CMI_CALLBACK_URL: https://${SERVER_IP}/api/v1/payments/cmi/callback
-      # Browser return — CMI posts browser here, backend converts POST→GET redirect
-      CMI_OK_URL:       https://${SERVER_IP}/api/v1/payments/cmi/return
-      CMI_FAIL_URL:     https://${SERVER_IP}/api/v1/payments/cmi/return
-      CMI_SHOP_URL:     https://${SERVER_IP}
+      CMI_CALLBACK_URL: ${APP_URL}/api/v1/payments/cmi/callback
+      CMI_OK_URL:       ${APP_URL}/api/v1/payments/cmi/return
+      CMI_FAIL_URL:     ${APP_URL}/api/v1/payments/cmi/return
+      CMI_SHOP_URL:     ${APP_URL}
 
       # Mail
       MAIL_HOST:     ${MAIL_HOST}
@@ -84,12 +85,12 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD}
       EMAIL_FROM:    ${EMAIL_FROM}
 
-      # Mux
-      MUX_TOKEN_ID:           ${MUX_TOKEN_ID}
-      MUX_TOKEN_SECRET:       ${MUX_TOKEN_SECRET}
-      MUX_SIGNING_KEY_ID:     ${MUX_SIGNING_KEY_ID}
+      # Mux (video)
+      MUX_TOKEN_ID:            ${MUX_TOKEN_ID}
+      MUX_TOKEN_SECRET:        ${MUX_TOKEN_SECRET}
+      MUX_SIGNING_KEY_ID:      ${MUX_SIGNING_KEY_ID}
       MUX_SIGNING_PRIVATE_KEY: ${MUX_SIGNING_PRIVATE_KEY}
-      MUX_WEBHOOK_SECRET:     ${MUX_WEBHOOK_SECRET}
+      MUX_WEBHOOK_SECRET:      ${MUX_WEBHOOK_SECRET}
 
       # Admin bootstrap
       ADMIN_EMAIL:     ${ADMIN_EMAIL}
@@ -113,20 +114,28 @@ services:
       context: ./template
       dockerfile: Dockerfile
       args:
-        # Baked into the React JS bundle at build time
-        REACT_APP_API_URL:     https://${SERVER_IP}
-        REACT_APP_WS_URL:      wss://${SERVER_IP}/ws
-        REACT_APP_NAME:        Academy
+        # Leave REACT_APP_API_URL empty → app uses relative /api/v1/ URLs
+        # This makes the bundle work with any domain/tunnel without rebuilding.
+        REACT_APP_API_URL:     ""
+        REACT_APP_WS_URL:      ${WS_URL}
+        REACT_APP_NAME:        "E-Leaders"
         REACT_APP_MUX_ENV_KEY: ${REACT_APP_MUX_ENV_KEY}
     container_name: academy-frontend
     restart: unless-stopped
     depends_on:
       - backend
+    environment:
+      # Used by the Nginx entrypoint script at container startup
+      DOMAIN:      ${DOMAIN}
+      SSL_ENABLED: ${SSL_ENABLED}
     ports:
       - "80:80"
       - "443:443"
     volumes:
+      # Mount Let's Encrypt certs (read-only). Only needed when SSL_ENABLED=true.
       - /etc/letsencrypt:/etc/letsencrypt:ro
+      # Certbot webroot for ACME challenge (cert renewal while Nginx runs)
+      - certbot_webroot:/var/www/certbot
     networks:
       - academy-net
 
@@ -135,6 +144,8 @@ volumes:
   postgres_data:
     driver: local
   uploads_data:
+    driver: local
+  certbot_webroot:
     driver: local
 
 # ── Internal Network ────────────────────────────────────────────

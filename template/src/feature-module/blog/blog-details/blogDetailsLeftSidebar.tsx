@@ -18,12 +18,12 @@ const BlogDetailsLeftSidebar = () => {
         {/* Search */}
         <div className="search-widget blog-search blog-widget">
           <div>
-            <h5 className="mb-3 fs-18">Search</h5>
+            <h5 className="mb-3 fs-18">Rechercher</h5>
             <form className="search-form">
               <div className="position-relative">
                 <input
                   type="text"
-                  placeholder="Search..."
+                  placeholder="Rechercher..."
                   className="form-control"
                 />
                 <button type="submit" className="search-btn">
@@ -36,7 +36,7 @@ const BlogDetailsLeftSidebar = () => {
         {/* /Search */}
         {/* Categories */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Categories</h5>
+          <h5 className="fs-18 mb-3">Catégories</h5>
           <div className="categories-list">
             <h6>
               <Link to="#">
@@ -73,7 +73,7 @@ const BlogDetailsLeftSidebar = () => {
         {/* /Categories */}
         {/* Latest Posts */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Recent Blogs</h5>
+          <h5 className="fs-18 mb-3">Articles récents</h5>
           <ul className="recent-blog-list">
             <li>
               <div className="post-thumb">
@@ -158,7 +158,7 @@ const BlogDetailsLeftSidebar = () => {
         {/* /Latest Posts */}
         {/* Tags */}
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Latest Tags</h5>
+          <h5 className="fs-18 mb-3">Étiquettes récentes</h5>
           <div className="card-body">
             <ul className="latest-tags">
               <li>
@@ -338,7 +338,7 @@ const BlogDetailsLeftSidebar = () => {
             </Link>
           </div>
           <div className="ps-md-3 mt-2 mt-md-0">
-            <span className="text-secondary mb-1">Author</span>
+            <span className="text-secondary mb-1">Auteur</span>
             <h5 className="mb-1 fs-18">
               <Link to={all_routes.instructorDetails}>Robert Hollenbeck</Link>
             </h5>
@@ -372,7 +372,7 @@ const BlogDetailsLeftSidebar = () => {
           </div>
         </div>
         <div className="blog-widget">
-          <h5 className="fs-18 mb-3">Latest Tags</h5>
+          <h5 className="fs-18 mb-3">Étiquettes récentes</h5>
           <div className="latest-tags">
             <ul className="tags d-flex flex-wrap">
               <li>
@@ -403,7 +403,7 @@ const BlogDetailsLeftSidebar = () => {
           </div>
         </div>
         <div className="blog-reviews mb-3">
-          <h5 className="mb-3 fs-18">Reviews</h5>
+          <h5 className="mb-3 fs-18">Avis</h5>
           <div className="review-item shadow-none mb-3">
             <div className="review-info">
               <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
@@ -582,24 +582,24 @@ const BlogDetailsLeftSidebar = () => {
           </div>
         </div>
         <div className="comment">
-          <h5 className="fs-18 mb-3">Leave a Comment</h5>
+          <h5 className="fs-18 mb-3">Laisser un commentaire</h5>
           <form>
             <div className="row">
               <div className="col-lg-6">
                 <div className="mb-3">
-                  <label className="form-label mb-1">Name</label>
+                  <label className="form-label mb-1">Nom</label>
                   <input type="text" className="form-control" />
                 </div>
               </div>
               <div className="col-lg-6">
                 <div className="mb-3">
-                  <label className="form-label mb-1">Email</label>
+                  <label className="form-label mb-1">E-mail</label>
                   <input type="email" className="form-control" />
                 </div>
               </div>
               <div className="col-lg-12">
                 <div className="mb-3">
-                  <label className="form-label mb-1">Comment</label>
+                  <label className="form-label mb-1">Commentaire</label>
                   <textarea className="form-control" defaultValue={""} />
                 </div>
               </div>
@@ -614,7 +614,7 @@ const BlogDetailsLeftSidebar = () => {
                 </div>
               </div>
               <div className="col-lg-12">
-                <button className="btn btn-secondary">Submit</button>
+                <button className="btn btn-secondary">Soumettre</button>
               </div>
             </div>
           </form>

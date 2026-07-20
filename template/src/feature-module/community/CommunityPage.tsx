@@ -251,7 +251,7 @@ const CommunityPage: React.FC = () => {
                   {/* Challenge header strip */}
                   {post.postType === 'CHALLENGE' && (
                     <div style={{
-                      background: 'linear-gradient(90deg, #181818 0%, #7A2240 100%)',
+                      background: 'linear-gradient(90deg, #181818 0%, #3a6b1c 100%)',
                       padding: '8px 20px',
                       display: 'flex', alignItems: 'center', gap: 8,
                       borderRadius: '8px 8px 0 0',
@@ -406,7 +406,7 @@ const CommunityPage: React.FC = () => {
                       letterSpacing: '0.06em', textTransform: 'uppercase', cursor: 'pointer',
                       border: formType === ptype ? 'none' : '1.5px solid rgba(24,24,24,0.2)',
                       background: formType === ptype
-                        ? (ptype === 'CHALLENGE' ? 'linear-gradient(135deg,#181818,#7A2240)' : '#4E7D2C')
+                        ? (ptype === 'CHALLENGE' ? 'linear-gradient(135deg,#181818,#3a6b1c)' : '#4E7D2C')
                         : '#fff',
                       color: formType === ptype ? '#fff' : '#4E7D2C',
                       transition: 'all 0.2s',

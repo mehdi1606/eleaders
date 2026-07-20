@@ -24,7 +24,7 @@ const StudentBillingAddress = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <SettingsLinks />
 
@@ -138,7 +138,7 @@ const StudentBillingAddress = () => {
               Are you sure you want to delete this billing address?
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowDelete(false)}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowDelete(false)}>Annuler</button>
               <button
                 type="button"
                 className="lx-btn"

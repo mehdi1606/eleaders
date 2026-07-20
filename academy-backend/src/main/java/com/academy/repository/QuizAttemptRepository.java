@@ -23,4 +23,10 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, UUID> 
 
     /** Returns all attempts a student made on a quiz, newest first */
     List<QuizAttempt> findByQuizAndStudentOrderByCreatedAtDesc(Quiz quiz, User student);
+
+    /** Returns all attempts a student has made across all quizzes, newest first */
+    List<QuizAttempt> findByStudentOrderByCreatedAtDesc(User student);
+
+    /** Returns the oldest attempt a student made on a quiz (used to free a slot) */
+    Optional<QuizAttempt> findFirstByQuizAndStudentOrderByCreatedAtAsc(Quiz quiz, User student);
 }

@@ -1,10 +1,3 @@
-/**
- * WhyChooseUs — E-leaders Academy
- * ─────────────────────────────────────────────────────────────────────────────
- * Static brand statistics section — no API call, no 0+ counters.
- * Five pillars with outline SVG icons, count-up animation on scroll entry,
- * elegant dividers and ornamental flourishes.
- */
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../../../router/all_routes'
@@ -12,431 +5,363 @@ import { useTranslation } from 'react-i18next'
 import { useCountUp } from '../hooks/useCountUp'
 import { useInView } from '../hooks/useInView'
 
-// ─── palette ──────────────────────────────────────────────────────────────────
-const MAROON = '#4E7D2C'
 const GOLD   = '#C9A84C'
-const CREAM  = '#FAF6F0'
+const GREEN  = '#4E7D2C'
+const GREEN2 = '#7CB342'
 
-// ─── SVG icons (outline, single-colour) ──────────────────────────────────────
-const IconGradCap = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 44, height: 44 }}>
-    <polygon points="24,6 46,16 24,26 2,16" />
-    <path d="M10 21v10c0 4.4 6.3 8 14 8s14-3.6 14-8V21" />
-    <line x1="46" y1="16" x2="46" y2="28" />
-    <circle cx="46" cy="30" r="2" fill={GOLD} stroke="none" />
+/* ── Icons ── */
+const IconPeople = () => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
+    <circle cx="20" cy="11" r="5" />
+    <path d="M10 34c0-5.5 4.5-10 10-10s10 4.5 10 10" />
+    <circle cx="8" cy="14" r="3.5" /><path d="M2 32c0-4 3.2-7 6.5-7" />
+    <circle cx="32" cy="14" r="3.5" /><path d="M38 32c0-4-3.2-7-6.5-7" />
+  </svg>
+)
+const IconCode = () => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
+    <rect x="4" y="7" width="32" height="22" rx="3" />
+    <line x1="10" y1="16" x2="18" y2="16" /><line x1="10" y1="20" x2="22" y2="20" /><line x1="10" y1="24" x2="16" y2="24" />
+    <polyline points="22,14 27,18 22,22" />
+    <path d="M14 29l-3 7h18l-3-7" />
+  </svg>
+)
+const IconShield = () => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
+    <path d="M20 4l14 5v12c0 8-6 15-14 17C6 36 6 21 6 21V9z" />
+    <polyline points="13,20 18,26 27,15" />
+  </svg>
+)
+const IconBriefcase = () => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
+    <rect x="4" y="16" width="32" height="20" rx="3" />
+    <path d="M14 16v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4" />
+    <line x1="4" y1="26" x2="36" y2="26" />
+  </svg>
+)
+const IconRocket = () => (
+  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 22, height: 22 }}>
+    <path d="M20 5c0 0 9 4 9 16v2H11v-2C11 9 20 5 20 5z" />
+    <circle cx="20" cy="18" r="2.5" />
+    <path d="M11 23l-4 7 8-2" /><path d="M29 23l4 7-8-2" />
+    <path d="M17 31c0 3 1.5 5 3 6 1.5-1 3-3 3-6" />
   </svg>
 )
 
-const IconWreath = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 44, height: 44 }}>
-    <path d="M8 24c0-8.8 7.2-16 16-16s16 7.2 16 16-7.2 16-16 16S8 32.8 8 24z" />
-    <path d="M4 24c0-2 1-3.5 2.5-4.5M4 24c0 2 1 3.5 2.5 4.5" />
-    <path d="M44 24c0-2-1-3.5-2.5-4.5M44 24c0 2-1 3.5-2.5 4.5" />
-    <path d="M20 34l4 6 4-6" />
-    <circle cx="24" cy="24" r="3" fill={GOLD} stroke="none" />
-  </svg>
-)
-
-const IconStar = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 44, height: 44 }}>
-    <polygon points="24,4 29.5,17.5 44,18.5 33.5,28.5 36.5,43 24,35.5 11.5,43 14.5,28.5 4,18.5 18.5,17.5" />
-  </svg>
-)
-
-const IconGlobe = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 44, height: 44 }}>
-    <circle cx="24" cy="24" r="19" />
-    <ellipse cx="24" cy="24" rx="8" ry="19" />
-    <line x1="5" y1="24" x2="43" y2="24" />
-    <path d="M9 14h30M9 34h30" />
-  </svg>
-)
-
-const IconTrophy = () => (
-  <svg viewBox="0 0 48 48" fill="none" stroke={GOLD} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ width: 44, height: 44 }}>
-    <path d="M16 6h16v16c0 6.6-3.6 12-8 13.5C19.6 34 16 28.6 16 22V6z" />
-    <path d="M16 10H8c0 6.6 3.6 11 8 11" />
-    <path d="M32 10h8c0 6.6-3.6 11-8 11" />
-    <line x1="24" y1="36" x2="24" y2="42" />
-    <line x1="16" y1="42" x2="32" y2="42" />
-  </svg>
-)
-
-// ─── Pillar data ──────────────────────────────────────────────────────────────
-// animated value  = number to count up to; display = what shows after count
-// For text-only stats (e.g. "World Finalist") animated = 0 / displayText handles it
-interface PillarData {
-  icon:     React.ReactNode
-  animated: number          // count-up end value  (0 = skip animation, show displayText)
-  suffix:   string
-  prefix:   string
-  valKey:   string          // i18n key for the bold display string (static fallback)
-  labelKey: string
-  descKey:  string
-  delay:    number
+interface Stat {
+  icon: React.ReactNode
+  value: number
+  prefix: string
+  suffix: string
+  label: string
+  desc: string
+  delay: number
 }
 
-// ─── Animated number pill ─────────────────────────────────────────────────────
-const CountStat: React.FC<{
-  animated: number; suffix: string; prefix: string; valKey: string
-  inView: boolean; delay: number; t: (k: string) => string
-}> = ({ animated, suffix, prefix, valKey, inView, delay: _delay, t }) => {
-  const count = useCountUp(animated, 1800, 0, inView)
-
-  // For non-numeric stats (animated === 0) show the translation string directly
-  if (animated === 0) {
-    return (
-      <div className="sl-why2__value" style={{ color: MAROON }}>
-        {t(valKey)}
-      </div>
-    )
-  }
-
-  return (
-    <div className="sl-why2__value" style={{ color: MAROON }}>
-      {prefix}
-      <span>{count}</span>
-      {suffix}
-    </div>
-  )
-}
-
-// ─── Single pillar card ───────────────────────────────────────────────────────
-const Pillar: React.FC<PillarData & { inView: boolean; t: (k: string) => string }> = (props) => {
-  const { icon, animated, suffix, prefix, valKey, labelKey, descKey, delay, inView, t } = props
+const StatCard: React.FC<Stat & { inView: boolean; index: number }> = ({
+  icon, value, prefix, suffix, label, desc, delay, inView, index,
+}) => {
+  const count = useCountUp(value, 1800, 0, inView)
   return (
     <div
-      className="sl-why2__pillar"
+      className="wcu-card"
       data-aos="fade-up"
       data-aos-delay={delay}
       data-aos-duration="700"
     >
-      {/* Icon */}
-      <div className="sl-why2__icon">{icon}</div>
-
-      {/* Animated / static number */}
-      <CountStat
-        animated={animated}
-        suffix={suffix}
-        prefix={prefix}
-        valKey={valKey}
-        inView={inView}
-        delay={delay}
-        t={t}
-      />
-
-      {/* Label */}
-      <div className="sl-why2__label">{t(labelKey)}</div>
-
-      {/* Gold rule */}
-      <div className="sl-why2__rule" />
-
-      {/* Desc */}
-      <p className="sl-why2__desc">{t(descKey)}</p>
+      <div className="wcu-card__top-bar" />
+      <div className="wcu-card__icon-wrap">
+        {icon}
+      </div>
+      <div className="wcu-card__number">
+        {prefix && <span className="wcu-card__affix">{prefix}</span>}
+        <span className="wcu-card__count">{count}</span>
+        <span className="wcu-card__affix">{suffix}</span>
+      </div>
+      <div className="wcu-card__label">{label}</div>
+      <div className="wcu-card__rule" />
+      <p className="wcu-card__desc">{desc}</p>
     </div>
   )
 }
 
-// ─── Main section ─────────────────────────────────────────────────────────────
 const WhyChooseUs: React.FC = () => {
   const { t } = useTranslation()
   const route = all_routes
   const { ref, inView } = useInView<HTMLDivElement>(0.15)
 
-  const pillars: PillarData[] = [
+  const stats: Stat[] = [
     {
-      icon: <IconGradCap />,
-      animated: 10, suffix: 'K+', prefix: '',
-      valKey: 'whyChooseUs.stat1Val',
-      labelKey: 'whyChooseUs.stat1Label',
-      descKey:  'whyChooseUs.stat1Desc',
+      icon: <IconPeople />,
+      value: 120, prefix: '', suffix: '/an',
+      label: t('whyChooseUs.stat1Label', 'Jeunes formés'),
+      desc: t('whyChooseUs.stat1Desc', '120 jeunes formés par an dans 3 centres partenaires à Casablanca.'),
       delay: 0,
     },
     {
-      icon: <IconWreath />,
-      animated: 15, suffix: '+', prefix: '',
-      valKey: 'whyChooseUs.stat2Val',
-      labelKey: 'whyChooseUs.stat2Label',
-      descKey:  'whyChooseUs.stat2Desc',
+      icon: <IconCode />,
+      value: 180, prefix: '', suffix: 'h',
+      label: t('whyChooseUs.stat2Label', 'De formation'),
+      desc: t('whyChooseUs.stat2Desc', 'Tronc commun 90h + Spécialisation 60h + Bootcamps & ateliers 30h.'),
       delay: 80,
     },
     {
-      icon: <IconStar />,
-      animated: 98, suffix: '%', prefix: '',
-      valKey: 'whyChooseUs.stat3Val',
-      labelKey: 'whyChooseUs.stat3Label',
-      descKey:  'whyChooseUs.stat3Desc',
+      icon: <IconShield />,
+      value: 90, prefix: '', suffix: '%+',
+      label: t('whyChooseUs.stat3Label', 'De rétention'),
+      desc: t('whyChooseUs.stat3Desc', 'Suivi pédagogique, bilans trimestriels et dispositifs anti-décrochage.'),
       delay: 160,
     },
     {
-      icon: <IconGlobe />,
-      animated: 1, suffix: 'ST', prefix: '',
-      valKey: 'whyChooseUs.stat4Val',
-      labelKey: 'whyChooseUs.stat4Label',
-      descKey:  'whyChooseUs.stat4Desc',
+      icon: <IconBriefcase />,
+      value: 50, prefix: '', suffix: '%+',
+      label: t('whyChooseUs.stat4Label', 'Insérés en stage'),
+      desc: t('whyChooseUs.stat4Desc', '10 partenariats entreprises, 60 stages & immersions par an.'),
       delay: 240,
     },
     {
-      icon: <IconTrophy />,
-      animated: 0, suffix: '', prefix: '',   // text-only
-      valKey: 'whyChooseUs.stat5Val',
-      labelKey: 'whyChooseUs.stat5Label',
-      descKey:  'whyChooseUs.stat5Desc',
+      icon: <IconRocket />,
+      value: 5, prefix: '', suffix: '/an',
+      label: t('whyChooseUs.stat5Label', 'Bootcamps'),
+      desc: t('whyChooseUs.stat5Desc', 'Mini-projets, employabilité et sécurité au travail en contexte réel.'),
       delay: 320,
     },
   ]
 
   return (
     <>
-      {/* ── Scoped CSS ── */}
       <style>{`
-        .sl-why2 {
-          background: ${CREAM};
-          padding: 80px 0 72px;
+        /* ── Section wrapper ── */
+        .wcu-section {
+          background: #0C1A0E;
+          padding: 96px 0 80px;
           position: relative;
           overflow: hidden;
         }
-        /* Subtle top & bottom border lines */
-        .sl-why2::before,
-        .sl-why2::after {
+
+        /* Background grid pattern */
+        .wcu-section::before {
           content: '';
           position: absolute;
-          left: 10%; right: 10%;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, ${GOLD}55, transparent);
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(124,179,66,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(124,179,66,0.04) 1px, transparent 1px);
+          background-size: 60px 60px;
+          pointer-events: none;
         }
-        .sl-why2::before { top: 0; }
-        .sl-why2::after  { bottom: 0; }
 
-        /* Section header */
-        .sl-why2__header {
-          text-align: center;
-          margin-bottom: 56px;
+        /* Glow orbs */
+        .wcu-section::after {
+          content: '';
+          position: absolute;
+          top: -120px; left: -120px;
+          width: 480px; height: 480px;
+          background: radial-gradient(circle, rgba(78,125,44,0.18) 0%, transparent 70%);
+          pointer-events: none;
         }
-        .sl-why2__script {
+        .wcu-glow-right {
+          position: absolute;
+          bottom: -100px; right: -100px;
+          width: 400px; height: 400px;
+          background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        /* ── Header ── */
+        .wcu-header {
+          text-align: center;
+          margin-bottom: 64px;
+          position: relative;
+          z-index: 1;
+        }
+        .wcu-eyebrow {
           display: inline-flex;
           align-items: center;
-          gap: 14px;
-          font-family: 'Playfair Display', Georgia, serif;
-          font-style: italic;
-          font-size: 1.15rem;
-          color: ${GOLD};
-          margin-bottom: 10px;
-        }
-        .sl-why2__script::before,
-        .sl-why2__script::after {
-          content: '';
-          display: block;
-          width: 48px;
-          height: 1px;
-          background: ${GOLD};
-          opacity: .6;
-        }
-        .sl-why2__title {
-          font-family: 'Playfair Display', Georgia, serif;
-          font-size: clamp(2rem, 4vw, 2.9rem);
+          gap: 12px;
+          font-size: 0.72rem;
           font-weight: 700;
-          color: ${MAROON};
-          margin: 0 0 6px;
-          line-height: 1.15;
-        }
-        .sl-why2__ornament {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 10px;
-          margin: 10px 0 14px;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
           color: ${GOLD};
-          font-size: 1.1rem;
-          opacity: .7;
+          margin-bottom: 18px;
         }
-        .sl-why2__ornament::before,
-        .sl-why2__ornament::after {
+        .wcu-eyebrow::before,
+        .wcu-eyebrow::after {
           content: '';
           display: block;
           width: 40px;
           height: 1px;
           background: ${GOLD};
-          opacity: .4;
+          opacity: 0.5;
         }
-        .sl-why2__sub {
-          color: #7a6a60;
-          font-size: .97rem;
-          max-width: 560px;
-          margin: 0 auto;
-          line-height: 1.65;
-        }
-
-        /* Grid */
-        .sl-why2__grid {
-          display: flex;
-          gap: 0;
-          flex-wrap: wrap;
-        }
-
-        /* Pillar */
-        .sl-why2__pillar {
-          flex: 1 1 0;
-          min-width: 150px;
-          text-align: center;
-          padding: 24px 20px 28px;
-          position: relative;
-          transition: background .25s;
-        }
-        .sl-why2__pillar:hover {
-          background: rgba(201,168,76,.06);
-          border-radius: 8px;
-        }
-        /* Vertical separator between pillars */
-        .sl-why2__pillar + .sl-why2__pillar::before {
-          content: '';
-          position: absolute;
-          left: 0; top: 10%; bottom: 10%;
-          width: 1px;
-          background: linear-gradient(180deg, transparent, ${GOLD}44, transparent);
-        }
-
-        .sl-why2__icon {
-          display: flex;
-          justify-content: center;
-          margin-bottom: 18px;
-          opacity: .85;
-        }
-
-        .sl-why2__value {
+        .wcu-title {
           font-family: 'Playfair Display', Georgia, serif;
-          font-size: clamp(1.8rem, 4vw, 2.8rem);
+          font-size: clamp(1.9rem, 3.8vw, 2.8rem);
           font-weight: 700;
-          line-height: 1;
-          color: ${MAROON};
-          margin-bottom: 10px;
-          letter-spacing: -0.01em;
+          color: #F5F6F8;
+          margin: 0 0 16px;
+          line-height: 1.18;
+        }
+        .wcu-title span {
+          background: linear-gradient(90deg, ${GREEN2}, ${GOLD});
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        .wcu-subtitle {
+          color: rgba(245,246,248,0.50);
+          font-size: 0.95rem;
+          max-width: 520px;
+          margin: 0 auto;
+          line-height: 1.7;
         }
 
-        .sl-why2__label {
-          font-size: .68rem;
-          font-weight: 700;
-          letter-spacing: .18em;
-          text-transform: uppercase;
-          color: ${MAROON};
-          margin-bottom: 10px;
-          line-height: 1.4;
+        /* ── Cards grid ── */
+        .wcu-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+          position: relative;
+          z-index: 1;
         }
+        @media (max-width: 1100px) { .wcu-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 700px)  { .wcu-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+        @media (max-width: 420px)  { .wcu-grid { grid-template-columns: 1fr; } }
 
-        .sl-why2__rule {
-          width: 28px;
-          height: 2px;
-          background: ${GOLD};
-          margin: 0 auto 12px;
-          border-radius: 2px;
-        }
-
-        .sl-why2__desc {
-          font-size: .84rem;
-          color: #8a7060;
-          line-height: 1.6;
-          margin: 0;
-          max-width: 160px;
-          margin-inline: auto;
-        }
-
-        /* CTA */
-        .sl-why2__cta {
+        /* ── Single card ── */
+        .wcu-card {
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(124,179,66,0.15);
+          border-radius: 16px;
+          padding: 28px 20px 26px;
           text-align: center;
-          margin-top: 52px;
+          position: relative;
+          overflow: hidden;
+          transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+          cursor: default;
+        }
+        .wcu-card:hover {
+          transform: translateY(-6px);
+          border-color: rgba(201,168,76,0.40);
+          background: rgba(255,255,255,0.07);
         }
 
-        /* Responsive: 3 cols on tablet, 1-2 on mobile */
-        @media (max-width: 900px) {
-          .sl-why2__pillar { min-width: 33%; }
-        }
-        @media (max-width: 600px) {
-          .sl-why2__grid { gap: 0; }
-          .sl-why2__pillar { min-width: 50%; }
-          .sl-why2__pillar + .sl-why2__pillar::before { display: none; }
-          .sl-why2__pillar:nth-child(even) { border-left: 1px solid ${GOLD}33; }
-          /* Centre the lone 5th pillar */
-          .sl-why2__pillar:nth-child(5):last-child {
-            min-width: 100%;
-            border-left: none !important;
-            border-top: 1px solid ${GOLD}22;
-          }
-        }
-        @media (max-width: 380px) {
-          .sl-why2 { padding: 56px 0 52px; }
-          .sl-why2__pillar { min-width: 100%; }
-          .sl-why2__pillar:nth-child(even) { border-left: none; border-top: 1px solid ${GOLD}22; }
-          .sl-why2__pillar:nth-child(5):last-child { border-top: 1px solid ${GOLD}22; }
+        /* Gold top bar */
+        .wcu-card__top-bar {
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 3px;
+          background: linear-gradient(90deg, ${GREEN2}, ${GOLD});
+          border-radius: 16px 16px 0 0;
         }
 
-        /* ── RTL overrides ───────────────────────────────────────── */
-        /* Separator between pillars: flip from left to right */
-        [dir="rtl"] .sl-why2__pillar + .sl-why2__pillar::before {
-          left: auto;
-          right: 0;
+        /* Icon */
+        .wcu-card__icon-wrap {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 48px; height: 48px;
+          border-radius: 12px;
+          background: rgba(124,179,66,0.12);
+          border: 1px solid rgba(124,179,66,0.22);
+          color: ${GREEN2};
+          margin-bottom: 20px;
         }
-        /* Mobile 2-col: border separator flip */
-        @media (max-width: 600px) {
-          [dir="rtl"] .sl-why2__pillar:nth-child(even) {
-            border-left: none;
-            border-right: 1px solid ${GOLD}33;
-          }
-          [dir="rtl"] .sl-why2__pillar:nth-child(5):last-child {
-            border-right: none !important;
-          }
+
+        /* Number */
+        .wcu-card__number {
+          display: flex;
+          align-items: baseline;
+          justify-content: center;
+          gap: 2px;
+          margin-bottom: 10px;
+          line-height: 1;
         }
-        @media (max-width: 380px) {
-          [dir="rtl"] .sl-why2__pillar:nth-child(even) {
-            border-right: none;
-          }
+        .wcu-card__count {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(2rem, 4vw, 2.8rem);
+          font-weight: 800;
+          color: #F5F6F8;
+          letter-spacing: -0.02em;
         }
+        .wcu-card__affix {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: ${GOLD};
+        }
+
+        /* Label */
+        .wcu-card__label {
+          font-size: 0.62rem;
+          font-weight: 700;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: ${GREEN2};
+          margin-bottom: 12px;
+        }
+
+        /* Rule */
+        .wcu-card__rule {
+          width: 24px;
+          height: 2px;
+          background: linear-gradient(90deg, ${GREEN2}, ${GOLD});
+          border-radius: 2px;
+          margin: 0 auto 14px;
+        }
+
+        /* Description */
+        .wcu-card__desc {
+          font-size: 0.81rem;
+          color: rgba(245,246,248,0.45);
+          line-height: 1.65;
+          margin: 0;
+        }
+
+        /* ── CTA ── */
+        .wcu-cta {
+          text-align: center;
+          margin-top: 56px;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* ── RTL ── */
+        [dir="rtl"] .wcu-eyebrow::before,
+        [dir="rtl"] .wcu-eyebrow::after { transform: scaleX(-1); }
       `}</style>
 
-      <section className="sl-why2">
-        <div className="container">
+      <section className="wcu-section">
+        <div className="wcu-glow-right" />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
 
-          {/* ── Header ── */}
-          <div
-            className="sl-why2__header"
-            data-aos="fade-up"
-            data-aos-duration="700"
-          >
-            <div className="sl-why2__script">
-              {t('whyChooseUs.ornament', 'By the numbers')}
+          {/* Header */}
+          <div className="wcu-header" data-aos="fade-up" data-aos-duration="700">
+            <div className="wcu-eyebrow">
+              {t('whyChooseUs.ornament', 'Le programme en chiffres')}
             </div>
-            <h2 className="sl-why2__title">
-              {t('whyChooseUs.title', 'Why E-leaders Stands Apart')}
+            <h2 className="wcu-title">
+              {t('whyChooseUs.title', "L'impact")}{' '}
+              <span>Digital Skills For Future</span>
             </h2>
-            {/* Ornamental clover / fleur */}
-            <div className="sl-why2__ornament">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                <circle cx="12" cy="7" r="4"/>
-                <circle cx="17" cy="14" r="4"/>
-                <circle cx="7" cy="14" r="4"/>
-                <circle cx="12" cy="12" r="2" fill={GOLD} stroke="none"/>
-              </svg>
-            </div>
-            <p className="sl-why2__sub">
-              {t('whyChooseUs.description', 'Numbers that reflect a decade of craftsmanship, community, and couture education.')}
+            <p className="wcu-subtitle">
+              {t('whyChooseUs.description', "Des objectifs mesurables et publics pour garantir l'impact du programme sur chaque jeune bénéficiaire.")}
             </p>
           </div>
 
-          {/* ── Pillars grid ── */}
-          <div ref={ref} className="sl-why2__grid">
-            {pillars.map((p) => (
-              <Pillar key={p.labelKey} {...p} inView={inView} t={t} />
+          {/* Cards */}
+          <div ref={ref} className="wcu-grid">
+            {stats.map((s, i) => (
+              <StatCard key={s.label} {...s} inView={inView} index={i} />
             ))}
           </div>
 
-          {/* ── CTA ── */}
-          <div
-            className="sl-why2__cta"
-            data-aos="fade-up"
-            data-aos-delay="200"
-            data-aos-duration="700"
-          >
-            <Link to={route.courseList} className="sl-btn-gold sl-btn-magnetic">
-              {t('whyChooseUs.discoverOurWorld', 'Discover Our World')}{' '}
+          {/* CTA */}
+          <div className="wcu-cta" data-aos="fade-up" data-aos-delay="200" data-aos-duration="700">
+            <Link to={route.register} className="sl-btn-gold sl-btn-magnetic">
+              {t('whyChooseUs.discoverOurWorld', 'Rejoindre la prochaine cohorte')}{' '}
               <i className="isax isax-arrow-right-1" />
             </Link>
           </div>

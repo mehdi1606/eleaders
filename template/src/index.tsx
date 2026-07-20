@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './i18n/i18n'; // ← must be imported before any component
 import "../src/style/css/iconsax.css";
+import "../src/style/css/mobile.css";
 import ALLRoutes from './feature-module/router/router';
 import ErrorBoundary from './components/ErrorBoundary';
 import { BrowserRouter } from 'react-router-dom';

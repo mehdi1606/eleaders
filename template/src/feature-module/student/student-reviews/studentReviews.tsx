@@ -300,14 +300,14 @@ const StudentReviews = () => {
                   rows={4}
                   value={editText}
                   onChange={(e) => setEditText(e.target.value)}
-                  placeholder="Share your experience with this course..."
+                  placeholder="Partagez votre expérience avec ce cours..."
                   maxLength={2000}
                 />
                 <small style={{ fontSize: 12, color: 'var(--lx-text-muted)' }}>{editText.length}/2000</small>
               </div>
             </div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setEditingReview(null)}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setEditingReview(null)}>Annuler</button>
               <button type="button" className="lx-btn lx-btn-gold" onClick={handleSaveEdit} disabled={saving}>
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>

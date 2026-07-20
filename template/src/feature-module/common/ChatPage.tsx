@@ -336,7 +336,7 @@ const ChatPage: React.FC<ChatPageProps> = ({
                   <input
                     type="text"
                     className="form-control form-control-md"
-                    placeholder="Search conversations…"
+                    placeholder="Rechercher des conversations…"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -509,7 +509,7 @@ const ChatPage: React.FC<ChatPageProps> = ({
                       ref={inputRef}
                       className="form-control"
                       rows={1}
-                      placeholder="Type a message… (Enter to send, Shift+Enter for new line)"
+                      placeholder="Écrivez un message… (Entrée pour envoyer, Maj+Entrée pour un saut de ligne)"
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
                       onKeyDown={handleKeyDown}

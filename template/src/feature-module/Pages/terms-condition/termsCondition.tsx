@@ -41,7 +41,7 @@ const sections = [
     content: (
       <>
         <p style={bodyTxt}>
-          Welcome to <strong style={{ color: BURG }}>Sara Cake Artist Academy</strong>.
+          Welcome to <strong style={{ color: BURG }}>E-Leaders by JLM Alumni</strong>.
           By accessing or using our platform, you agree to be bound by these Terms &amp; Conditions.
         </p>
         <p style={{ ...bodyTxt, margin: 0 }}>
@@ -56,9 +56,9 @@ const sections = [
     title: 'Services',
     content: (
       <>
-        <p style={bodyTxt}>Sara Cake Artist Academy provides:</p>
+        <p style={bodyTxt}>E-Leaders by JLM Alumni provides:</p>
         <ul style={listStyle}>
-          {['Online courses (video + written content)', 'Live sessions (optional)', 'Community interaction (comments, sharing work)', 'Educational content related to pastry, formation, and culinary science'].map((item, i) => (
+          {['Online courses (video + written content)', 'Live sessions (optional)', 'Community interaction (comments, sharing work)', 'Educational content related to digital skills, professional insertion, and soft skills'].map((item, i) => (
             <li key={i} style={listItem}><span style={dot} />{item}</li>
           ))}
         </ul>
@@ -159,7 +159,7 @@ const sections = [
     title: 'Intellectual Property',
     content: (
       <>
-        <p style={bodyTxt}>All content on this platform is the exclusive property of Sara Cake Artist:</p>
+        <p style={bodyTxt}>All content on this platform is the exclusive property of E-Leaders / JLM Alumni:</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(140px,1fr))', gap: 10, marginBottom: 20 }}>
           {[
             { icon: 'fa-video',      label: 'Videos' },
@@ -324,7 +324,7 @@ const TermsCondition: React.FC = () => {
             fontWeight: 800, color: '#fff', lineHeight: 1.2,
             marginBottom: 16, textShadow: '0 2px 24px rgba(0,0,0,0.4)',
           }}>
-            Sara Cake Artist Academy
+            E-Leaders by JLM Alumni
           </h1>
 
           <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 15, lineHeight: 1.7, maxWidth: 560, margin: '0 auto 28px' }}>
@@ -448,14 +448,6 @@ const TermsCondition: React.FC = () => {
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to={route.homeone} className="sl-btn-gold sl-btn-magnetic" style={{ padding: '13px 32px' }}>
               Back to Home <i className="isax isax-arrow-right-1" style={{ marginLeft: 6 }} />
-            </Link>
-            <Link to={route.pricingPlan} style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '13px 28px', borderRadius: 50, fontWeight: 700, fontSize: 14,
-              border: '1.5px solid rgba(197,145,62,0.35)', color: GOLD_L,
-              textDecoration: 'none', background: 'rgba(197,145,62,0.06)',
-            }}>
-              <i className="fa-solid fa-crown" /> View Plans
             </Link>
           </div>
         </div>

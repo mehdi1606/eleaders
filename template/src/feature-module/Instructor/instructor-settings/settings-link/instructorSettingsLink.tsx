@@ -17,10 +17,10 @@ const InstructorSettingsLink = () => {
           </Link>
         </li>
         <li>
-          <Link to={route.instructorChangePassword} className={`${location.pathname === '/instructor/instructor-change-password' ? 'active' : ''}`}>Security</Link>
+          <Link to={route.instructorChangePassword} className={`${location.pathname === '/instructor/instructor-change-password' ? 'active' : ''}`}>Sécurité</Link>
         </li>
         <li>
-          <Link to={route.instructorSocialProfiles} className={`${location.pathname === '/instructor/instructor-social-profiles' ? 'active' : ''}`}>Social Profiles</Link>
+          <Link to={route.instructorSocialProfiles} className={`${location.pathname === '/instructor/instructor-social-profiles' ? 'active' : ''}`}>Profils sociaux</Link>
         </li>
         <li>
           <Link to={route.instructorLinkedAccounts} className={`${location.pathname === '/instructor/instructor-linked-accounts' ? 'active' : ''}`}>Linked Accounts</Link>

@@ -17,35 +17,27 @@ const Testimonials = () => {
 
     const testimonials = [
         {
-            text: t('home.testimonials.t1.text', 'E-leaders transformed how I approach formation. The isomalt module alone is worth every penny — I landed my first luxury wedding contract three weeks after completing it.'),
-            name: 'Amelia Fontaine',
-            role: t('home.testimonials.t1.role', 'Pastry Artist · Paris'),
+            text: "Le programme m'a donné les bases que je n'avais jamais eues. Les modules sur la bureautique et le branding m'ont ouvert des portes que je ne pensais pas accessibles. Aujourd'hui j'ai décroché un stage dans une entreprise partenaire.",
+            name: 'Youssef El M.',
+            role: 'Filière Automatisation & IA · Centre Oasis, Casablanca',
             avatar: null,
-            initials: 'AF',
+            initials: 'YE',
             dark: false,
         },
         {
-            text: t('home.testimonials.t2.text', "The video quality and step-by-step guidance are unlike anything I've seen on other platforms. My instructors responded to feedback within hours. Absolutely world-class."),
-            name: 'Yuki Nakashima',
-            role: t('home.testimonials.t2.role', 'formationer · Tokyo'),
+            text: "Ce qui m'a le plus marqué, c'est l'accompagnement humain. On n'était pas juste des numéros — les formateurs connaissaient notre situation, nos difficultés. Le suivi trimestriel m'a aidé à rester motivé jusqu'au bout.",
+            name: 'Fatima Z.',
+            role: 'Filière Vente & Gestion des Stocks · École 2ème Chance, Aïn Chok',
             avatar: null,
-            initials: 'YN',
+            initials: 'FZ',
             dark: true,
         },
         {
-            text: t('home.testimonials.t3.text', "I was a complete beginner. Eighteen months later I'm running a boutique cake studio. E-leaders gave me the confidence, the skills, and the certificate to make it real."),
-            name: 'Isabela Moreno',
-            role: t('home.testimonials.t3.role', 'Studio Owner · Madrid'),
+            text: "La cérémonie de clôture avec Stellantis était un moment fort. Recevoir une certification reconnue par une grande entreprise internationale, ça change la façon dont on se présente sur le marché du travail.",
+            name: 'Karim B.',
+            role: 'Filière Automatisation & IA · École 2ème Chance, Nouaceur',
             avatar: null,
-            initials: 'IM',
-            dark: false,
-        },
-        {
-            text: t('home.testimonials.t4.text', 'The sugar flower programme is extraordinarily detailed. Every petal, every shade, every tool — explained with the patience of a true master. This is couture education.'),
-            name: 'Charlotte Reed',
-            role: t('home.testimonials.t4.role', 'Floral Sugar Artist · London'),
-            avatar: null,
-            initials: 'CR',
+            initials: 'KB',
             dark: false,
         },
     ]
@@ -76,7 +68,7 @@ const Testimonials = () => {
             <div
                 style={{
                     position: 'absolute', inset: 0,
-                    backgroundImage: `url(${process.env.PUBLIC_URL}/assets/img/Mockups/009.jpg)`,
+                    backgroundImage: `url(https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400&q=80&auto=format&fit=crop)`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     opacity: 0.06,
@@ -85,17 +77,13 @@ const Testimonials = () => {
                 }}
             />
 
-            {/* ── Decorative graphic overlay ── */}
-            <img
-                src={`${process.env.PUBLIC_URL}/assets/img/Graphics/Graphics Elements-17.svg`}
-                alt=""
-                aria-hidden="true"
-                style={{
-                    position: 'absolute', bottom: 0, right: '5%',
-                    width: '280px', opacity: 0.06,
-                    pointerEvents: 'none', zIndex: 0,
-                }}
-            />
+            {/* ── Decorative geometric overlay ── */}
+            <div aria-hidden="true" style={{ position: 'absolute', bottom: 0, right: '5%', width: '260px', opacity: 0.05, pointerEvents: 'none', zIndex: 0 }}>
+                <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#7CB342" strokeWidth="1">
+                    <circle cx="130" cy="130" r="120"/><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="40"/>
+                    <line x1="10" y1="130" x2="250" y2="130"/><line x1="130" y1="10" x2="130" y2="250"/>
+                </svg>
+            </div>
 
             <div className="container" style={{ position: 'relative', zIndex: 1 }}>
                 {/* Header */}
@@ -105,11 +93,11 @@ const Testimonials = () => {
                     data-aos-duration="800"
                 >
                     <div className="sl-ornament justify-content-center">
-                        <span className="sl-script" style={{ fontSize: '1.8rem' }}>{t('home.testimonials.ornament', 'Voices')}</span>
+                        <span className="sl-script" style={{ fontSize: '1.8rem' }}>Témoignages</span>
                     </div>
-                    <h2 style={{ marginTop: '0.5rem' }}>{t('home.testimonials.title', 'What Our Students Say')}</h2>
+                    <h2 style={{ marginTop: '0.5rem' }}>Ce que disent nos bénéficiaires</h2>
                     <p>
-                        {t('home.testimonials.subtitle', 'Real stories from apprenants who turned their passion into a career with E-leaders Academy.')}
+                        Des témoignages réels de jeunes qui ont suivi le programme Digital Skills For Future avec JLM Alumni et Stellantis.
                     </p>
                 </div>
 
@@ -156,9 +144,9 @@ const Testimonials = () => {
                     data-aos-duration="800"
                 >
                     {[
-                        { value: '98%', label: t('home.testimonials.stat1', 'Student satisfaction') },
-                        { value: '4.9★', label: t('home.testimonials.stat2', 'Average course rating') },
-                        { value: '50+', label: t('home.testimonials.stat3', 'Countries represented') },
+                        { value: '41',   label: 'bénéficiaires identifiés' },
+                        { value: '3',    label: 'centres à Casablanca' },
+                        { value: '180h', label: 'de formation par participant' },
                     ].map((stat, i) => (
                         <div key={i} className="col-auto text-center">
                             <div style={{

@@ -52,30 +52,20 @@ const ProfileCard = () => {
         </div>
         <div className="col-lg-6">
           <div className="d-flex align-items-center justify-content-lg-end flex-wrap gap-2">
-            {user?.subscriptionStatus === "ACTIVE" ? (
-              <span
-                className="rounded-pill px-3 py-2 d-inline-flex align-items-center"
-                style={{
-                  background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
-                  color: '#1a1a2e',
-                  fontWeight: 700,
-                  fontSize: '13px',
-                  boxShadow: '0 2px 10px rgba(124, 179, 66, 0.45)',
-                  letterSpacing: '0.3px',
-                }}
-              >
-                <i className="isax isax-crown-1 me-1" style={{ fontSize: '15px' }} />
-                Premium Member
-              </span>
-            ) : (
-              <Link
-                to={all_routes.pricingPlan}
-                className="btn btn-white rounded-pill"
-              >
-                <i className="isax isax-crown me-1" />
-                Get Premium
-              </Link>
-            )}
+            <span
+              className="rounded-pill px-3 py-2 d-inline-flex align-items-center"
+              style={{
+                background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
+                color: '#1a1a2e',
+                fontWeight: 700,
+                fontSize: '13px',
+                boxShadow: '0 2px 10px rgba(124, 179, 66, 0.45)',
+                letterSpacing: '0.3px',
+              }}
+            >
+              <i className="isax isax-medal-star me-1" style={{ fontSize: '15px' }} />
+              E-Leaders
+            </span>
           </div>
         </div>
       </div>

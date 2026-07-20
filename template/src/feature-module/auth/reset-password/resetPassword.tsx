@@ -107,19 +107,19 @@ const ResetPassword: React.FC = () => {
         <div className="sl-auth__panel-content">
           <div className="sl-auth__panel-logo">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-              alt="E-leaders Academy"
+              src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs.webp`}
+              alt="E-Leaders"
               style={{ height: 56, width: 56, objectFit: "contain" }}
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           </div>
-          <div className="sl-auth__panel-tagline">{t("auth.login.panelTagline", "The Art of Cake Couture")}</div>
+          <div className="sl-auth__panel-tagline">{t("auth.login.panelTagline", "Digital Skills For Future")}</div>
           <h2 className="sl-auth__panel-headline">
-            {t("auth.login.panelHeadline", "Craft. Create.")}<br />
-            <span className="sl-auth__panel-headline--gold">{t("auth.login.panelInspire", "Inspire.")}</span>
+            {t("auth.login.panelHeadline", "Former. Accompagner.")}<br />
+            <span className="sl-auth__panel-headline--gold">{t("auth.login.panelInspire", "Insérer.")}</span>
           </h2>
           <p className="sl-auth__panel-desc">
-            {t("auth.login.panelDesc", "Join a world-class atelier where la formation professionnelle meets artisan mastery. Learn from podium-winning instructors and transform your passion.")}
+            {t("auth.login.panelDesc", "E-Leaders est le programme Digital Skills For Future porté par JLM Alumni en partenariat avec Stellantis. 120 jeunes par an, 180 h de formation, une insertion professionnelle réelle.")}
           </p>
         </div>
       </div>
@@ -132,8 +132,8 @@ const ResetPassword: React.FC = () => {
           <div className="sl-auth__form-header">
             <Link to={route.homeone} className="sl-auth__logo-link">
               <img
-                src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                alt="E-leaders Academy"
+                src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs.webp`}
+                alt="E-Leaders"
                 style={{ height: 42, width: 42, objectFit: "contain" }}
                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
               />

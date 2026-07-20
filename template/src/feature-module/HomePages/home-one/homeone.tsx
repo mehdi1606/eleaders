@@ -24,9 +24,11 @@ import { useTranslation } from 'react-i18next'
 import BannerSection from './section/banner'
 import Benefits from './section/benefits'
 import WhyChooseUs from './section/why-choose-us'
+import ApprocheSec from './section/community'
 import Howitworks from './section/how-it-works'
 import BrandGallery from './section/brand-gallery'
 import Featureinstructor from './section/feature-instructor'
+import Partners from './section/partners'
 import Testimonials from './section/testimonials'
 import CinematicCTA from './section/cinematic-cta'
 import Faq from './section/faq'
@@ -34,14 +36,14 @@ import Faq from './section/faq'
 // ── Gold marquee strip ────────────────────────────────────────────────────────
 const SlMarquee: React.FC = () => {
     const items = [
-        { script: 'Fondant Sculpting', mono: 'Master Class'  },
-        { script: 'Sugar Flowers',     mono: 'Atelier'       },
-        { script: 'Isomalt Art',       mono: 'Advanced'      },
-        { script: 'Wafer Paper',       mono: 'Techniques'    },
-        { script: 'Airbrushing',       mono: 'Essentials'    },
-        { script: 'Royal Icing',       mono: 'Couture'       },
-        { script: 'Wedding Cakes',     mono: 'Workshop'      },
-        { script: 'Chocolate Work',    mono: 'Masterclass'   },
+        { script: 'Automatisation & IA',         mono: 'Filière'        },
+        { script: 'Vente & Gestion des Stocks',  mono: 'Filière'        },
+        { script: 'Soft Skills',                 mono: 'Tronc Commun'   },
+        { script: 'Bureautique & Digital',       mono: 'Tronc Commun'   },
+        { script: 'Branding',                    mono: 'Spécialisation' },
+        { script: 'Mini-Projets',                mono: 'Bootcamp'       },
+        { script: 'Employabilité',               mono: 'Atelier'        },
+        { script: 'Sécurité au Travail',         mono: 'Module'         },
     ]
     const track = [...items, ...items]
 
@@ -85,28 +87,34 @@ const HomeOne: React.FC = () => {
             {/* 3 — Featured Courses (hidden until courses are published) */}
             {/* <Featuredcourse /> */}
 
-            {/* 4 — Why Choose Us (animated stats + visual panels) */}
+            {/* 4 — Why Choose Us (programme stats) */}
             <WhyChooseUs />
 
-            {/* 5 — Benefits + certificate visual */}
-            <Benefits />
+            {/* 5 — Notre approche intégrée (4 cards) */}
+            <ApprocheSec />
 
-            {/* 6 — How It Works (split layout) */}
+            {/* 6 — How It Works / Parcours 180h */}
             <Howitworks />
 
-            {/* 7 — Brand Identity Gallery */}
+            {/* 7 — Benefits */}
+            <Benefits />
+
+            {/* 8 — Brand Identity Gallery */}
             <BrandGallery />
 
-            {/* 8 — Featured Instructors */}
+            {/* 9 — Featured Instructors */}
             <Featureinstructor />
 
-            {/* 9 — Testimonials + trust stats */}
+            {/* 10 — Founders & Partners */}
+            <Partners />
+
+            {/* 11 — Testimonials bénéficiaires */}
             <Testimonials />
 
-            {/* 10 — Cinematic CTA (full-bleed) */}
+            {/* 12 — Cinematic CTA (full-bleed) */}
             <CinematicCTA />
 
-            {/* 11 — FAQ */}
+            {/* 13 — FAQ */}
             <Faq />
         </div>
     )

@@ -28,12 +28,23 @@ RUN npm run build
 # ══════════════════════════════════════════════════════
 FROM nginx:1.27-alpine
 
-# Replace default Nginx config with ours
-COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
+# Runtime defaults — override in docker-compose environment:
+#   DOMAIN      = the public hostname (e.g. example.com or 192.168.1.10)
+#   SSL_ENABLED = true → HTTPS via Let's Encrypt; false → HTTP only (default)
+ENV DOMAIN=localhost \
+    SSL_ENABLED=false
+
+# Nginx config files (entrypoint picks the right one at startup)
+COPY nginx/nginx.conf.template /etc/nginx/conf.d/nginx.conf.template
+COPY nginx/nginx-http.conf     /etc/nginx/conf.d/nginx-http.conf
+
+# Startup script
+COPY nginx/docker-entrypoint.sh /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
 
 # Copy built React files
 COPY --from=build /app/build /usr/share/nginx/html
 
-EXPOSE 80
+EXPOSE 80 443
 
-CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["/docker-entrypoint.sh"]

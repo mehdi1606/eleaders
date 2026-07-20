@@ -74,7 +74,7 @@ const InstructorProfileSettings = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
 
@@ -138,18 +138,18 @@ const InstructorProfileSettings = () => {
             </div>
 
             {/* Personal Details */}
-            <SectionTitle title="Personal Details" sub="Edit your personal information" />
+            <SectionTitle title="Informations personnelles" sub="Edit your personal information" />
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 16 }}>
-              <FormField label="First Name">
+              <FormField label="Prénom">
                 {glassInput({ type: 'text', defaultValue: 'Eugene', placeholder: 'First name' })}
               </FormField>
-              <FormField label="Last Name">
+              <FormField label="Nom">
                 {glassInput({ type: 'text', defaultValue: 'Andre', placeholder: 'Last name' })}
               </FormField>
-              <FormField label="User Name">
+              <FormField label="Nom d'utilisateur">
                 {glassInput({ type: 'text', defaultValue: 'instructordemo', placeholder: 'Username' })}
               </FormField>
-              <FormField label="Phone Number">
+              <FormField label="Numéro de téléphone">
                 {glassInput({ type: 'tel', defaultValue: '90154-91036', placeholder: 'Phone' })}
               </FormField>
             </div>
@@ -165,18 +165,18 @@ const InstructorProfileSettings = () => {
 
             {/* Educational Details */}
             <div style={{ marginTop: 32, paddingTop: 28, borderTop: '1px solid rgba(107, 29, 42, 0.06)' }}>
-              <SectionTitle title="Educational Details" sub="Edit your educational information" />
+              <SectionTitle title="Informations académiques" sub="Edit your educational information" />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 12 }}>
-                <FormField label="Degree">
+                <FormField label="Diplôme">
                   {glassInput({ type: 'text', placeholder: 'e.g. Bachelor of Science' })}
                 </FormField>
-                <FormField label="University">
+                <FormField label="Université">
                   {glassInput({ type: 'text', placeholder: 'University name' })}
                 </FormField>
-                <FormField label="From Date">
+                <FormField label="Date de début">
                   <DatePicker style={{ ...inputStyle, cursor: 'pointer' }} placeholder="dd/mm/yyyy" />
                 </FormField>
-                <FormField label="To Date">
+                <FormField label="Date de fin">
                   <DatePicker style={{ ...inputStyle, cursor: 'pointer' }} placeholder="dd/mm/yyyy" />
                 </FormField>
               </div>
@@ -194,18 +194,18 @@ const InstructorProfileSettings = () => {
 
             {/* Experience */}
             <div style={{ marginTop: 32, paddingTop: 28, borderTop: '1px solid rgba(107, 29, 42, 0.06)' }}>
-              <SectionTitle title="Experience" sub="Edit your experience" />
+              <SectionTitle title="Expérience" sub="Edit your experience" />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 12 }}>
-                <FormField label="Company">
+                <FormField label="Entreprise">
                   {glassInput({ type: 'text', placeholder: 'Company name' })}
                 </FormField>
-                <FormField label="Position">
+                <FormField label="Poste">
                   {glassInput({ type: 'text', placeholder: 'Your role' })}
                 </FormField>
-                <FormField label="From Date">
+                <FormField label="Date de début">
                   <DatePicker style={{ ...inputStyle, cursor: 'pointer' }} placeholder="dd/mm/yyyy" />
                 </FormField>
-                <FormField label="To Date">
+                <FormField label="Date de fin">
                   <DatePicker style={{ ...inputStyle, cursor: 'pointer' }} placeholder="dd/mm/yyyy" />
                 </FormField>
               </div>
@@ -296,7 +296,7 @@ const InstructorProfileSettings = () => {
               This will permanently delete your account and all data. This action cannot be undone.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowDeleteModal(false)}>Cancel</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowDeleteModal(false)}>Annuler</button>
               <button
                 type="button"
                 className="lx-btn"

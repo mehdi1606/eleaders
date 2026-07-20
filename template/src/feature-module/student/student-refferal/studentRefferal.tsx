@@ -128,7 +128,7 @@ const StudentRefferal: React.FC = () => {
             boxShadow: '0 24px 48px rgba(44, 24, 16, 0.15)',
           }}>
             <div style={{ padding: '20px 24px', borderBottom: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Withdrawal Request</h5>
+              <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Demande de retrait</h5>
               <button onClick={() => setShowWithdrawModal(false)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--lx-text-muted)' }}>
                 <i className="isax isax-close-circle" />
               </button>
@@ -141,11 +141,11 @@ const StudentRefferal: React.FC = () => {
                 background: 'rgba(107, 29, 42, 0.03)', border: '1px solid rgba(107, 29, 42, 0.06)',
               }}>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: 12, color: 'var(--lx-text-muted)' }}>Withdrawal Balance</p>
+                  <p style={{ margin: '0 0 2px', fontSize: 12, color: 'var(--lx-text-muted)' }}>Solde disponible</p>
                   <h6 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--lx-text)' }}>$0</h6>
                 </div>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: 12, color: 'var(--lx-text-muted)' }}>Selected</p>
+                  <p style={{ margin: '0 0 2px', fontSize: 12, color: 'var(--lx-text-muted)' }}>Sélectionné</p>
                   <h6 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--lx-text)' }}>PayPal</h6>
                 </div>
               </div>
@@ -161,8 +161,8 @@ const StudentRefferal: React.FC = () => {
               </div>
             </div>
             <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowWithdrawModal(false)}>Cancel</button>
-              <button type="button" className="lx-btn lx-btn-gold" onClick={() => setShowWithdrawModal(false)}>Submit</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowWithdrawModal(false)}>Annuler</button>
+              <button type="button" className="lx-btn lx-btn-gold" onClick={() => setShowWithdrawModal(false)}>Soumettre</button>
             </div>
           </div>
         </div>

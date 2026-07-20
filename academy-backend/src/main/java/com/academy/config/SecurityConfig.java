@@ -128,6 +128,12 @@ public class SecurityConfig {
                         // Public prefecture list + document requirements (registration dropdown)
                         .requestMatchers(HttpMethod.GET, "/api/v1/prefectures", "/api/v1/prefectures/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/certificates/verify/**").permitAll()
+                        // Public conference browsing — list / live / upcoming / single.
+                        // The single-segment wildcard keeps /{id}/participants and
+                        // /{id}/attendance (two segments) authenticated, and all
+                        // POST/PUT/DELETE (join, leave, write) remain protected.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/conferences").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/conferences/*").permitAll()
                         .requestMatchers("/files/**").permitAll()
                         // Video streaming — token-gated, not JWT-gated
                         .requestMatchers(HttpMethod.GET, "/api/v1/videos/*/stream").permitAll()
@@ -148,10 +154,12 @@ public class SecurityConfig {
                             })
                         // Admin endpoints
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        // Instructor endpoints
-                        .requestMatchers("/api/v1/instructor/**").hasAnyRole("INSTRUCTOR", "ADMIN")
+                        // Instructor endpoints (Chef de Matière shares instructor tools)
+                        .requestMatchers("/api/v1/instructor/**").hasAnyRole("INSTRUCTOR", "ADMIN", "CHEF_DE_MATIERE")
                         // Coordinator endpoints — prefecture-scoped student validation
                         .requestMatchers("/api/v1/coordinator/**").hasAnyRole("COORDINATEUR", "ADMIN", "CHEF_DE_PROJET")
+                        // Chef de Matière endpoints
+                        .requestMatchers("/api/v1/chef/**").hasAnyRole("CHEF_DE_MATIERE", "ADMIN")
                         // All other requests need authentication
                         .anyRequest().authenticated()
                 )

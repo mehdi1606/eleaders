@@ -55,6 +55,10 @@ public class Course extends BaseEntity {
     @JoinColumn(name = "category_id")
     private CourseCategory category;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "prefecture_id")
+    private Prefecture prefecture;
+
     @Column(name = "is_beginner", nullable = false)
     @Builder.Default
     private Boolean isBeginner = false;

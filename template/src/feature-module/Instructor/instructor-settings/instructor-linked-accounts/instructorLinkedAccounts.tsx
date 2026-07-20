@@ -9,7 +9,7 @@ const InstructorLinkedAccounts = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="mb-3">
-        <h5>Settings</h5>
+        <h5>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
       <div className="card mb-0">

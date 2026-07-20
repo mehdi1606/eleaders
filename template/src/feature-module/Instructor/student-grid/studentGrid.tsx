@@ -117,7 +117,7 @@ const StudentGrid: React.FC = () => {
             <input
               type="text"
               className="form-control form-control-md"
-              placeholder="Search by name or email..."
+              placeholder="Rechercher par nom ou e-mail..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               onKeyDown={handleSearchKeyDown}
@@ -199,7 +199,7 @@ const StudentGrid: React.FC = () => {
                           student.fullName
                         )}`}
                         className="avatar avatar-md avatar-rounded border flex-shrink-0 ms-2"
-                        title="Send message"
+                        title="Envoyer le message"
                       >
                         <i className="isax isax-messages text-gray-9 fs-14" />
                       </Link>

@@ -4,9 +4,11 @@ import com.academy.dto.request.DocumentReviewRequest;
 import com.academy.dto.response.PageResponse;
 import com.academy.dto.response.StudentDetailResponse;
 import com.academy.dto.response.StudentDocumentResponse;
+import com.academy.dto.response.StudentQuizAttemptSummary;
 import com.academy.dto.response.StudentSummaryResponse;
 import com.academy.entity.enums.AccountStatus;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -26,4 +28,10 @@ public interface CoordinatorService {
 
     /** Reject the account with an optional reason. */
     StudentSummaryResponse rejectStudent(UUID studentId, String reason);
+
+    /** Returns per-quiz attempt summaries for a student. */
+    List<StudentQuizAttemptSummary> getStudentQuizAttempts(UUID studentId);
+
+    /** Deletes the student's oldest attempt on a quiz, freeing one attempt slot. */
+    void grantQuizAttempt(UUID studentId, UUID quizId);
 }

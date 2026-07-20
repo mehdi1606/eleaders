@@ -140,7 +140,7 @@ const InstructorPlanSettings = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
 
@@ -351,13 +351,13 @@ const InstructorPlanSettings = () => {
             <table>
               <thead>
                 <tr>
-                  <th>Order ID</th>
+                  <th>N° de commande</th>
                   <th>Plan Name</th>
                   <th>Payment Method</th>
                   <th>Subscribed On</th>
                   <th>Last Date</th>
-                  <th>Amount</th>
-                  <th>Status</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
                   <th style={{ width: 80 }}>Actions</th>
                 </tr>
               </thead>
@@ -584,7 +584,7 @@ const InstructorPlanSettings = () => {
               <p style={{ margin: 0, fontSize: 13, color: 'var(--lx-text-muted)' }}>+1 987 471 6589</p>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--lx-text-muted)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'block' }}>Status</span>
+              <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--lx-text-muted)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, display: 'block' }}>Statut</span>
               <span className="lx-badge badge-success">Completed</span>
             </div>
           </div>
@@ -633,7 +633,7 @@ const InstructorPlanSettings = () => {
                 </div>
               ))}
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0 4px' }}>
-                <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--lx-text)' }}>Total Amount</span>
+                <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--lx-text)' }}>Montant total</span>
                 <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--lx-primary)' }}>$120</span>
               </div>
               <p style={{ margin: 0, fontSize: 12, color: 'var(--lx-text-muted)' }}>
@@ -698,7 +698,7 @@ const InstructorPlanSettings = () => {
             </div>
             <div style={{ marginBottom: 4 }}>
               <label style={labelStyle}>Name on Card <span style={{ color: '#8B2335' }}>*</span></label>
-              <input type="text" style={inputStyle} placeholder="Cardholder name" {...focusHandlers} />
+              <input type="text" style={inputStyle} placeholder="Nom du titulaire" {...focusHandlers} />
             </div>
           </div>
           <div style={{

@@ -151,56 +151,6 @@ const AdminSettings = () => {
         </div>
       </div>
 
-      {/* Subscription Pricing Card (dynamic) */}
-      <div className="lx-card" style={{ marginBottom: 24 }}>
-        <div className="lx-card-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h5 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--lx-text)' }}>
-            {t('admin.settings.subscriptionPricing', 'Subscription Pricing')}
-          </h5>
-          <span style={{ fontSize: 12, color: 'var(--lx-text-muted)' }}>
-            <i className="isax isax-flash-1 me-1" />
-            {t('admin.settings.pricingHint', 'Applies instantly to new payments')}
-          </span>
-        </div>
-        <div className="lx-card-body">
-          {pricingLoading ? (
-            <div style={{ display: 'flex', justifyContent: 'center', padding: 24 }}><Spin /></div>
-          ) : (
-            <>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-                <div>
-                  <label style={labelStyle}>{t('admin.settings.monthlyPrice', 'Monthly Price')} ({currency})</label>
-                  <input
-                    type="number" min={0} step="0.01"
-                    style={editableInputStyle}
-                    value={monthlyPrice}
-                    onChange={(e) => setMonthlyPrice(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label style={labelStyle}>{t('admin.settings.yearlyPrice', 'Annual Price')} ({currency})</label>
-                  <input
-                    type="number" min={0} step="0.01"
-                    style={editableInputStyle}
-                    value={yearlyPrice}
-                    onChange={(e) => setYearlyPrice(e.target.value)}
-                  />
-                </div>
-              </div>
-              <button
-                className="lx-btn lx-btn-gold"
-                onClick={handleSavePricing}
-                disabled={pricingSaving}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
-              >
-                {pricingSaving ? <Spin size="small" /> : <i className="isax isax-save-2" />}
-                {t('admin.settings.savePricing', 'Save Pricing')}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-
       {/* Quick Links */}
       <div className="lx-card">
         <div className="lx-card-header">

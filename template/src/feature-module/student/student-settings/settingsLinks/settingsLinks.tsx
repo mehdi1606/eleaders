@@ -16,10 +16,10 @@ const SettingsLinks = () => {
           </Link>
         </li>
         <li>
-          <Link to={route.studentChangePassword} className={`${location.pathname === '/student-change-password' ? 'active' : ''}`}>Security</Link>
+          <Link to={route.studentChangePassword} className={`${location.pathname === '/student-change-password' ? 'active' : ''}`}>Sécurité</Link>
         </li>
         <li>
-          <Link to={route.studentSocialProfile} className={`${location.pathname === '/student-social-profile' ? 'active' : ''}`}>Social Profiles</Link>
+          <Link to={route.studentSocialProfile} className={`${location.pathname === '/student-social-profile' ? 'active' : ''}`}>Profils sociaux</Link>
         </li>
         <li>
           <Link to={route.studentLinkedAccounts} className={`${location.pathname === '/student-linked-accounts' ? 'active' : ''}`}>Linked Accounts</Link>

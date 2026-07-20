@@ -251,16 +251,16 @@ const InstructorAnnouncements = () => {
                       <td><span className="lx-badge badge-success">{t('common.published', 'Published')}</span></td>
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="View" onClick={() => openView(ann)}>
+                          <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="Voir" onClick={() => openView(ann)}>
                             <i className="isax isax-eye" />
                           </button>
-                          <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="Edit" onClick={() => openEdit(ann)}>
+                          <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="Modifier" onClick={() => openEdit(ann)}>
                             <i className="isax isax-edit-2" />
                           </button>
                           <button
                             type="button"
                             className="lx-btn lx-btn-sm"
-                            title="Delete"
+                            title="Supprimer"
                             onClick={() => openDelete(ann)}
                             style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1px solid rgba(139, 35, 53, 0.12)' }}
                           >

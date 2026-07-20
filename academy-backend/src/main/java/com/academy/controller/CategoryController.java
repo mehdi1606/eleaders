@@ -46,7 +46,7 @@ public class CategoryController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CHEF_DE_MATIERE')")
     @Operation(summary = "Create a category (Admin only)")
     public ResponseEntity<ApiResponse<CategoryResponse>> createCategory(@Valid @RequestBody CreateCategoryRequest request) {
         CategoryResponse response = categoryService.createCategory(request);
@@ -54,7 +54,7 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CHEF_DE_MATIERE')")
     @Operation(summary = "Update a category (Admin only)")
     public ResponseEntity<ApiResponse<CategoryResponse>> updateCategory(
             @PathVariable UUID id,
@@ -65,7 +65,7 @@ public class CategoryController {
     }
 
     @PostMapping("/{id}/image")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CHEF_DE_MATIERE')")
     @Operation(summary = "Upload category image (Admin only)")
     public ResponseEntity<ApiResponse<String>> uploadCategoryImage(
             @PathVariable UUID id,
@@ -76,7 +76,7 @@ public class CategoryController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CHEF_DE_MATIERE')")
     @Operation(summary = "Delete a category (Admin only)")
     public ResponseEntity<ApiResponse<Void>> deleteCategory(@PathVariable UUID id) {
         categoryService.deleteCategory(id);

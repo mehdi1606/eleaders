@@ -212,7 +212,7 @@ const PaymentCallbackPage: React.FC = () => {
         )}
         {orderInfo.amount && (
           <div className="sl-pcb__order-row">
-            <span>Amount</span>
+            <span>Montant</span>
             <strong>{orderInfo.amount} {orderInfo.currency || 'MAD'}</strong>
           </div>
         )}
@@ -292,11 +292,8 @@ const PaymentCallbackPage: React.FC = () => {
       <p className="sl-pcb__desc">{message}</p>
       {renderOrderSummary()}
       <div className="sl-pcb__actions">
-        <Link to={route.pricingPlan} className="sl-pcb__btn sl-pcb__btn--primary">
-          Try Again <i className="isax isax-arrow-right-3 ms-2" />
-        </Link>
-        <Link to={route.homeone} className="sl-pcb__btn sl-pcb__btn--ghost">
-          Back to Home
+        <Link to={route.homeone} className="sl-pcb__btn sl-pcb__btn--primary">
+          Back to Home <i className="isax isax-arrow-right-3 ms-2" />
         </Link>
       </div>
     </div>
@@ -311,11 +308,11 @@ const PaymentCallbackPage: React.FC = () => {
       <p className="sl-pcb__desc">{message}</p>
       {renderOrderSummary()}
       <div className="sl-pcb__actions">
-        <Link to={route.studentSubscription} className="sl-pcb__btn sl-pcb__btn--gold">
-          Check My Subscription
+        <Link to={route.studentCourses} className="sl-pcb__btn sl-pcb__btn--gold">
+          Mes formations
         </Link>
-        <Link to={route.pricingPlan} className="sl-pcb__btn sl-pcb__btn--ghost">
-          Back to Plans
+        <Link to={route.homeone} className="sl-pcb__btn sl-pcb__btn--ghost">
+          Retour à l'accueil
         </Link>
       </div>
     </div>
@@ -334,8 +331,8 @@ const PaymentCallbackPage: React.FC = () => {
       {/* Centered logo */}
       <div className="sl-pcb__logo-wrap">
         <img
-          src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-          alt="E-leaders"
+          src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs.webp`}
+          alt="E-Leaders"
           className="sl-pcb__logo-img"
         />
         <span className="sl-pcb__logo-text">E-leaders</span>

@@ -20,7 +20,8 @@ public interface CourseService {
     CourseResponse getCourseBySlug(String slug);
 
     PageResponse<CourseResponse> getAllCourses(int page, int size, String search, UUID categoryId,
-                                                CourseLevel level, String sortBy, CourseType courseType);
+                                                CourseLevel level, String sortBy, CourseType courseType,
+                                                UUID prefectureId);
 
     PageResponse<CourseResponse> getBeginnerCourses(int page, int size);
 

@@ -292,7 +292,7 @@ const StudentCourse: React.FC = () => {
                     <Link
                       to={`${all_routes.courseDetails}/${enrollment.courseSlug}`}
                       className="lx-btn lx-btn-outline lx-btn-sm"
-                      title="View details"
+                      title="Voir les détails"
                     >
                       <i className="isax isax-eye" />
                     </Link>

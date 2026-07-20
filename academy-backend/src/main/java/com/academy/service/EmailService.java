@@ -13,12 +13,6 @@ public interface EmailService {
 
     void sendPasswordResetEmail(User user, String token);
 
-    void sendSubscriptionConfirmation(User user);
-
-    void sendSubscriptionExpiryReminder(User user, int daysLeft);
-
-    void sendSubscriptionExpired(User user);
-
     void sendCoursePurchaseConfirmation(User user, String courseTitle);
 
     void sendCoursePurchaseConfirmation(User user, com.academy.entity.Course course);

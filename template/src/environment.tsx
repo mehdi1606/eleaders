@@ -3,12 +3,15 @@ export const base_path = '/';
 export const img_path = '/';
 
 // API Configuration
-export const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+// Empty string = relative URLs (/api/v1/...) — works with any domain or tunnel
+// without needing to rebuild. Nginx proxies /api/ to the backend automatically.
+// Override with REACT_APP_API_URL only when running the dev server standalone (npm start).
+export const API_BASE_URL = process.env.REACT_APP_API_URL || '';
 export const API_VERSION = '/api/v1';
 export const API_URL = `${API_BASE_URL}${API_VERSION}`;
 
 // WebSocket Configuration
-export const WS_URL = process.env.REACT_APP_WS_URL || 'ws://localhost:8080/ws';
+export const WS_URL = process.env.REACT_APP_WS_URL || `ws://${window.location.host}/ws`;
 
 // Token Configuration
 export const ACCESS_TOKEN_KEY = 'accessToken';
@@ -30,9 +33,11 @@ export const DEFAULT_PAGE_SIZE = 10;
 export const getFileUrl = (path?: string | null): string | undefined => {
   if (!path) return undefined;
   if (path.startsWith('http')) return path;
-  // Encode each path segment individually so spaces, parentheses and other
-  // special characters in filenames don't break the URL, while preserving
-  // the folder slashes.
+  // Already a root-relative URL (e.g. "/files/..." from the backend) — use as-is
+  // so we don't double-prefix. Works on any origin via the Nginx /files/ proxy.
+  if (path.startsWith('/')) return path;
+  // Legacy raw relative path (e.g. "courses/thumb.jpg"): encode each segment so
+  // spaces/special chars don't break the URL, preserving folder slashes.
   const encoded = path.split('/').map(seg => encodeURIComponent(seg)).join('/');
   return `${API_BASE_URL}/files/${encoded}`;
 };

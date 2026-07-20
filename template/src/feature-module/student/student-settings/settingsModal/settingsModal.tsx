@@ -58,7 +58,7 @@ const SettingsModal = () => {
                   type="button"
                   className="btn-close custom-btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="Close"
+                  aria-label="Fermer"
                 >
                   <i className="isax isax-close-circle5" />
                 </button>
@@ -199,7 +199,7 @@ const SettingsModal = () => {
                   type="button"
                   className="btn-close custom-btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="Close"
+                  aria-label="Fermer"
                 >
                   <i className="isax isax-close-circle5" />
                 </button>
@@ -231,7 +231,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={Country}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>
@@ -243,7 +243,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={State}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>
@@ -255,7 +255,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={City}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>
@@ -300,7 +300,7 @@ const SettingsModal = () => {
                   type="button"
                   className="btn-close custom-btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="Close"
+                  aria-label="Fermer"
                 >
                   <i className="isax isax-close-circle5" />
                 </button>
@@ -340,7 +340,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={Country}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>
@@ -352,7 +352,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={State}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>
@@ -364,7 +364,7 @@ const SettingsModal = () => {
                         <CustomSelect
                           options={City}
                           className="select d-flex"
-                          placeholder="Select"
+                          placeholder="Sélectionner"
                         />
                       </div>
                     </div>

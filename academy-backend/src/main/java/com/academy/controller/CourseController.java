@@ -77,9 +77,10 @@ public class CourseController {
             @RequestParam(required = false) UUID categoryId,
             @RequestParam(required = false) CourseLevel level,
             @RequestParam(required = false) String sortBy,
-            @RequestParam(required = false) CourseType courseType) {
+            @RequestParam(required = false) CourseType courseType,
+            @RequestParam(required = false) UUID prefectureId) {
 
-        PageResponse<CourseResponse> response = courseService.getAllCourses(page, size, search, categoryId, level, sortBy, courseType);
+        PageResponse<CourseResponse> response = courseService.getAllCourses(page, size, search, categoryId, level, sortBy, courseType, prefectureId);
         return ResponseEntity.ok(ApiResponse.success(response));
     }
 

@@ -19,45 +19,36 @@ const AdminDashboard = () => {
   useEffect(() => { dispatch(fetchAdminDashboard()); }, [dispatch]);
   useEffect(() => { if (error) message.error(error); }, [error]);
 
-  // Platform currency is MAD (CMI payments). Keep this consistent with the
-  // Transactions page so revenue never shows mismatched symbols/values.
-  const fmt = (n?: number) => {
-    const v = n ?? 0;
-    try {
-      return new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD', maximumFractionDigits: 2 }).format(v);
-    } catch {
-      return `${v.toFixed(2)} MAD`;
-    }
-  };
+  /* Prefecture chart */
+  const prefectureLabels  = dashboard?.prefectureStats?.map((p) => p.prefectureName) || [];
+  const prefectureCounts  = dashboard?.prefectureStats?.map((p) => p.studentCount)   || [];
 
-  /* Revenue chart */
-  const revenueOptions: ApexOptions = {
-    chart:       { type: 'area', height: 300, toolbar: { show: false }, background: 'transparent' },
-    colors:      ['#4E7D2C', '#7CB342'],
+  const prefectureOptions: ApexOptions = {
+    chart:       { type: 'bar', height: 300, toolbar: { show: false }, background: 'transparent' },
+    colors:      ['#7CB342'],
+    plotOptions: { bar: { borderRadius: 5, horizontal: false, columnWidth: '55%' } },
     dataLabels:  { enabled: false },
-    stroke:      { curve: 'smooth', width: 2 },
-    fill: {
-      type: 'gradient',
-      gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05, stops: [0, 90, 100] },
+    xaxis: {
+      categories: prefectureLabels,
+      labels: { style: { colors: '#8B6D75', fontSize: '12px' }, rotate: -35 },
     },
-    xaxis: { categories: dashboard?.revenueHistory?.map((r) => r.month) || [], labels: { style: { colors: '#8B6D75', fontSize: '12px' } } },
-    yaxis: { labels: { style: { colors: '#8B6D75', fontSize: '12px' }, formatter: (v: number) => `$${v.toLocaleString()}` } },
-    tooltip: { y: { formatter: (v: number) => `$${v.toLocaleString()}` } },
-    grid:   { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
+    yaxis: {
+      labels: { style: { colors: '#8B6D75', fontSize: '12px' } },
+      title: { text: t('admin.dashboard.students', 'Students'), style: { color: '#8B6D75' } },
+    },
+    grid:    { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
+    tooltip: { y: { formatter: (v: number) => `${v} ${t('admin.dashboard.students', 'students')}` } },
   };
 
-  const revenueSeries = [
-    { name: 'Revenue',     data: dashboard?.revenueHistory?.map((r) => r.revenue)             || [] },
-    { name: 'Enrollments', data: dashboard?.revenueHistory?.map((r) => (r.enrollments ?? 0) * 10) || [] },
-  ];
+  const prefectureSeries = [{ name: t('admin.dashboard.students', 'Students'), data: prefectureCounts }];
 
   const firstName = user?.fullName?.split(' ')[0] || 'Admin';
 
   const statsRow1 = [
-    { label: t('admin.dashboard.totalUsers', 'Total Users'),             value: dashboard?.totalUsers,           icon: 'isax isax-people',    color: 'gold'  },
-    { label: t('admin.dashboard.totalCourses', 'Total Courses'),         value: dashboard?.totalCourses,         icon: 'isax isax-book',      color: 'rose'  },
-    { label: t('admin.dashboard.activeSubscriptions', 'Active Subs'),    value: dashboard?.activeSubscriptions,  icon: 'isax isax-crown',     color: 'sage'  },
-    { label: t('admin.dashboard.newEnrollments', 'Enrollments'),         value: dashboard?.totalEnrollments,     icon: 'isax isax-teacher',   color: 'slate' },
+    { label: t('admin.dashboard.totalUsers', 'Total Users'),         value: dashboard?.totalUsers,        icon: 'isax isax-people',   color: 'gold'  },
+    { label: t('admin.dashboard.totalCourses', 'Total Courses'),     value: dashboard?.totalCourses,      icon: 'isax isax-book',     color: 'rose'  },
+    { label: t('admin.dashboard.totalPrefectures', 'Prefectures'),   value: dashboard?.totalPrefectures,  icon: 'isax isax-location', color: 'sage'  },
+    { label: t('admin.dashboard.newEnrollments', 'Enrollments'),     value: dashboard?.totalEnrollments,  icon: 'isax isax-teacher',  color: 'slate' },
   ];
 
   return (
@@ -87,7 +78,7 @@ const AdminDashboard = () => {
         </div>
       ) : (
         <>
-          {/* ── Stats Row 1 ── */}
+          {/* ── Stats Row ── */}
           <div className="row g-4 mb-4">
             {statsRow1.map((s, i) => (
               <div key={i} className="col-md-6 col-xl-3">
@@ -104,54 +95,26 @@ const AdminDashboard = () => {
             ))}
           </div>
 
-          {/* ── Revenue Stats Row ── */}
-          <div className="row g-4 mb-4">
-            <div className="col-md-6">
-              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #4E7D2C 0%, #181818 100%)', border: 'none' }}>
-                <div className="stat-icon" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff' }}>
-                  <i className="isax isax-dollar-circle" />
-                </div>
-                <div className="stat-info">
-                  <p className="stat-label" style={{ color: 'rgba(255,255,255,0.75)' }}>{t('admin.dashboard.totalRevenue', 'Total Revenue')}</p>
-                  <h3 className="stat-value" style={{ color: '#fff' }}>{fmt(dashboard?.totalRevenue)}</h3>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6">
-              <div className="lx-stat-card" style={{ background: 'linear-gradient(135deg, #2F6F8F 0%, #1E4A2E 100%)', border: 'none' }}>
-                <div className="stat-icon" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff' }}>
-                  <i className="isax isax-chart-2" />
-                </div>
-                <div className="stat-info">
-                  <p className="stat-label" style={{ color: 'rgba(255,255,255,0.75)' }}>{t('admin.reports.thisMonth', 'This Month')}</p>
-                  <h3 className="stat-value" style={{ color: '#fff' }}>
-                    {fmt(dashboard?.monthlyRevenue || dashboard?.revenueThisMonth)}
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ── Revenue Chart ── */}
+          {/* ── Prefecture Chart ── */}
           <div className="lx-card mb-4">
             <div className="lx-card-header">
-              <h6>{t('admin.reports.revenue', 'Revenue Overview')}</h6>
+              <h6>{t('admin.dashboard.studentsByPrefecture', 'Students by Prefecture')}</h6>
               <Link to={all_routes.adminAnalytics} className="lx-view-all">
                 {t('admin.reports.generate', 'View Analytics')}
               </Link>
             </div>
             <div className="lx-card-body" style={{ paddingTop: 8 }}>
-              {dashboard?.revenueHistory?.length ? (
+              {prefectureLabels.length ? (
                 <ReactApexChart
-                  options={revenueOptions}
-                  series={revenueSeries}
-                  type="area"
+                  options={prefectureOptions}
+                  series={prefectureSeries}
+                  type="bar"
                   height={300}
                 />
               ) : (
                 <div className="lx-empty-state">
                   <div className="empty-icon"><i className="isax isax-chart" /></div>
-                  <p>{t('admin.dashboard.revenueEmpty', 'No revenue data available yet.')}</p>
+                  <p>{t('admin.dashboard.noPrefectureData', 'No prefecture data available yet.')}</p>
                 </div>
               )}
             </div>
@@ -166,11 +129,10 @@ const AdminDashboard = () => {
               <div className="row g-3">
                 {[
                   { label: t('admin.sidebar.pendingApprovals', 'Pending Approvals'), icon: 'isax isax-clock',         route: all_routes.adminPendingCourses, color: 'amber' },
-                  { label: t('admin.users.title', 'Manage Users'),                 icon: 'isax isax-user-add',      route: all_routes.adminUsers,          color: 'gold'  },
-                  { label: t('admin.transactions.title', 'Transactions'),           icon: 'isax isax-card',          route: all_routes.adminTransactions,   color: 'sage'  },
-                  { label: t('admin.reports.title', 'View Reports'),               icon: 'isax isax-document-text', route: all_routes.adminReports,        color: 'slate' },
+                  { label: t('admin.users.title', 'Manage Users'),                   icon: 'isax isax-user-add',      route: all_routes.adminUsers,          color: 'gold'  },
+                  { label: t('admin.reports.title', 'View Reports'),                 icon: 'isax isax-document-text', route: all_routes.adminReports,        color: 'slate' },
                 ].map((a, i) => (
-                  <div key={i} className="col-md-3 col-6">
+                  <div key={i} className="col-md-4 col-6">
                     <Link
                       to={a.route}
                       className="d-flex flex-column align-items-center justify-content-center gap-2 p-4 text-decoration-none"
@@ -217,7 +179,7 @@ const AdminDashboard = () => {
                         <tr>
                           <th>{t('admin.courses.courseTitle', 'Course')}</th>
                           <th style={{ textAlign: 'center' }}>{t('admin.dashboard.newEnrollments', 'Enrollments')}</th>
-                          <th style={{ textAlign: 'right' }}>{t('admin.dashboard.totalRevenue', 'Revenue')}</th>
+                          <th style={{ textAlign: 'right' }}>{t('common.rating', 'Rating')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -237,7 +199,9 @@ const AdminDashboard = () => {
                             </td>
                             <td style={{ textAlign: 'center' }}>{item.enrollmentsCount}</td>
                             <td style={{ textAlign: 'right' }}>
-                              <span style={{ fontWeight: 700, color: '#2D7A4F' }}>{fmt(item.revenue)}</span>
+                              <span style={{ fontWeight: 700, color: '#F2A626' }}>
+                                ★ {item.averageRating?.toFixed(1) ?? '—'}
+                              </span>
                             </td>
                           </tr>
                         ))}
@@ -267,7 +231,7 @@ const AdminDashboard = () => {
                         <tr>
                           <th>{t('admin.courses.instructor', 'Instructor')}</th>
                           <th style={{ textAlign: 'center' }}>{t('admin.courses.students', 'Students')}</th>
-                          <th style={{ textAlign: 'right' }}>{t('admin.dashboard.totalRevenue', 'Revenue')}</th>
+                          <th style={{ textAlign: 'right' }}>{t('admin.courses.title', 'Courses')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -287,7 +251,7 @@ const AdminDashboard = () => {
                             </td>
                             <td style={{ textAlign: 'center' }}>{item.studentsCount}</td>
                             <td style={{ textAlign: 'right' }}>
-                              <span style={{ fontWeight: 700, color: '#2D7A4F' }}>{fmt(item.totalRevenue)}</span>
+                              <span style={{ fontWeight: 700, color: '#7CB342' }}>{item.coursesCount ?? 0}</span>
                             </td>
                           </tr>
                         ))}

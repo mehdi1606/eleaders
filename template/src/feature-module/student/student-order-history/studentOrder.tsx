@@ -153,7 +153,7 @@ const StudentOrder: React.FC = () => {
           <i className="isax isax-search-normal-1" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--lx-text-muted)', fontSize: 16 }} />
           <input
             type="text"
-            placeholder="Search order or course…"
+            placeholder="Rechercher une commande ou un cours…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{
@@ -215,11 +215,11 @@ const StudentOrder: React.FC = () => {
               <table className="lx-table">
                 <thead>
                   <tr>
-                    <th>Order ID</th>
+                    <th>N° de commande</th>
                     <th>Description</th>
                     <th>Date</th>
-                    <th>Amount</th>
-                    <th>Status</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
                     <th style={{ width: 60 }} />
                   </tr>
                 </thead>
@@ -244,7 +244,7 @@ const StudentOrder: React.FC = () => {
                       <td>
                         <button
                           className="lx-btn lx-btn-outline lx-btn-sm"
-                          title="View invoice"
+                          title="Voir la facture"
                           onClick={() => setSelected(txn)}
                         >
                           <i className="isax isax-eye" />
@@ -397,7 +397,7 @@ const StudentOrder: React.FC = () => {
                         <span style={{ fontWeight: 500, color: 'var(--lx-text)' }}>{formatAmount(selected.amount, selected.currency)}</span>
                       </div>
                       <div className="d-flex justify-content-between" style={{ paddingTop: 8 }}>
-                        <span style={{ fontWeight: 700, color: 'var(--lx-text)', fontSize: 15 }}>Total Amount</span>
+                        <span style={{ fontWeight: 700, color: 'var(--lx-text)', fontSize: 15 }}>Montant total</span>
                         <span style={{ fontWeight: 700, color: 'var(--lx-text)', fontSize: 15 }}>{formatAmount(selected.amount, selected.currency)}</span>
                       </div>
                     </div>

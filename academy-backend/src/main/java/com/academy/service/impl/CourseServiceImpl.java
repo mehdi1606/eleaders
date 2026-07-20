@@ -5,6 +5,7 @@ import com.academy.dto.request.UpdateCourseRequest;
 import com.academy.dto.response.*;
 import com.academy.entity.Course;
 import com.academy.entity.CourseCategory;
+import com.academy.entity.Prefecture;
 import com.academy.entity.User;
 import com.academy.entity.enums.CourseLevel;
 import com.academy.entity.enums.CourseType;
@@ -15,6 +16,7 @@ import com.academy.exception.ForbiddenException;
 import com.academy.exception.ResourceNotFoundException;
 import com.academy.repository.CourseEnrollmentRepository;
 import com.academy.repository.CourseRepository;
+import com.academy.repository.PrefectureRepository;
 import com.academy.repository.UserRepository;
 import com.academy.security.UserPrincipal;
 import com.academy.service.CategoryService;
@@ -49,6 +51,7 @@ public class CourseServiceImpl implements CourseService {
     private final CourseRepository courseRepository;
     private final CourseEnrollmentRepository courseEnrollmentRepository;
     private final UserRepository userRepository;
+    private final PrefectureRepository prefectureRepository;
     private final UserService userService;
     private final CategoryService categoryService;
     private final FileStorageService fileStorageService;
@@ -91,14 +94,28 @@ public class CourseServiceImpl implements CourseService {
     @Override
     public PageResponse<CourseResponse> getAllCourses(int page, int size, String search,
                                                        UUID categoryId, CourseLevel level, String sortBy,
-                                                       CourseType courseType) {
+                                                       CourseType courseType, UUID prefectureId) {
         Sort sort = getSort(sortBy);
         PageRequest pageRequest = PageRequest.of(page, size, sort);
         Page<Course> courses;
 
+        // Prefecture-scoped filtering (for students who belong to a specific prefecture)
+        if (prefectureId != null) {
+            if (search != null && !search.isBlank()) {
+                courses = courseRepository.searchPublishedByPrefecture(prefectureId, search, pageRequest);
+            } else if (categoryId != null) {
+                CourseCategory category = categoryService.findById(categoryId);
+                courses = courseRepository.findPublishedByPrefectureAndCategory(prefectureId, category, pageRequest);
+            } else if (level != null) {
+                courses = courseRepository.findPublishedByPrefectureAndLevel(prefectureId, level, pageRequest);
+            } else {
+                courses = courseRepository.findPublishedByPrefecture(prefectureId, pageRequest);
+            }
+            return PageResponse.from(courses, this::buildResponse);
+        }
+
         String courseTypeStr = courseType != null ? courseType.name() : null;
         if (courseType != null && search != null && !search.isBlank()) {
-            // Search within a specific course type (e.g. search on Masterclass page)
             courses = courseRepository.searchPublishedCoursesByType(search, courseType, courseTypeStr, pageRequest);
         } else if (courseType != null && categoryId != null) {
             CourseCategory category = categoryService.findById(categoryId);
@@ -191,7 +208,9 @@ public class CourseServiceImpl implements CourseService {
     public CourseResponse createCourse(CreateCourseRequest request) {
         User instructor = getCurrentUser();
 
-        if (instructor.getRole() != UserRole.INSTRUCTOR && instructor.getRole() != UserRole.ADMIN) {
+        if (instructor.getRole() != UserRole.INSTRUCTOR
+                && instructor.getRole() != UserRole.ADMIN
+                && instructor.getRole() != UserRole.CHEF_DE_MATIERE) {
             throw new ForbiddenException("Only instructors can create courses");
         }
 
@@ -217,7 +236,11 @@ public class CourseServiceImpl implements CourseService {
                 .originalPrice(request.getOriginalPrice())
                 .level(request.getLevel() != null ? request.getLevel() : CourseLevel.BEGINNER)
                 .language(request.getLanguage() != null ? request.getLanguage() : "fr")
-                .status(CourseStatus.PENDING_REVIEW)
+                // Chef de Matière bypasses review — their courses publish immediately
+                .status(instructor.getRole() == UserRole.CHEF_DE_MATIERE
+                        ? CourseStatus.PUBLISHED : CourseStatus.PENDING_REVIEW)
+                .publishedAt(instructor.getRole() == UserRole.CHEF_DE_MATIERE
+                        ? java.time.LocalDateTime.now() : null)
                 .whatYouWillLearn(request.getWhatYouWillLearn())
                 .requirements(request.getRequirements())
                 .targetAudience(request.getTargetAudience())
@@ -233,6 +256,12 @@ public class CourseServiceImpl implements CourseService {
         if (request.getCategoryId() != null) {
             CourseCategory category = categoryService.findById(request.getCategoryId());
             course.setCategory(category);
+        }
+
+        if (request.getPrefectureId() != null) {
+            Prefecture prefecture = prefectureRepository.findById(request.getPrefectureId())
+                    .orElseThrow(() -> new com.academy.exception.ResourceNotFoundException("Prefecture", "id", request.getPrefectureId()));
+            course.setPrefecture(prefecture);
         }
 
         course = courseRepository.saveAndFlush(course);
@@ -430,6 +459,7 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public PageResponse<CourseResponse> getPendingCourses(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
         Page<Course> courses = courseRepository.findByStatus(CourseStatus.PENDING_REVIEW, pageRequest);

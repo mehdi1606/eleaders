@@ -89,7 +89,7 @@ const InstructorIntegrations = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
 
@@ -169,11 +169,11 @@ const InstructorIntegrations = () => {
                     }}>
                       <div>
                         <label style={labelStyle}>Client ID <span style={{ color: '#8B2335' }}>*</span></label>
-                        <input type="text" style={inputStyle} placeholder="Enter client ID" {...focusHandlers} />
+                        <input type="text" style={inputStyle} placeholder="Saisir l'identifiant client" {...focusHandlers} />
                       </div>
                       <div>
                         <label style={labelStyle}>Client Secret Key <span style={{ color: '#8B2335' }}>*</span></label>
-                        <input type="text" style={inputStyle} placeholder="Enter secret key" {...focusHandlers} />
+                        <input type="text" style={inputStyle} placeholder="Saisir la clé secrète" {...focusHandlers} />
                       </div>
                     </div>
                   )}

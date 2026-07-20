@@ -10,10 +10,10 @@ import { courseService } from '../../../services/api/course.service';
 import { Course, CourseCategory, CourseLevel } from '../../../services/api/types';
 import { useAppSelector } from '../../../core/redux/hooks';
 import { getFileUrl } from '../../../environment';
-import SubscriptionGate from '../../common/SubscriptionGate';
 import { useLocalizedCourse } from '../../../hooks/useLocalizedCourse';
 import BadgeAvatar from '../../../components/BadgeAvatar';
 import { getBadgeFromRole } from '../../../config/badges';
+import CourseAuthGate from '../../../components/CourseAuthGate';
 
 const SORT_OPTIONS = (t: (key: string, fallback: string) => string) => [
   { label: t('courseList.newlyPublished', 'Newly Published'),   value: 'newest' },
@@ -513,9 +513,10 @@ const CourseGrid: React.FC = () => {
     try {
       setLoading(true);
       const params: any = { page: currentPage - 1, size: 9, sortBy };
-      if (searchQuery)      params.search     = searchQuery;
-      if (selectedCategory) params.categoryId = selectedCategory;
-      if (selectedLevel)    params.level      = selectedLevel;
+      if (searchQuery)        params.search       = searchQuery;
+      if (selectedCategory)   params.categoryId   = selectedCategory;
+      if (selectedLevel)      params.level        = selectedLevel;
+      if (user?.prefectureId) params.prefectureId = user.prefectureId;
       const res = await courseService.getCourses(params);
       if (res) {
         setCourses(res.content || []);
@@ -641,11 +642,10 @@ const CourseGrid: React.FC = () => {
       <section className="sl-cl-page">
         <div className="container">
 
-          {/* Subscription gate — Admin and Instructor always bypass */}
-          {(!isAuthenticated || (user?.role === 'STUDENT' && user?.subscriptionStatus !== 'ACTIVE')) ? (
-            <SubscriptionGate type="course" ghostCount={6} isAuthenticated={isAuthenticated} />
+          {!isAuthenticated ? (
+            <CourseAuthGate />
           ) : (
-            <div className="row g-4 g-lg-5 align-items-start">
+          <div className="row g-4 g-lg-5 align-items-start">
 
               {/* Sidebar */}
               <div className="col-lg-3">

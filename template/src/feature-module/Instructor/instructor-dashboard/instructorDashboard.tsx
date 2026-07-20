@@ -1,16 +1,12 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Spin, message } from 'antd';
 import { useTranslation } from 'react-i18next';
-import ReactApexChart from 'react-apexcharts';
 import LuxuryDashboardLayout from '../../../components/LuxuryDashboardLayout';
-import PredefinedDateRanges from '../../../core/common/range-picker/datePicker';
 import { all_routes } from '../../router/all_routes';
 import { useAppSelector } from '../../../core/redux/hooks';
 import { instructorService } from '../../../services/api/instructor.service';
 import { InstructorDashboard as InstructorDashboardType, Course } from '../../../services/api/types';
-import BadgePopup from '../../../components/BadgePopup';
-import { getBadgeForUser } from '../../../config/badges';
 
 const InstructorDashboard = () => {
   const { t } = useTranslation();
@@ -37,62 +33,17 @@ const InstructorDashboard = () => {
     })();
   }, []);
 
-  const chartData = useMemo(() => {
-    if (dashboardData?.earningsChart?.length) {
-      return {
-        categories: dashboardData.earningsChart.map((e) => e.month),
-        data: dashboardData.earningsChart.map((e) => e.amount),
-      };
-    }
-    return {
-      categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-      data: [0,0,0,0,0,0,0,0,0,0,0,0],
-    };
-  }, [dashboardData?.earningsChart]);
-
-  const earningsChart = {
-    chart:  { height: 260, type: 'bar', stacked: true, toolbar: { show: false } },
-    plotOptions: { bar: { borderRadius: 6, horizontal: false } },
-    series: [{ name: 'Earnings ($)', data: chartData.data }],
-    xaxis:  { categories: chartData.categories, labels: { style: { colors: '#8B6D75', fontSize: '12px' } } },
-    yaxis:  { labels: { offsetX: -10, style: { colors: '#8B6D75', fontSize: '12px' }, formatter: (v: number) => `$${v}` } },
-    grid:   { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
-    legend: { show: false },
-    dataLabels: { enabled: false },
-    fill: {
-      type: 'gradient',
-      gradient: {
-        shade: 'light', type: 'vertical', shadeIntensity: 0.3,
-        gradientToColors: ['#7CB342'], inverseColors: false,
-        opacityFrom: 0.9, opacityTo: 0.75, stops: [0, 100],
-      },
-    },
-    colors: ['#4E7D2C'],
-  };
-
   const firstName = user?.fullName?.split(' ')[0] || 'Instructor';
 
   const stats = [
-    { label: t('instructor.dashboard.totalStudents', 'Total Students'),     value: dashboardData?.totalStudents,        icon: 'isax isax-people',     color: 'gold'  },
-    { label: t('instructor.dashboard.totalCourses', 'Total Courses'),      value: dashboardData?.totalCourses,         icon: 'isax isax-book',       color: 'rose'  },
-    { label: t('instructor.dashboard.totalEarnings', 'Total Earnings'),     value: `$${dashboardData?.totalEarnings?.toFixed(2) ?? '0.00'}`, icon: 'isax isax-wallet', color: 'sage'  },
-    { label: t('instructor.earnings.pendingPayout', 'Pending Payout'),     value: `$${dashboardData?.pendingPayout?.toFixed(2) ?? '0.00'}`, icon: 'isax isax-wallet-money', color: 'amber' },
-    { label: t('common.rating', 'Average Rating'),     value: dashboardData?.averageRating?.toFixed(1) ?? '0.0',        icon: 'isax isax-star',   color: 'gold'  },
-    { label: t('instructor.dashboard.recentEnrollments', 'Recent Enrollments'), value: dashboardData?.recentEnrollments?.length ?? 0,            icon: 'isax isax-user-add', color: 'slate' },
+    { label: t('instructor.dashboard.totalStudents', 'Total Students'),          value: dashboardData?.totalStudents,                          icon: 'isax isax-people',   color: 'gold'  },
+    { label: t('instructor.dashboard.totalCourses', 'Total Courses'),            value: dashboardData?.totalCourses,                           icon: 'isax isax-book',     color: 'rose'  },
+    { label: t('common.rating', 'Average Rating'),                               value: dashboardData?.averageRating?.toFixed(1) ?? '0.0',     icon: 'isax isax-star',     color: 'sage'  },
+    { label: t('instructor.dashboard.recentEnrollments', 'Recent Enrollments'),  value: dashboardData?.recentEnrollments?.length ?? 0,         icon: 'isax isax-user-add', color: 'amber' },
   ];
-
-  const instructorBadge = getBadgeForUser(user?.role || 'INSTRUCTOR', 0);
 
   return (
     <LuxuryDashboardLayout>
-      {/* ── Badge Popup (shown once per session) ── */}
-      {user && (
-        <BadgePopup
-          badge={instructorBadge}
-          userId={user.id}
-          completedCourses={0}
-        />
-      )}
       {/* ── Welcome Banner ── */}
       <div className="lx-dashboard-welcome">
         <div className="welcome-text">
@@ -121,7 +72,7 @@ const InstructorDashboard = () => {
           {/* ── Stats Cards ── */}
           <div className="row g-4 mb-4">
             {stats.map((s, i) => (
-              <div key={i} className="col-md-6 col-xl-4">
+              <div key={i} className="col-md-6 col-xl-3">
                 <div className="lx-stat-card">
                   <div className={`stat-icon ${s.color}`}>
                     <i className={s.icon} />
@@ -133,27 +84,6 @@ const InstructorDashboard = () => {
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* ── Earnings Chart ── */}
-          <div className="lx-card mb-4">
-            <div className="lx-card-header">
-              <h6>{t('instructor.dashboard.monthlyRevenue', 'Earnings Overview')}</h6>
-              <div className="input-icon position-relative input-range-picker">
-                <span className="input-icon-addon">
-                  <i className="isax isax-calendar" />
-                </span>
-                <PredefinedDateRanges />
-              </div>
-            </div>
-            <div className="lx-card-body" style={{ paddingTop: 8 }}>
-              <ReactApexChart
-                options={earningsChart as any}
-                series={earningsChart.series}
-                type="bar"
-                height={260}
-              />
-            </div>
           </div>
 
           {/* ── Recent Courses Table ── */}

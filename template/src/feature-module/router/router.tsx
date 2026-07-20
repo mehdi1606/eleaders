@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 const PageLoader: React.FC = () => (
   <div style={{
     position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-    background: 'var(--lx-bg, #faf9f7)', zIndex: 9999,
+    background: '#ffffff', zIndex: 9999,
   }}>
     <div style={{
       width: 36, height: 36, borderRadius: '50%',

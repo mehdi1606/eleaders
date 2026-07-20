@@ -16,6 +16,7 @@ export { instructorService } from './instructor.service';
 export { adminService } from './admin.service';
 export { quizService } from './quiz.service';
 export { reviewService } from './review.service';
+export { conferenceService } from './conference.service';
 
 // Types
 export * from './types';

@@ -45,12 +45,6 @@ export const studentSidebarData = [
         route: all_routes.studentAssignments
     },
     {
-        title:'Order History',
-        i18nKey:'student.sidebar.orders',
-        icon:'isax isax-shopping-cart5',
-        route: all_routes.studentOrderHistory
-    },
-    {
         title:'Messages',
         i18nKey:'student.sidebar.messages',
         icon:'isax isax-messages-35',

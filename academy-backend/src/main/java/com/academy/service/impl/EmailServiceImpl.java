@@ -77,38 +77,6 @@ public class EmailServiceImpl implements EmailService {
 
     @Override
     @Async
-    public void sendSubscriptionConfirmation(User user) {
-        Map<String, Object> variables = new HashMap<>();
-        variables.put("name", user.getFullName());
-        variables.put("expiryDate", user.getSubscriptionEndDate().toLocalDate().toString());
-        variables.put("coursesUrl", frontendUrl + "/courses/beginner");
-
-        sendTemplatedEmail(user.getEmail(), "Subscription Confirmed!", "subscription-confirmation", variables);
-    }
-
-    @Override
-    @Async
-    public void sendSubscriptionExpiryReminder(User user, int daysLeft) {
-        Map<String, Object> variables = new HashMap<>();
-        variables.put("name", user.getFullName());
-        variables.put("daysLeft", daysLeft);
-        variables.put("renewUrl", frontendUrl + "/subscription/renew");
-
-        sendTemplatedEmail(user.getEmail(), "Your Subscription Expires Soon", "subscription-expiry-reminder", variables);
-    }
-
-    @Override
-    @Async
-    public void sendSubscriptionExpired(User user) {
-        Map<String, Object> variables = new HashMap<>();
-        variables.put("name", user.getFullName());
-        variables.put("renewUrl", frontendUrl + "/subscription");
-
-        sendTemplatedEmail(user.getEmail(), "Your Subscription Has Expired", "subscription-expired", variables);
-    }
-
-    @Override
-    @Async
     public void sendCoursePurchaseConfirmation(User user, String courseTitle) {
         Map<String, Object> variables = new HashMap<>();
         variables.put("name", user.getFullName());

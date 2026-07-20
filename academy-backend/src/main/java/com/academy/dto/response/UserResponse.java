@@ -2,7 +2,6 @@ package com.academy.dto.response;
 
 import com.academy.entity.User;
 import com.academy.entity.enums.AccountStatus;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,11 +25,10 @@ public class UserResponse {
     private String phone;
     private UserRole role;
     private Boolean isEmailVerified;
-    private SubscriptionStatus subscriptionStatus;
-    private LocalDateTime subscriptionEndDate;
     private String socialLinks;
     private LocalDateTime createdAt;
     private Boolean mustChangePassword;
+    private Boolean isBanned;
 
     // ── JLM fields ──────────────────────────────────────────────────────────
     private AccountStatus accountStatus;
@@ -49,11 +47,10 @@ public class UserResponse {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .isEmailVerified(user.getIsEmailVerified())
-                .subscriptionStatus(user.getSubscriptionStatus())
-                .subscriptionEndDate(user.getSubscriptionEndDate())
                 .socialLinks(user.getSocialLinks())
                 .createdAt(user.getCreatedAt())
                 .mustChangePassword(Boolean.TRUE.equals(user.getMustChangePassword()))
+                .isBanned(Boolean.TRUE.equals(user.getIsBanned()))
                 .accountStatus(user.getAccountStatus())
                 .dateOfBirth(user.getDateOfBirth())
                 .age(user.getAge())

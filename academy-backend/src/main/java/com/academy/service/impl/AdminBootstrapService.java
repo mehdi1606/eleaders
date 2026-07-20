@@ -1,7 +1,6 @@
 package com.academy.service.impl;
 
 import com.academy.entity.User;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import com.academy.repository.UserRepository;
 import jakarta.annotation.PostConstruct;
@@ -59,7 +58,6 @@ public class AdminBootstrapService {
                 .isEmailVerified(true)
                 .mustChangePassword(true)
                 .isBanned(false)
-                .subscriptionStatus(SubscriptionStatus.NONE)
                 .build();
 
         userRepository.save(admin);

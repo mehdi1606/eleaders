@@ -64,7 +64,12 @@ const Login = () => {
     if (isAuthenticated && user) {
       if (user.role === "ADMIN") navigate(route.adminDashboard);
       else if (user.role === "INSTRUCTOR") navigate(route.instructorDashboard);
-      else navigate(route.studentDashboard);
+      else if (user.role === "COORDINATEUR" || user.role === "CHEF_DE_PROJET") navigate(route.coordinatorStudents);
+      else if (user.role === "CHEF_DE_MATIERE") navigate(route.instructorDashboard);
+      else if (user.role === "STUDENT") {
+        if (!user.accountStatus || user.accountStatus === 'ACTIVE') navigate(route.studentDashboard);
+        else navigate(route.onboardingDocuments);
+      } else navigate(route.studentDashboard);
     }
   }, [isAuthenticated, user, navigate, route]);
 
@@ -140,246 +145,173 @@ const Login = () => {
     { top: "63%", left: "28%", width: 5,  height: 5,  animationDelay: "0.5s",  animationDuration: "12s" },
   ];
 
+  const STATS = [
+    { num: '120', lbl: 'Jeunes / an' },
+    { num: '180h', lbl: 'Formation' },
+    { num: '100%', lbl: 'Gratuit' },
+  ] as { num: string; lbl: string }[];
+
   return (
-    <div className="sl-auth">
-      {/* ════════════════════════════════════════════════════════
-          LEFT — Cinematic brand panel
-      ════════════════════════════════════════════════════════ */}
-      <div className="sl-auth__panel sl-auth__panel--left d-none d-lg-flex">
-        {/* Background cake image */}
-        <div
-          className="sl-auth__panel-bg"
-          style={{
-            backgroundImage: `url(${process.env.PUBLIC_URL}/assets/img/Mockups/012.jpg)`,
-          }}
-        />
-        {/* Dark overlay */}
-        <div className="sl-auth__panel-overlay" />
+    <div className="sl-auth-unified">
+      {/* ── Full-page background ── */}
+      <div
+        className="sl-auth-unified__bg"
+        style={{ backgroundImage: `url(https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80&auto=format&fit=crop)` }}
+      />
+      <div className="sl-auth-unified__overlay" />
+      {particles.map((p, i) => (
+        <Particle key={i} style={{ top: p.top, left: p.left, width: p.width, height: p.height, animationDelay: p.animationDelay, animationDuration: p.animationDuration, position: 'fixed', zIndex: 2 }} />
+      ))}
 
-        {/* Floating particles */}
-        {particles.map((p, i) => (
-          <Particle
-            key={i}
-            style={{
-              top: p.top, left: p.left,
-              width: p.width, height: p.height,
-              animationDelay: p.animationDelay,
-              animationDuration: p.animationDuration,
-            }}
-          />
-        ))}
-
-        {/* Panel content */}
-        <div className="sl-auth__panel-content">
-          {/* Logo mark */}
-          <div className="sl-auth__panel-logo">
+      <div className="sl-auth-unified__inner">
+        {/* ── Top bar ── */}
+        <div className="sl-auth-unified__topbar">
+          <Link to={route.homeone} className="sl-auth-unified__logo-link">
             <img
-              src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-              alt="E-leaders Academy"
-              style={{ height: 56, width: 56, objectFit: "contain" }}
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+              src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs-blanc.webp`}
+              alt="E-Leaders by JLM Alumni"
+              style={{ height: 38, objectFit: 'contain' }}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
-          </div>
-
-          <div className="sl-auth__panel-tagline">{t('auth.login.panelTagline', 'The Art of Cake Couture')}</div>
-
-          <h2 className="sl-auth__panel-headline">
-            {t('auth.login.panelHeadline', 'Craft. Create.')}<br />
-            <span className="sl-auth__panel-headline--gold">{t('auth.login.panelInspire', 'Inspire.')}</span>
-          </h2>
-
-          <p className="sl-auth__panel-desc">
-            {t('auth.login.panelDesc', 'Join a world-class atelier where la formation professionnelle meets artisan mastery. Learn from podium-winning instructors and transform your passion.')}
-          </p>
-
+          </Link>
+          <Link to={route.homeone} className="sl-auth-unified__back-link">
+            <i className="isax isax-arrow-left-2" />{t('common.back', 'Retour')}
+          </Link>
         </div>
-      </div>
 
-      {/* ════════════════════════════════════════════════════════
-          RIGHT — Form panel
-      ════════════════════════════════════════════════════════ */}
-      <div className="sl-auth__panel sl-auth__panel--right">
-        <div className="sl-auth__form-wrap">
+        {/* ── Main: brand + form ── */}
+        <div className="sl-auth-unified__main">
 
-          {/* Logo header */}
-          <div className="sl-auth__form-header">
-            <Link to={route.homeone} className="sl-auth__logo-link">
-              <img
-                src={`${process.env.PUBLIC_URL}/assets/img/Logos/Logo Saralowe Academy-12.svg`}
-                alt="E-leaders Academy"
-                style={{ height: 42, width: 42, objectFit: "contain" }}
-                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-              />
-              <span className="sl-auth__logo-text">E-leaders</span>
-            </Link>
-            <Link to={route.homeone} className="sl-auth__back-link">
-              <i className="isax isax-arrow-left-2 me-1" />{t('common.back', 'Back to Home')}
-            </Link>
+          {/* Brand text — desktop only */}
+          <div className="sl-auth-unified__brand">
+            <div className="sl-auth__panel-tagline" style={{ textAlign: 'left' }}>
+              {t('auth.login.panelTagline', 'Digital Skills For Future')}
+            </div>
+            <h2 className="sl-auth__panel-headline" style={{ textAlign: 'left' }}>
+              {t('auth.login.panelHeadline', 'Former. Accompagner.')}<br />
+              <span className="sl-auth__panel-headline--gold">{t('auth.login.panelInspire', 'Insérer.')}</span>
+            </h2>
+            <p className="sl-auth__panel-desc" style={{ textAlign: 'left' }}>
+              {t('auth.login.panelDesc', "Programme gratuit de formation aux compétences digitales, porté par JLM Alumni en partenariat avec Stellantis. 120 jeunes par an, 180h, Casablanca.")}
+            </p>
           </div>
 
-          {/* Heading */}
-          <h1 className="sl-auth__form-title">{t('auth.login.title', 'Welcome Back')}</h1>
-          <p className="sl-auth__form-subtitle">{t('auth.login.subtitle', 'Sign in to continue your journey')}</p>
+          {/* Form card */}
+          <div className="sl-auth-unified__card">
 
-          {/* Registration success alert */}
-          {showVerificationAlert && (
-            <Alert
-              message={t('auth.login.registrationSuccess', 'Registration Successful!')}
-              description={
-                <div>
-                  <p className="mb-2">{t('auth.login.verificationSent', "We've sent a verification email to")} <strong>{registeredEmail}</strong>.</p>
-                  <p className="mb-0">{t('auth.login.checkInbox', 'Please check your inbox and click the verification link before logging in.')}</p>
+            {/* Heading */}
+            <h1 className="sl-auth__form-title">{t('auth.login.title', 'Bon retour')}</h1>
+            <p className="sl-auth__form-subtitle">{t('auth.login.subtitle', 'Connectez-vous pour accéder à vos formations')}</p>
+
+            {showVerificationAlert && (
+              <Alert
+                message={t('auth.login.registrationSuccess', 'Registration Successful!')}
+                description={
+                  <div>
+                    <p className="mb-2">{t('auth.login.verificationSent', "We've sent a verification email to")} <strong>{registeredEmail}</strong>.</p>
+                    <p className="mb-0">{t('auth.login.checkInbox', 'Please check your inbox and click the verification link before logging in.')}</p>
+                  </div>
+                }
+                type="success" showIcon closable onClose={() => setShowVerificationAlert(false)} className="mb-4"
+              />
+            )}
+
+            {error && !isVerifyError && (
+              <Alert message={error} type="error" showIcon closable onClose={() => dispatch(clearError())} className="mb-3" style={{ borderRadius: 8 }} />
+            )}
+            {error && isVerifyError && (
+              <Alert
+                type="warning" showIcon closable
+                onClose={() => { dispatch(clearError()); setResendState('idle'); }}
+                className="mb-3" style={{ borderRadius: 8 }}
+                message={t('auth.login.emailNotVerified', 'Email Not Verified')}
+                description={
+                  resendState === 'sent' ? (
+                    <span style={{ color: '#3a7d44' }}>
+                      <strong>{t('auth.login.verificationEmailSent', 'Verification email sent!')}</strong> {t('auth.login.checkInboxLink', 'Check your inbox and click the link.')}
+                    </span>
+                  ) : (
+                    <span>
+                      {t('auth.login.pleaseVerify', 'Please verify your email before signing in.')}{' '}
+                      <button type="button" onClick={handleResendVerification} disabled={resendState === 'sending'}
+                        style={{ background: 'none', border: 'none', padding: 0, color: '#7CB342', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', fontSize: 'inherit' }}>
+                        {resendState === 'sending' ? t('auth.login.sending', 'Sending…') : t('auth.login.resendVerification', 'Resend verification email')}
+                      </button>
+                    </span>
+                  )
+                }
+              />
+            )}
+
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="sl-auth__field">
+                <label className="sl-auth__label">{t('auth.login.email', 'Email')} <span className="sl-auth__required">*</span></label>
+                <div className="sl-auth__input-wrap">
+                  <input type="email" name="email" value={formData.email} onChange={handleInputChange} onBlur={handleBlur}
+                    className={`sl-auth__input${fieldErrors.email ? " sl-auth__input--error" : ""}`}
+                    placeholder={t('auth.login.emailPlaceholder', 'Enter your email')} disabled={isLoading} autoComplete="email" />
+                  <i className="isax isax-sms sl-auth__input-icon" />
                 </div>
-              }
-              type="success"
-              showIcon
-              closable
-              onClose={() => setShowVerificationAlert(false)}
-              className="mb-4"
-            />
-          )}
-
-          {/* Backend error alert — smart: detects "verify email" and shows resend CTA */}
-          {error && !isVerifyError && (
-            <Alert
-              message={error}
-              type="error"
-              showIcon
-              closable
-              onClose={() => dispatch(clearError())}
-              className="mb-3"
-              style={{ borderRadius: 8 }}
-            />
-          )}
-          {error && isVerifyError && (
-            <Alert
-              type="warning"
-              showIcon
-              closable
-              onClose={() => { dispatch(clearError()); setResendState('idle'); }}
-              className="mb-3"
-              style={{ borderRadius: 8 }}
-              message={t('auth.login.emailNotVerified', 'Email Not Verified')}
-              description={
-                resendState === 'sent' ? (
-                  <span style={{ color: '#3a7d44' }}>
-                    <strong>{t('auth.login.verificationEmailSent', 'Verification email sent!')}</strong> {t('auth.login.checkInboxLink', 'Check your inbox and click the link.')}
-                  </span>
-                ) : (
-                  <span>
-                    {t('auth.login.pleaseVerify', 'Please verify your email before signing in.')}{' '}
-                    <button
-                      type="button"
-                      onClick={handleResendVerification}
-                      disabled={resendState === 'sending'}
-                      style={{
-                        background: 'none', border: 'none', padding: 0,
-                        color: '#7CB342', fontWeight: 700, cursor: 'pointer',
-                        textDecoration: 'underline', fontSize: 'inherit',
-                      }}
-                    >
-                      {resendState === 'sending' ? t('auth.login.sending', 'Sending…') : t('auth.login.resendVerification', 'Resend verification email')}
-                    </button>
-                  </span>
-                )
-              }
-            />
-          )}
-
-          <form onSubmit={handleSubmit} noValidate>
-            {/* Email */}
-            <div className="sl-auth__field">
-              <label className="sl-auth__label">
-                {t('auth.login.email', 'Email')} <span className="sl-auth__required">*</span>
-              </label>
-              <div className="sl-auth__input-wrap">
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  className={`sl-auth__input${fieldErrors.email ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.login.emailPlaceholder', 'Enter your email')}
-                  disabled={isLoading}
-                  autoComplete="email"
-                />
-                <i className="isax isax-sms sl-auth__input-icon" />
+                {fieldErrors.email && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.email}</div>}
               </div>
-              {fieldErrors.email && (
-                <div className="sl-auth__field-error">
-                  <i className="isax isax-info-circle me-1" />
-                  {fieldErrors.email}
-                </div>
-              )}
-            </div>
 
-            {/* Password */}
-            <div className="sl-auth__field">
-              <label className="sl-auth__label">
-                {t('auth.login.password', 'Password')} <span className="sl-auth__required">*</span>
-              </label>
-              <div className="sl-auth__input-wrap">
-                <input
-                  type={passwordVisibility.password ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleInputChange}
-                  onBlur={handleBlur}
-                  className={`sl-auth__input${fieldErrors.password ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.login.passwordPlaceholder', 'Enter your password')}
-                  disabled={isLoading}
-                  autoComplete="current-password"
-                />
-                <span
-                  className={`sl-auth__toggle-pw isax ${passwordVisibility.password ? "isax-eye" : "isax-eye-slash"}`}
-                  onClick={() => togglePasswordVisibility("password")}
-                />
+              <div className="sl-auth__field">
+                <label className="sl-auth__label">{t('auth.login.password', 'Password')} <span className="sl-auth__required">*</span></label>
+                <div className="sl-auth__input-wrap">
+                  <input type={passwordVisibility.password ? "text" : "password"} name="password" value={formData.password}
+                    onChange={handleInputChange} onBlur={handleBlur}
+                    className={`sl-auth__input${fieldErrors.password ? " sl-auth__input--error" : ""}`}
+                    placeholder={t('auth.login.passwordPlaceholder', 'Enter your password')} disabled={isLoading} autoComplete="current-password" />
+                  <span className={`sl-auth__toggle-pw isax ${passwordVisibility.password ? "isax-eye" : "isax-eye-slash"}`}
+                    onClick={() => togglePasswordVisibility("password")} />
+                </div>
+                {fieldErrors.password && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.password}</div>}
               </div>
-              {fieldErrors.password && (
-                <div className="sl-auth__field-error">
-                  <i className="isax isax-info-circle me-1" />
-                  {fieldErrors.password}
+
+              <div className="sl-auth__row-between">
+                <label className="sl-auth__remember">
+                  <input type="checkbox" className="sl-auth__checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
+                  <span>{t('auth.login.rememberMe', 'Remember Me')}</span>
+                </label>
+                <Link to={route.forgotpassword} className="sl-auth__forgot">{t('auth.login.forgotPassword', 'Forgot Password?')}</Link>
+              </div>
+
+              <button type="submit" className="sl-auth__submit" disabled={isLoading}>
+                {isLoading
+                  ? <><Spin size="small" className="me-2" />{t('auth.login.signingIn', 'Signing In...')}</>
+                  : <>{t('auth.login.signIn', 'Sign In')} <i className="isax isax-arrow-right-3 ms-1" /></>}
+              </button>
+            </form>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(124,179,66,0.08)', borderRadius: 10, borderLeft: '3px solid #7CB342', padding: '9px 14px', marginBottom: '1.25rem' }}>
+              <i className="isax isax-shield-tick" style={{ color: '#7CB342', fontSize: 15, flexShrink: 0 }} />
+              <span style={{ fontSize: '0.77rem', color: '#4A5568', fontWeight: 500 }}>Programme E-Leaders — 100% gratuit, financé par Stellantis</span>
+            </div>
+
+            <div className="sl-auth__switch">
+              {t('auth.login.noAccount', "Pas encore de compte ?")}{" "}
+              <Link to={route.register} className="sl-auth__switch-link">{t('auth.login.createOne', "S'inscrire gratuitement")}</Link>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Stats bar — always visible ── */}
+        <div className="sl-auth-unified__stats">
+          <div className="sl-auth__panel-badges">
+            {STATS.map((s, i, arr) => (
+              <React.Fragment key={s.lbl}>
+                <div className="sl-auth__panel-badge">
+                  <span className="sl-auth__panel-badge-num">{s.num}</span>
+                  <span className="sl-auth__panel-badge-lbl">{s.lbl}</span>
                 </div>
-              )}
+                {i < arr.length - 1 && <div className="sl-auth__panel-badge-divider" />}
+              </React.Fragment>
+            ))}
+            <div className="sl-auth__panel-badge-divider" />
+            <div className="sl-auth__panel-badge">
+              <i className="isax isax-medal-star" style={{ fontSize: 18, color: '#7CB342', display: 'block', marginBottom: 3 }} />
+              <span className="sl-auth__panel-badge-lbl">Stellantis</span>
             </div>
-
-            {/* Remember + Forgot */}
-            <div className="sl-auth__row-between">
-              <label className="sl-auth__remember">
-                <input
-                  type="checkbox"
-                  className="sl-auth__checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                />
-                <span>{t('auth.login.rememberMe', 'Remember Me')}</span>
-              </label>
-              <Link to={route.forgotpassword} className="sl-auth__forgot">
-                {t('auth.login.forgotPassword', 'Forgot Password?')}
-              </Link>
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              className="sl-auth__submit"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <><Spin size="small" className="me-2" />{t('auth.login.signingIn', 'Signing In...')}</>
-              ) : (
-                <>{t('auth.login.signIn', 'Sign In')} <i className="isax isax-arrow-right-3 ms-1" /></>
-              )}
-            </button>
-          </form>
-
-          {/* Sign-up link */}
-          <div className="sl-auth__switch">
-            {t('auth.login.noAccount', "Don't have an account?")}{" "}
-            <Link to={route.register} className="sl-auth__switch-link">
-              {t('auth.login.createOne', 'Create one')}
-            </Link>
           </div>
         </div>
       </div>

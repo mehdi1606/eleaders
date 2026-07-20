@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { all_routes } from "../../router/all_routes";
 import { useAppDispatch, useAppSelector } from "../../../core/redux/hooks";
@@ -39,6 +39,11 @@ const strengthIndicator = (value: string): number => {
   return s;
 };
 
+const MONTHS = [
+  'Janvier','Février','Mars','Avril','Mai','Juin',
+  'Juillet','Août','Septembre','Octobre','Novembre','Décembre',
+];
+
 /* ── Particle ── */
 const Particle: React.FC<{ style: React.CSSProperties }> = ({ style }) => (
   <div className="sl-auth__particle" style={style} />
@@ -59,6 +64,16 @@ const Register: React.FC = () => {
   });
   const [prefectures, setPrefectures] = useState<Prefecture[]>([]);
 
+  // Prefecture custom dropdown
+  const [prefOpen, setPrefOpen] = useState(false);
+  const prefRef = useRef<HTMLDivElement>(null);
+
+  // DOB segmented state
+  const [dob, setDob] = useState({ day: '', month: '', year: '' });
+  const dayRef   = useRef<HTMLInputElement>(null);
+  const monthRef = useRef<HTMLInputElement>(null);
+  const yearRef  = useRef<HTMLInputElement>(null);
+
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isLoading, error, isAuthenticated } = useAppSelector((s) => s.auth);
@@ -68,6 +83,17 @@ const Register: React.FC = () => {
   useEffect(() => {
     prefectureService.getPrefectures().then(setPrefectures).catch(() => {});
   }, []);
+
+  // Close prefecture dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (prefRef.current && !prefRef.current.contains(e.target as Node)) {
+        setPrefOpen(false);
+      }
+    };
+    if (prefOpen) document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [prefOpen]);
 
   const computeAge = (dob: string): number | null => {
     if (!dob) return null;
@@ -87,6 +113,7 @@ const Register: React.FC = () => {
     }
     if (error) dispatch(clearError());
   };
+
   useEffect(() => {
     if (isAuthenticated) navigate(route.studentDashboard);
   }, [isAuthenticated, navigate, route]);
@@ -114,6 +141,47 @@ const Register: React.FC = () => {
     if (error) dispatch(clearError());
   };
 
+  // DOB segmented input handler
+  const handleDobPart = (part: 'day' | 'month' | 'year', raw: string) => {
+    const digits = raw.replace(/\D/g, '');
+    let clamped = digits;
+
+    if (part === 'day') {
+      clamped = digits.slice(0, 2);
+      const n = parseInt(clamped);
+      if (n > 31) clamped = '31';
+      if (clamped.length === 2 && n >= 1) monthRef.current?.focus();
+    } else if (part === 'month') {
+      clamped = digits.slice(0, 2);
+      const n = parseInt(clamped);
+      if (n > 12) clamped = '12';
+      if (clamped.length === 2 && n >= 1) yearRef.current?.focus();
+    } else {
+      clamped = digits.slice(0, 4);
+    }
+
+    setDob(prev => {
+      const next = { ...prev, [part]: clamped };
+      if (next.day && next.month && next.year.length === 4) {
+        const iso = `${next.year}-${next.month.padStart(2,'0')}-${next.day.padStart(2,'0')}`;
+        handleFieldChange('dateOfBirth', iso);
+      } else {
+        handleFieldChange('dateOfBirth', '');
+      }
+      return next;
+    });
+  };
+
+  const handleDobKeyDown = (part: 'day' | 'month' | 'year', e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Backspace') {
+      const val = part === 'day' ? dob.day : part === 'month' ? dob.month : dob.year;
+      if (!val) {
+        if (part === 'month') dayRef.current?.focus();
+        else if (part === 'year') monthRef.current?.focus();
+      }
+    }
+  };
+
   const validateField = (name: string, value: string): string | undefined => {
     switch (name) {
       case "fullName":
@@ -134,15 +202,15 @@ const Register: React.FC = () => {
         if (value !== formData.password) return "Passwords do not match.";
         break;
       case "dateOfBirth": {
-        if (!value) return "Date of birth is required.";
+        if (!value) return "Date de naissance requise.";
         const age = computeAge(value);
-        if (age === null) return "Invalid date.";
-        if (age < 10) return "You must be at least 10 years old.";
-        if (age > 100) return "Please enter a valid date of birth.";
+        if (age === null) return "Date invalide.";
+        if (age < 10) return "Vous devez avoir au moins 10 ans.";
+        if (age > 100) return "Veuillez saisir une date valide.";
         break;
       }
       case "prefectureId":
-        if (!value) return "Please select your prefecture.";
+        if (!value) return "Veuillez sélectionner votre préfecture.";
         break;
     }
     return undefined;
@@ -173,7 +241,7 @@ const Register: React.FC = () => {
       dateOfBirth:     validateField("dateOfBirth", formData.dateOfBirth),
       prefectureId:    validateField("prefectureId", formData.prefectureId),
     };
-    if (!agreeTerms) errors.terms = "You must agree to the Terms of Service and Privacy Policy.";
+    if (!agreeTerms) errors.terms = "Vous devez accepter les conditions d'utilisation.";
     if (Object.values(errors).some(Boolean)) { setFieldErrors(errors); return; }
 
     try {
@@ -200,76 +268,67 @@ const Register: React.FC = () => {
     { top: "60%", left: "22%", width: 8,  height: 8,  animationDelay: "2.8s", animationDuration: "8s"  },
   ];
 
+  const selectedPref = prefectures.find(p => p.id === formData.prefectureId);
+
+  const STATS = [
+    { num: '120', lbl: 'Jeunes / an' },
+    { num: '180h', lbl: 'Formation' },
+    { num: '100%', lbl: 'Gratuit' },
+  ] as { num: string; lbl: string }[];
+
   return (
-    <div className="sl-auth">
-      {/* ════════════════════════════════════════════════════════
-          LEFT — Cinematic brand panel
-      ════════════════════════════════════════════════════════ */}
-      <div className="sl-auth__panel sl-auth__panel--left d-none d-lg-flex">
-        <div
-          className="sl-auth__panel-bg"
-          style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/assets/img/Mockups/012.jpg)` }}
-        />
-        <div className="sl-auth__panel-overlay" />
-        {particles.map((p, i) => (
-          <Particle key={i} style={{ top: p.top, left: p.left, width: p.width, height: p.height, animationDelay: p.animationDelay, animationDuration: p.animationDuration }} />
-        ))}
-        <div className="sl-auth__panel-content">
-          <div className="sl-auth__panel-logo">
-            <span style={{
-              width: 56, height: 56, borderRadius: 14,
-              background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              color: '#fff', fontWeight: 800, fontSize: 26, fontFamily: '"Montserrat", sans-serif',
-            }}>E</span>
-          </div>
-          <div className="sl-auth__panel-tagline">{t('auth.register.panelTagline', 'Rejoignez E-leaders')}</div>
-          <h2 className="sl-auth__panel-headline">
-            {t('auth.register.panelHeadline1', 'Apprendre. Grandir.')}<br />
-            <span className="sl-auth__panel-headline--gold">{t('auth.register.panelHeadline2', 'Réussir.')}</span>
-          </h2>
-          <p className="sl-auth__panel-desc">
-            {t('auth.register.panelDesc', 'Créez votre compte gratuit et accédez aux formations encadrées de E-leaders by jlmalumni, avec le suivi de votre coordinateur.')}
-          </p>
-        </div>
-      </div>
+    <div className="sl-auth-unified">
+      {/* ── Full-page background ── */}
+      <div className="sl-auth-unified__bg"
+        style={{ backgroundImage: `url(https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=80&auto=format&fit=crop)` }}
+      />
+      <div className="sl-auth-unified__overlay" />
+      {particles.map((p, i) => (
+        <Particle key={i} style={{ top: p.top, left: p.left, width: p.width, height: p.height, animationDelay: p.animationDelay, animationDuration: p.animationDuration, position: 'fixed', zIndex: 2 }} />
+      ))}
 
-      {/* ════════════════════════════════════════════════════════
-          RIGHT — Form panel
-      ════════════════════════════════════════════════════════ */}
-      <div className="sl-auth__panel sl-auth__panel--right">
-        <div className="sl-auth__form-wrap sl-auth__form-wrap--tall">
-
-          {/* Logo header */}
-          <div className="sl-auth__form-header">
-            <Link to={route.homeone} className="sl-auth__logo-link">
-              <span style={{
-                width: 38, height: 38, borderRadius: 9,
-                background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                color: '#fff', fontWeight: 800, fontSize: 18, fontFamily: '"Montserrat", sans-serif',
-              }}>E</span>
-              <span className="sl-auth__logo-text">E-leaders</span>
-            </Link>
-            <Link to={route.homeone} className="sl-auth__back-link">
-              <i className="isax isax-arrow-left-2 me-1" />{t('common.backToHome', 'Back to Home')}
-            </Link>
-          </div>
-
-          <h1 className="sl-auth__form-title">{t('auth.register.title', 'Create Your Account')}</h1>
-          <p className="sl-auth__form-subtitle">{t('auth.register.subtitle', 'Join as a student and start learning today')}</p>
-
-          {error && (
-            <Alert
-              message={error}
-              type="error"
-              showIcon
-              closable
-              onClose={() => dispatch(clearError())}
-              className="mb-3"
-              style={{ borderRadius: 8 }}
+      <div className="sl-auth-unified__inner">
+        {/* ── Top bar ── */}
+        <div className="sl-auth-unified__topbar">
+          <Link to={route.homeone} className="sl-auth-unified__logo-link">
+            <img
+              src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs-blanc.webp`}
+              alt="E-Leaders by JLM Alumni"
+              style={{ height: 38, objectFit: 'contain' }}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
             />
-          )}
+          </Link>
+          <Link to={route.homeone} className="sl-auth-unified__back-link">
+            <i className="isax isax-arrow-left-2" />{t('common.backToHome', 'Retour')}
+          </Link>
+        </div>
+
+        {/* ── Main: brand + form ── */}
+        <div className="sl-auth-unified__main">
+
+          {/* Brand text — desktop only */}
+          <div className="sl-auth-unified__brand">
+            <div className="sl-auth__panel-tagline" style={{ textAlign: 'left' }}>
+              {t('auth.register.panelTagline', 'Rejoignez E-leaders')}
+            </div>
+            <h2 className="sl-auth__panel-headline" style={{ textAlign: 'left' }}>
+              {t('auth.register.panelHeadline1', 'Apprendre. Grandir.')}<br />
+              <span className="sl-auth__panel-headline--gold">{t('auth.register.panelHeadline2', 'Réussir.')}</span>
+            </h2>
+            <p className="sl-auth__panel-desc" style={{ textAlign: 'left' }}>
+              {t('auth.register.panelDesc', 'Rejoignez 120 jeunes par an dans le programme gratuit de compétences digitales, porté par JLM Alumni en partenariat avec Stellantis.')}
+            </p>
+          </div>
+
+          {/* Form card */}
+          <div className="sl-auth-unified__card sl-auth-unified__card--tall">
+
+            <h1 className="sl-auth__form-title">{t('auth.register.title', 'Rejoignez E-Leaders')}</h1>
+            <p className="sl-auth__form-subtitle">{t('auth.register.subtitle', 'Créez votre compte gratuit et commencez à apprendre')}</p>
+
+            {error && (
+              <Alert message={error} type="error" showIcon closable onClose={() => dispatch(clearError())} className="mb-3" style={{ borderRadius: 8 }} />
+            )}
 
           <form onSubmit={handleSubmit} noValidate>
             {/* Full Name */}
@@ -283,7 +342,7 @@ const Register: React.FC = () => {
                   onChange={handleInputChange}
                   onBlur={handleBlur}
                   className={`sl-auth__input${fieldErrors.fullName ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.register.fullNamePlaceholder', 'Enter your full name')}
+                  placeholder={t('auth.register.fullNamePlaceholder', 'Entrez votre nom complet')}
                   disabled={isLoading}
                   autoComplete="name"
                 />
@@ -303,7 +362,7 @@ const Register: React.FC = () => {
                   onChange={handleInputChange}
                   onBlur={handleBlur}
                   className={`sl-auth__input${fieldErrors.email ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.register.emailPlaceholder', 'Enter your email')}
+                  placeholder={t('auth.register.emailPlaceholder', 'Entrez votre email')}
                   disabled={isLoading}
                   autoComplete="email"
                 />
@@ -314,7 +373,7 @@ const Register: React.FC = () => {
 
             {/* Phone */}
             <div className="sl-auth__field">
-              <label className="sl-auth__label">{t('common.phone', 'Phone')} <span className="sl-auth__label--optional">({t('common.optional', 'Optional')})</span></label>
+              <label className="sl-auth__label">{t('common.phone', 'Téléphone')} <span className="sl-auth__label--optional">({t('common.optional', 'Optionnel')})</span></label>
               <div className="sl-auth__input-wrap">
                 <input
                   type="tel"
@@ -322,7 +381,7 @@ const Register: React.FC = () => {
                   value={formData.phone}
                   onChange={handleInputChange}
                   className="sl-auth__input"
-                  placeholder={t('auth.register.phonePlaceholder', 'Enter your phone number')}
+                  placeholder={t('auth.register.phonePlaceholder', 'Entrez votre numéro de téléphone')}
                   disabled={isLoading}
                   autoComplete="tel"
                 />
@@ -330,54 +389,157 @@ const Register: React.FC = () => {
               </div>
             </div>
 
-            {/* Date of birth + auto age */}
+            {/* ── Date of birth — segmented DD / MM / AAAA ── */}
             <div className="sl-auth__field">
-              <label className="sl-auth__label">{t('auth.register.dob', 'Date of birth')} <span className="sl-auth__required">*</span></label>
-              <div className="sl-auth__input-wrap">
+              <label className="sl-auth__label">
+                {t('auth.register.dob', 'Date de naissance')} <span className="sl-auth__required">*</span>
+              </label>
+
+              <div className={`sl-dob-wrap${fieldErrors.dateOfBirth ? ' sl-dob-wrap--error' : ''}`}>
+                {/* Calendar icon */}
+                <span className="sl-dob-cal-icon">
+                  <i className="isax isax-calendar-1" />
+                </span>
+
+                {/* Day */}
                 <input
-                  type="date"
-                  name="dateOfBirth"
-                  value={formData.dateOfBirth}
-                  max={new Date().toISOString().split('T')[0]}
-                  onChange={(e) => handleFieldChange('dateOfBirth', e.target.value)}
-                  onBlur={handleBlur}
-                  className={`sl-auth__input${fieldErrors.dateOfBirth ? " sl-auth__input--error" : ""}`}
+                  ref={dayRef}
+                  type="text"
+                  inputMode="numeric"
+                  className="sl-dob-part"
+                  placeholder="JJ"
+                  value={dob.day}
+                  maxLength={2}
                   disabled={isLoading}
+                  onChange={(e) => handleDobPart('day', e.target.value)}
+                  onKeyDown={(e) => handleDobKeyDown('day', e)}
                 />
-                <i className="isax isax-calendar-1 sl-auth__input-icon" />
+                <span className="sl-dob-sep">/</span>
+
+                {/* Month */}
+                <input
+                  ref={monthRef}
+                  type="text"
+                  inputMode="numeric"
+                  className="sl-dob-part"
+                  placeholder="MM"
+                  value={dob.month}
+                  maxLength={2}
+                  disabled={isLoading}
+                  onChange={(e) => handleDobPart('month', e.target.value)}
+                  onKeyDown={(e) => handleDobKeyDown('month', e)}
+                />
+                <span className="sl-dob-sep">/</span>
+
+                {/* Year */}
+                <input
+                  ref={yearRef}
+                  type="text"
+                  inputMode="numeric"
+                  className="sl-dob-part sl-dob-part--year"
+                  placeholder="AAAA"
+                  value={dob.year}
+                  maxLength={4}
+                  disabled={isLoading}
+                  onChange={(e) => handleDobPart('year', e.target.value)}
+                  onKeyDown={(e) => handleDobKeyDown('year', e)}
+                  onBlur={() => setFieldErrors(prev => ({ ...prev, dateOfBirth: validateField('dateOfBirth', formData.dateOfBirth) }))}
+                />
+
+                {/* Age chip — inline, right side */}
+                {formData.dateOfBirth && computeAge(formData.dateOfBirth) !== null && !fieldErrors.dateOfBirth && (
+                  <span className="sl-dob-age-chip">
+                    {computeAge(formData.dateOfBirth)} ans
+                  </span>
+                )}
               </div>
-              {formData.dateOfBirth && computeAge(formData.dateOfBirth) !== null && !fieldErrors.dateOfBirth && (
-                <div style={{ marginTop: 6, color: '#4E7D2C', fontWeight: 600, fontSize: 13 }}>
-                  <i className="isax isax-calendar-tick me-1" />{t('auth.register.age', 'Age')}: {computeAge(formData.dateOfBirth)} {t('auth.register.years', 'years')}
+
+              {fieldErrors.dateOfBirth && (
+                <div className="sl-auth__field-error">
+                  <i className="isax isax-info-circle me-1" />{fieldErrors.dateOfBirth}
                 </div>
               )}
-              {fieldErrors.dateOfBirth && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.dateOfBirth}</div>}
             </div>
 
-            {/* Prefecture */}
+            {/* ── Prefecture — custom dropdown ── */}
             <div className="sl-auth__field">
-              <label className="sl-auth__label">{t('auth.register.prefecture', 'Prefecture')} <span className="sl-auth__required">*</span></label>
-              <div className="sl-auth__input-wrap">
-                <select
-                  name="prefectureId"
-                  value={formData.prefectureId}
-                  onChange={(e) => handleFieldChange('prefectureId', e.target.value)}
-                  className={`sl-auth__input${fieldErrors.prefectureId ? " sl-auth__input--error" : ""}`}
+              <label className="sl-auth__label">
+                {t('auth.register.prefecture', 'Préfecture')} <span className="sl-auth__required">*</span>
+              </label>
+
+              <div
+                className={`sl-pref-select${prefOpen ? ' is-open' : ''}${fieldErrors.prefectureId ? ' has-error' : ''}`}
+                ref={prefRef}
+              >
+                <button
+                  type="button"
+                  className="sl-pref-select__trigger"
+                  onClick={() => !isLoading && setPrefOpen(o => !o)}
                   disabled={isLoading}
                 >
-                  <option value="">{t('auth.register.selectPrefecture', 'Select your prefecture')}</option>
-                  {prefectures.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
-                  ))}
-                </select>
-                <i className="isax isax-location sl-auth__input-icon" />
+                  <span className="sl-pref-select__map-dot">
+                    <i className="isax isax-location" />
+                  </span>
+
+                  <span className={`sl-pref-select__value${!selectedPref ? ' sl-pref-select__value--placeholder' : ''}`}>
+                    {selectedPref
+                      ? selectedPref.name
+                      : t('auth.register.selectPrefecture', 'Sélectionnez votre préfecture')}
+                  </span>
+
+                  <i className={`isax isax-arrow-down-2 sl-pref-select__chevron${prefOpen ? ' open' : ''}`} />
+                </button>
+
+                {prefOpen && (
+                  <div className="sl-pref-select__panel">
+                    {/* header strip */}
+                    <div className="sl-pref-select__panel-head">
+                      <i className="isax isax-location" />
+                      <span>Casablanca — {prefectures.length} préfectures</span>
+                    </div>
+
+                    <div className="sl-pref-select__list">
+                      {prefectures.map((p, idx) => {
+                        const active = formData.prefectureId === p.id;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            className={`sl-pref-select__option${active ? ' is-active' : ''}`}
+                            style={{ animationDelay: `${idx * 35}ms` }}
+                            onClick={() => {
+                              handleFieldChange('prefectureId', p.id);
+                              setFieldErrors(prev => ({ ...prev, prefectureId: undefined }));
+                              setPrefOpen(false);
+                            }}
+                          >
+                            <span className={`sl-pref-select__opt-pin${active ? ' active' : ''}`}>
+                              <i className="isax isax-location-tick" />
+                            </span>
+                            <span className="sl-pref-select__opt-name">{p.name}</span>
+                            {active && (
+                              <span className="sl-pref-select__opt-check">
+                                <i className="isax isax-tick-circle" />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
-              {fieldErrors.prefectureId && <div className="sl-auth__field-error"><i className="isax isax-info-circle me-1" />{fieldErrors.prefectureId}</div>}
+
+              {fieldErrors.prefectureId && (
+                <div className="sl-auth__field-error">
+                  <i className="isax isax-info-circle me-1" />{fieldErrors.prefectureId}
+                </div>
+              )}
             </div>
 
             {/* Password */}
             <div className="sl-auth__field">
-              <label className="sl-auth__label">{t('auth.register.password', 'Password')} <span className="sl-auth__required">*</span></label>
+              <label className="sl-auth__label">{t('auth.register.password', 'Mot de passe')} <span className="sl-auth__required">*</span></label>
               <div className="sl-auth__input-wrap">
                 <input
                   type={eye ? "password" : "text"}
@@ -386,7 +548,7 @@ const Register: React.FC = () => {
                   onChange={handleInputChange}
                   onBlur={handleBlur}
                   className={`sl-auth__input${fieldErrors.password ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.register.passwordPlaceholder', 'Create a password (min 8 characters)')}
+                  placeholder={t('auth.register.passwordPlaceholder', 'Créez un mot de passe (min 8 caractères)')}
                   disabled={isLoading}
                   autoComplete="new-password"
                 />
@@ -395,7 +557,6 @@ const Register: React.FC = () => {
                   onClick={() => setEye((p) => !p)}
                 />
               </div>
-              {/* Strength bar */}
               <div
                 className={`sl-auth__pw-strength ${
                   strength === "poor" ? "poor-active" :
@@ -412,7 +573,7 @@ const Register: React.FC = () => {
 
             {/* Confirm Password */}
             <div className="sl-auth__field">
-              <label className="sl-auth__label">{t('auth.register.confirmPassword', 'Confirm Password')} <span className="sl-auth__required">*</span></label>
+              <label className="sl-auth__label">{t('auth.register.confirmPassword', 'Confirmer le mot de passe')} <span className="sl-auth__required">*</span></label>
               <div className="sl-auth__input-wrap">
                 <input
                   type={eyeConfirm ? "password" : "text"}
@@ -421,7 +582,7 @@ const Register: React.FC = () => {
                   onChange={handleInputChange}
                   onBlur={handleBlur}
                   className={`sl-auth__input${fieldErrors.confirmPassword ? " sl-auth__input--error" : ""}`}
-                  placeholder={t('auth.register.confirmPasswordPlaceholder', 'Confirm your password')}
+                  placeholder={t('auth.register.confirmPasswordPlaceholder', 'Confirmez votre mot de passe')}
                   disabled={isLoading}
                   autoComplete="new-password"
                 />
@@ -446,10 +607,10 @@ const Register: React.FC = () => {
                   }}
                 />
                 <span>
-                  {t('auth.register.agreeTerms', 'I agree to the')}{" "}
-                  <Link to={route.termsConditions} className="sl-auth__terms-link">{t('auth.register.termsConditions', 'Terms of Service')}</Link>
-                  {" "}{t('common.and', 'and')}{" "}
-                  <Link to={route.privacyPolicy} className="sl-auth__terms-link">{t('auth.register.privacyPolicy', 'Privacy Policy')}</Link>
+                  {t('auth.register.agreeTerms', 'J\'accepte les')}{" "}
+                  <Link to={route.termsConditions} className="sl-auth__terms-link">{t('auth.register.termsConditions', 'Conditions d\'utilisation')}</Link>
+                  {" "}{t('common.and', 'et')}{" "}
+                  <Link to={route.privacyPolicy} className="sl-auth__terms-link">{t('auth.register.privacyPolicy', 'Politique de confidentialité')}</Link>
                 </span>
               </label>
               {fieldErrors.terms && <div className="sl-auth__field-error mt-1"><i className="isax isax-info-circle me-1" />{fieldErrors.terms}</div>}
@@ -458,19 +619,53 @@ const Register: React.FC = () => {
             {/* Submit */}
             <button type="submit" className="sl-auth__submit" disabled={isLoading}>
               {isLoading ? (
-                <><Spin size="small" className="me-2" />{t('auth.register.creating', 'Creating account...')}</>
+                <><Spin size="small" className="me-2" />{t('auth.register.creating', 'Création du compte...')}</>
               ) : (
-                <>{t('auth.register.createAccount', 'Create Account')} <i className="isax isax-arrow-right-3 ms-1" /></>
+                <>{t('auth.register.createAccount', 'Créer mon compte')} <i className="isax isax-arrow-right-3 ms-1" /></>
               )}
             </button>
           </form>
 
+          {/* Trust note */}
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 8,
+            background: 'rgba(124,179,66,0.08)', borderRadius: 10,
+            borderLeft: '3px solid #7CB342',
+            padding: '9px 14px', marginBottom: '1.25rem',
+          }}>
+            <i className="isax isax-shield-tick" style={{ color: '#7CB342', fontSize: 15, flexShrink: 0 }} />
+            <span style={{ fontSize: '0.77rem', color: '#4A5568', fontWeight: 500 }}>
+              Inscription 100% gratuite — Programme Digital Skills For Future
+            </span>
+          </div>
+
           <div className="sl-auth__switch">
-            {t('auth.register.alreadyHaveAccount', 'Already have an account?')}{" "}
-            <Link to={route.login} className="sl-auth__switch-link">{t('auth.register.signIn', 'Sign In')}</Link>
+            {t('auth.register.alreadyHaveAccount', 'Déjà un compte ?')}{" "}
+            <Link to={route.login} className="sl-auth__switch-link">{t('auth.register.signIn', 'Se connecter')}</Link>
+          </div>
+          </div>{/* card */}
+        </div>{/* main */}
+
+        {/* ── Stats bar — always visible ── */}
+        <div className="sl-auth-unified__stats">
+          <div className="sl-auth__panel-badges">
+            {STATS.map((s, i, arr) => (
+              <React.Fragment key={s.lbl}>
+                <div className="sl-auth__panel-badge">
+                  <span className="sl-auth__panel-badge-num">{s.num}</span>
+                  <span className="sl-auth__panel-badge-lbl">{s.lbl}</span>
+                </div>
+                {i < arr.length - 1 && <div className="sl-auth__panel-badge-divider" />}
+              </React.Fragment>
+            ))}
+            <div className="sl-auth__panel-badge-divider" />
+            <div className="sl-auth__panel-badge">
+              <i className="isax isax-medal-star" style={{ fontSize: 18, color: '#7CB342', display: 'block', marginBottom: 3 }} />
+              <span className="sl-auth__panel-badge-lbl">Stellantis</span>
+            </div>
           </div>
         </div>
-      </div>
+      </div>{/* inner */}
     </div>
   );
 };

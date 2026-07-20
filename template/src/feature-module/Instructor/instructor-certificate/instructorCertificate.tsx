@@ -156,7 +156,7 @@ const InstructorCertificate = () => {
                 <thead>
                   <tr>
                     <th>Student</th>
-                    <th>Course</th>
+                    <th>Cours</th>
                     <th style={{ width: 175 }}>Certificate #</th>
                     <th style={{ width: 120 }}>Issued Date</th>
                     <th style={{ width: 90 }}>Action</th>
@@ -182,11 +182,11 @@ const InstructorCertificate = () => {
                       <td style={{ color: 'var(--lx-text-muted)', fontSize: 13 }}>{formatDate(cert.issuedAt)}</td>
                       <td>
                         <div className="d-flex align-items-center gap-2">
-                          <button className="lx-btn lx-btn-outline lx-btn-sm" title="View certificate"
+                          <button className="lx-btn lx-btn-outline lx-btn-sm" title="Voir le certificat"
                             onClick={() => setSelected(cert)}>
                             <i className="isax isax-eye" />
                           </button>
-                          <button className="lx-btn lx-btn-outline lx-btn-sm" title="Download PDF"
+                          <button className="lx-btn lx-btn-outline lx-btn-sm" title="Télécharger le PDF"
                             onClick={() => handleDownload(cert)} disabled={downloadingId === cert.id}>
                             {downloadingId === cert.id
                               ? <div style={{ width: 14, height: 14, borderRadius: '50%', border: '2px solid currentColor', borderTopColor: 'transparent', animation: 'spin 1s linear infinite' }} />
@@ -343,7 +343,7 @@ const InstructorCertificate = () => {
                   }}>
                     {[
                       { name: selected.instructorName ?? 'Instructor', role: 'Course Instructor' },
-                      { name: 'Saralowe Academy', role: 'Academy Director' },
+                      { name: 'E-Leaders', role: 'Programme Director' },
                     ].map((sig, i) => (
                       <div key={i} style={{ textAlign: 'center', minWidth: 120 }}>
                         <div style={{ height: 1, background: '#4E7D2C', marginBottom: 4 }} />
@@ -381,7 +381,7 @@ const InstructorCertificate = () => {
                   ))}
                 </div>
                 <div className="d-flex gap-2">
-                  <button className="lx-btn lx-btn-outline" onClick={() => setSelected(null)}>Close</button>
+                  <button className="lx-btn lx-btn-outline" onClick={() => setSelected(null)}>Fermer</button>
                   <button className="lx-btn lx-btn-gold" onClick={() => handleDownload(selected)}
                     disabled={downloadingId === selected.id}>
                     {downloadingId === selected.id

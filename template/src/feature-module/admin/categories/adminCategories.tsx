@@ -255,7 +255,7 @@ const AdminCategories = () => {
                       <button
                         className="lx-btn lx-btn-outline lx-btn-sm"
                         onClick={() => openEditModal(category)}
-                        title="Edit"
+                        title="Modifier"
                       >
                         <i className="isax isax-edit-2" />
                       </button>
@@ -263,7 +263,7 @@ const AdminCategories = () => {
                         className="lx-btn lx-btn-sm"
                         style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1.5px solid rgba(139, 35, 53, 0.15)' }}
                         onClick={() => openDeleteModal(category)}
-                        title="Delete"
+                        title="Supprimer"
                       >
                         <i className="isax isax-trash" />
                       </button>
@@ -324,7 +324,7 @@ const AdminCategories = () => {
             type="number"
             value={formData.displayOrder}
             onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value) || 0 })}
-            placeholder="Enter display order"
+            placeholder="Saisir l'ordre d'affichage"
           />
         </div>
         <div style={{ marginBottom: 16 }}>
@@ -345,7 +345,7 @@ const AdminCategories = () => {
               <p style={{ color: 'var(--lx-text-muted)', fontSize: 12, marginBottom: 4 }}>Current image:</p>
               <img
                 src={getFileUrl(editingCategory.imageUrl) ?? editingCategory.imageUrl}
-                alt="Current"
+                alt="Actuel"
                 style={{ maxWidth: '100%', maxHeight: 150, objectFit: 'cover', borderRadius: 'var(--lx-radius)' }}
               />
             </div>

@@ -479,7 +479,7 @@ const AdminCoupons: React.FC = () => {
                             <button
                               onClick={() => handleDeactivate(coupon)}
                               disabled={!!actionId}
-                              title="Deactivate"
+                              title="Désactiver"
                               style={{
                                 padding: '6px 12px', borderRadius: 8, border: 'none',
                                 background: 'rgba(124,179,66,0.1)', color: '#7CB342',
@@ -493,7 +493,7 @@ const AdminCoupons: React.FC = () => {
                           <button
                             onClick={() => handleDelete(coupon)}
                             disabled={!!actionId}
-                            title="Delete"
+                            title="Supprimer"
                             style={{
                               padding: '6px 12px', borderRadius: 8, border: 'none',
                               background: 'rgba(232,84,84,0.1)', color: '#E85454',

@@ -60,7 +60,6 @@ export const all_routes = {
     studentsGrid: '/instructor/students',
     studentsDetails: '/instructor/students-details',
     studentsList: '/instructor/student-list',
-    studentOrderHistory: '/student/student-order-history',
     studentMessage: '/student/student-messages',
     studentCourses: '/student/student-courses',
     studentCertificates: '/student/student-certificates',
@@ -76,7 +75,6 @@ export const all_routes = {
     studentLinkedAccounts: '/student/student-linked-accounts',
     studentNotification: '/student/student-notifications',
     studentBillingAddress: '/student/student-billing-address',
-    studentSubscription: '/student/student-subscription',
     studentAssignments: '/student/student-assignments',
 
     // Admin Routes
@@ -87,11 +85,11 @@ export const all_routes = {
     adminCategories: '/admin/categories',
     adminTransactions: '/admin/transactions',
     adminTickets: '/admin/tickets',
-    adminSubscriptions: '/admin/subscriptions',
     adminAnalytics: '/admin/analytics',
     adminReports: '/admin/reports',
     adminSettings: '/admin/settings',
     adminCoupons: '/admin/coupons',
+    adminPrefectures: '/admin/prefectures',
 
     cart: '/cart',
     login: '/login',
@@ -103,7 +101,9 @@ export const all_routes = {
     otp: '/otp',
     confirmCode: '/confirm-code',
     onboardingDocuments: '/onboarding/documents',
+    studentDocumentsUpload: '/student/documents',
     coordinatorStudents: '/coordinator/students',
+    chefPendingCourses: '/chef/pending-courses',
     lockscreen: '/lock-screen',
     privacyPolicy: "/pages/privacy-policy",
     termsConditions: "/terms-conditions",
@@ -111,7 +111,6 @@ export const all_routes = {
     about_us: "/pages/about-us",
     invoices: "/pages/invoices",
     FAQ: "/pages/faq",
-    pricingPlan: "/pages/pricing-plan",
     Error404: "/pages/error-404",
     Error500: "/pages/error-500",
     underconstruction: "/pages/under-construction",
@@ -145,5 +144,13 @@ export const all_routes = {
     // Canonical post-detail URL (used by notifications + shared links). Kept as an
     // alias alongside communityPost so both /community/:id and /community/posts/:id resolve.
     communityPostDetail: '/community/posts/:postId',
+
+    // Live Conferences
+    conferences: '/conferences',                              // student browse list
+    conferenceRoom: '/conference/:id',                        // live room
+    conferenceManage: '/instructor/conferences',              // instructor/admin list
+    conferenceCreate: '/instructor/conferences/create',       // create
+    conferenceEdit: '/instructor/conferences/:id/edit',       // edit
+    conferenceManageDetails: '/instructor/conferences/:id',   // details
 
 };

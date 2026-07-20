@@ -8,7 +8,6 @@ import com.academy.entity.Course;
 import com.academy.entity.CourseEnrollment;
 import com.academy.entity.User;
 import com.academy.entity.enums.EnrollmentType;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import com.academy.exception.BadRequestException;
 import com.academy.exception.ForbiddenException;
@@ -105,8 +104,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
             return;
         }
 
-        LocalDateTime expiresAt = type == EnrollmentType.SUBSCRIPTION ? user.getSubscriptionEndDate() : null;
-        createEnrollment(user, course, type, expiresAt);
+        createEnrollment(user, course, type, null);
     }
 
     @Override
@@ -145,7 +143,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
         for (Course course : beginnerCourses) {
             if (!isEnrolled(user, course)) {
-                createEnrollment(user, course, EnrollmentType.SUBSCRIPTION, user.getSubscriptionEndDate());
+                createEnrollment(user, course, EnrollmentType.FREE, null);
             }
         }
 

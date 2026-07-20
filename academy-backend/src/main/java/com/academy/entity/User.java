@@ -1,7 +1,6 @@
 package com.academy.entity;
 
 import com.academy.entity.enums.AccountStatus;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
@@ -16,7 +15,6 @@ import java.util.Set;
 @Table(name = "users", indexes = {
         @Index(name = "idx_users_email", columnList = "email", unique = true),
         @Index(name = "idx_users_role", columnList = "role"),
-        @Index(name = "idx_users_subscription_status", columnList = "subscription_status"),
         @Index(name = "idx_users_account_status", columnList = "account_status"),
         @Index(name = "idx_users_prefecture_id", columnList = "prefecture_id")
 })
@@ -100,20 +98,6 @@ public class User extends BaseEntity {
     @Column(name = "password_reset_token_expires_at")
     private LocalDateTime passwordResetTokenExpiresAt;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "subscription_status", nullable = false, length = 20)
-    @Builder.Default
-    private SubscriptionStatus subscriptionStatus = SubscriptionStatus.NONE;
-
-    @Column(name = "subscription_start_date")
-    private LocalDateTime subscriptionStartDate;
-
-    @Column(name = "subscription_end_date")
-    private LocalDateTime subscriptionEndDate;
-
-    @Column(name = "payzone_customer_id", length = 100)
-    private String payzoneCustomerId;
-
     @Column(name = "is_banned", nullable = false)
     @Builder.Default
     private Boolean isBanned = false;
@@ -148,12 +132,6 @@ public class User extends BaseEntity {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @Builder.Default
     private Set<CourseEnrollment> enrollments = new HashSet<>();
-
-    public boolean hasActiveSubscription() {
-        return subscriptionStatus == SubscriptionStatus.ACTIVE &&
-                subscriptionEndDate != null &&
-                subscriptionEndDate.isAfter(LocalDateTime.now());
-    }
 
     /** Age in completed years, or null if date of birth is unknown. Computed, not stored. */
     @Transient

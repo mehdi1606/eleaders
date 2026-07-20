@@ -5,9 +5,7 @@ import com.academy.dto.response.DashboardResponse;
 import com.academy.dto.response.PageResponse;
 import com.academy.dto.response.UserResponse;
 import com.academy.entity.Course;
-import com.academy.entity.PaymentTransaction;
 import com.academy.entity.User;
-import com.academy.entity.enums.PaymentStatus;
 import com.academy.entity.enums.UserRole;
 import com.academy.exception.ForbiddenException;
 import com.academy.repository.*;
@@ -38,43 +36,42 @@ public class AdminServiceImpl implements AdminService {
     private final UserRepository userRepository;
     private final CourseRepository courseRepository;
     private final CourseEnrollmentRepository enrollmentRepository;
-    private final SubscriptionRepository subscriptionRepository;
-    private final PaymentTransactionRepository transactionRepository;
+    private final PrefectureRepository prefectureRepository;
     private final UserService userService;
 
     @Override
     public DashboardResponse.AdminDashboard getDashboard() {
         verifyAdmin();
 
-        long totalUsers = userRepository.count();
-        long totalCourses = courseRepository.countPublishedCourses();
-        LocalDateTime startOfMonth = LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
+        long totalUsers       = userRepository.count();
+        long totalCourses     = courseRepository.countPublishedCourses();
         long totalEnrollments = enrollmentRepository.count();
-        long activeSubscriptions = subscriptionRepository.countActiveSubscriptions();
+        long totalPrefectures = prefectureRepository.count();
 
-        // Revenue is now sourced from realised CMI payments (COMPLETED transactions),
-        // so the dashboard and the Transactions page always agree on one number.
-        BigDecimal totalRevenue = transactionRepository.sumAmountByStatus(PaymentStatus.COMPLETED);
-        BigDecimal monthlyRevenue = transactionRepository.sumAmountByStatusSince(PaymentStatus.COMPLETED, startOfMonth);
+        List<DashboardResponse.CourseStats>    topCourses      = Collections.emptyList();
+        List<DashboardResponse.UserStats>      topInstructors  = Collections.emptyList();
+        List<DashboardResponse.MonthlyRevenue> revenueHistory  = Collections.emptyList();
+        List<DashboardResponse.PrefectureStat> prefectureStats = Collections.emptyList();
 
-        List<DashboardResponse.CourseStats> topCourses = getTopCourses(5);
-        List<DashboardResponse.UserStats> topInstructors = getTopInstructors(5);
-        List<DashboardResponse.MonthlyRevenue> revenueHistory = getRevenueHistory(12);
+        try { topCourses     = getTopCourses(5);       } catch (Exception e) { log.warn("getDashboard: getTopCourses failed — {}", e.getMessage()); }
+        try { topInstructors = getTopInstructors(5);   } catch (Exception e) { log.warn("getDashboard: getTopInstructors failed — {}", e.getMessage()); }
+        try { revenueHistory = getEnrollmentHistory(12);} catch (Exception e) { log.warn("getDashboard: getEnrollmentHistory failed — {}", e.getMessage()); }
+        try { prefectureStats = getPrefectureStats();  } catch (Exception e) { log.warn("getDashboard: getPrefectureStats failed — {}", e.getMessage()); }
 
         return DashboardResponse.AdminDashboard.builder()
                 .totalUsers((int) totalUsers)
                 .totalCourses((int) totalCourses)
                 .totalEnrollments((int) totalEnrollments)
-                .activeSubscriptions((int) activeSubscriptions)
-                .totalRevenue(totalRevenue != null ? totalRevenue : BigDecimal.ZERO)
-                .monthlyRevenue(monthlyRevenue != null ? monthlyRevenue : BigDecimal.ZERO)
+                .activeSubscriptions(0)
+                .totalRevenue(BigDecimal.ZERO)
+                .monthlyRevenue(BigDecimal.ZERO)
                 .topCourses(topCourses)
                 .topInstructors(topInstructors)
                 .revenueHistory(revenueHistory)
+                .prefectureStats(prefectureStats)
+                .totalPrefectures((int) totalPrefectures)
                 .build();
     }
-
-    // Transaction listing/stats endpoints removed — the platform is free (no payments).
 
     @Override
     public Object getAnalytics(String period) {
@@ -84,26 +81,18 @@ public class AdminServiceImpl implements AdminService {
 
         Map<String, Object> analytics = new HashMap<>();
 
-        // User analytics
-        long newUsers = userRepository.countNewUsersSince(startDate);
-        long totalStudents = userRepository.countByRole(UserRole.STUDENT);
-        long totalInstructors = userRepository.countByRole(UserRole.INSTRUCTOR);
+        long newUsers        = userRepository.countNewUsersSince(startDate);
+        long totalStudents   = userRepository.countByRole(UserRole.STUDENT);
+        long totalInstructors= userRepository.countByRole(UserRole.INSTRUCTOR);
+        long newEnrollments  = enrollmentRepository.countEnrollmentsSince(startDate);
+        long publishedCourses= courseRepository.countPublishedCourses();
 
         analytics.put("newUsers", newUsers);
         analytics.put("totalStudents", totalStudents);
         analytics.put("totalInstructors", totalInstructors);
-
-        // Enrollment analytics
-        long newEnrollments = enrollmentRepository.countEnrollmentsSince(startDate);
         analytics.put("newEnrollments", newEnrollments);
-
-        // Revenue analytics
-        BigDecimal periodRevenue = subscriptionRepository.sumRevenueFromSubscriptionsSince(startDate);
-        analytics.put("periodRevenue", periodRevenue != null ? periodRevenue : BigDecimal.ZERO);
-
-        // Course analytics
-        long publishedCourses = courseRepository.countPublishedCourses();
         analytics.put("publishedCourses", publishedCourses);
+        analytics.put("periodRevenue", BigDecimal.ZERO);
 
         return analytics;
     }
@@ -113,11 +102,10 @@ public class AdminServiceImpl implements AdminService {
         verifyAdmin();
 
         return switch (type.toLowerCase()) {
-            case "users" -> generateUserReport();
-            case "revenue" -> generateRevenueReport();
-            case "courses" -> generateCourseReport();
-            case "subscriptions" -> generateSubscriptionReport();
-            default -> Map.of("error", "Unknown report type");
+            case "users"    -> generateUserReport();
+            case "revenue"  -> generateRevenueReport();
+            case "courses"  -> generateCourseReport();
+            default         -> Map.of("error", "Unknown report type");
         };
     }
 
@@ -131,7 +119,7 @@ public class AdminServiceImpl implements AdminService {
                     return DashboardResponse.CourseStats.builder()
                             .course(CourseResponse.fromEntity(course))
                             .enrollmentsCount((int) enrollments)
-                            .revenue(course.getPrice().multiply(BigDecimal.valueOf(enrollments)))
+                            .revenue(BigDecimal.ZERO)
                             .averageRating(course.getRatingAverage())
                             .build();
                 })
@@ -144,12 +132,12 @@ public class AdminServiceImpl implements AdminService {
         return instructors.stream()
                 .map(instructor -> {
                     long students = enrollmentRepository.countStudentsByInstructor(instructor);
-                    long courses = courseRepository.countByInstructor(instructor);
+                    long courses  = courseRepository.countByInstructor(instructor);
                     return DashboardResponse.UserStats.builder()
                             .user(UserResponse.fromEntity(instructor))
                             .studentsCount((int) students)
                             .coursesCount((int) courses)
-                            .totalRevenue(BigDecimal.ZERO) // Would aggregate from earnings
+                            .totalRevenue(BigDecimal.ZERO)
                             .build();
                 })
                 .sorted((a, b) -> Integer.compare(b.getStudentsCount(), a.getStudentsCount()))
@@ -157,23 +145,18 @@ public class AdminServiceImpl implements AdminService {
                 .collect(Collectors.toList());
     }
 
-    private List<DashboardResponse.MonthlyRevenue> getRevenueHistory(int months) {
+    private List<DashboardResponse.MonthlyRevenue> getEnrollmentHistory(int months) {
         List<DashboardResponse.MonthlyRevenue> history = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM");
 
         LocalDateTime now = LocalDateTime.now();
         for (int i = months - 1; i >= 0; i--) {
             LocalDateTime monthStart = now.minusMonths(i).withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
-            LocalDateTime monthEnd = monthStart.plusMonths(1);
-
-            // Per-month realised revenue from CMI payments (COMPLETED only, within the window)
-            BigDecimal revenue = transactionRepository.sumAmountByStatusBetween(
-                    PaymentStatus.COMPLETED, monthStart, monthEnd);
             long enrollments = enrollmentRepository.countEnrollmentsSince(monthStart);
 
             history.add(DashboardResponse.MonthlyRevenue.builder()
                     .month(monthStart.format(formatter))
-                    .revenue(revenue != null ? revenue : BigDecimal.ZERO)
+                    .revenue(BigDecimal.ZERO)
                     .enrollments((int) enrollments)
                     .build());
         }
@@ -183,12 +166,12 @@ public class AdminServiceImpl implements AdminService {
 
     private LocalDateTime calculateStartDate(String period) {
         return switch (period.toLowerCase()) {
-            case "day" -> LocalDateTime.now().minusDays(1);
-            case "week" -> LocalDateTime.now().minusWeeks(1);
-            case "month" -> LocalDateTime.now().minusMonths(1);
+            case "day"     -> LocalDateTime.now().minusDays(1);
+            case "week"    -> LocalDateTime.now().minusWeeks(1);
+            case "month"   -> LocalDateTime.now().minusMonths(1);
             case "quarter" -> LocalDateTime.now().minusMonths(3);
-            case "year" -> LocalDateTime.now().minusYears(1);
-            default -> LocalDateTime.now().minusMonths(1);
+            case "year"    -> LocalDateTime.now().minusYears(1);
+            default        -> LocalDateTime.now().minusMonths(1);
         };
     }
 
@@ -198,19 +181,28 @@ public class AdminServiceImpl implements AdminService {
         report.put("students", userRepository.countByRole(UserRole.STUDENT));
         report.put("instructors", userRepository.countByRole(UserRole.INSTRUCTOR));
         report.put("admins", userRepository.countByRole(UserRole.ADMIN));
-        report.put("activeSubscriptions", userRepository.countActiveSubscriptions());
         report.put("generatedAt", LocalDateTime.now());
         return report;
     }
 
     private Map<String, Object> generateRevenueReport() {
         Map<String, Object> report = new HashMap<>();
-        report.put("totalRevenue", subscriptionRepository.sumTotalSubscriptionRevenue());
-        report.put("monthlyRevenue", subscriptionRepository.sumRevenueFromSubscriptionsSince(
-                LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0)));
-        report.put("activeSubscriptions", subscriptionRepository.countActiveSubscriptions());
+        report.put("totalRevenue", BigDecimal.ZERO);
+        report.put("monthlyRevenue", BigDecimal.ZERO);
+        report.put("note", "Free platform — no payment transactions");
         report.put("generatedAt", LocalDateTime.now());
         return report;
+    }
+
+    private List<DashboardResponse.PrefectureStat> getPrefectureStats() {
+        List<Object[]> rows = userRepository.countStudentsByPrefecture(UserRole.STUDENT);
+        return rows.stream()
+                .map(row -> DashboardResponse.PrefectureStat.builder()
+                        .prefectureId(row[0] != null ? row[0].toString() : null)
+                        .prefectureName((String) row[1])
+                        .studentCount((Long) row[2])
+                        .build())
+                .collect(Collectors.toList());
     }
 
     private Map<String, Object> generateCourseReport() {
@@ -218,15 +210,6 @@ public class AdminServiceImpl implements AdminService {
         report.put("totalCourses", courseRepository.count());
         report.put("publishedCourses", courseRepository.countPublishedCourses());
         report.put("totalEnrollments", enrollmentRepository.count());
-        report.put("generatedAt", LocalDateTime.now());
-        return report;
-    }
-
-    private Map<String, Object> generateSubscriptionReport() {
-        Map<String, Object> report = new HashMap<>();
-        report.put("totalSubscriptions", subscriptionRepository.count());
-        report.put("activeSubscriptions", subscriptionRepository.countActiveSubscriptions());
-        report.put("totalRevenue", subscriptionRepository.sumTotalSubscriptionRevenue());
         report.put("generatedAt", LocalDateTime.now());
         return report;
     }

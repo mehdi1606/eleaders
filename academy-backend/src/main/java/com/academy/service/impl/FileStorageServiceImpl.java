@@ -105,7 +105,20 @@ public class FileStorageServiceImpl implements FileStorageService {
         if (filePath == null || filePath.isBlank()) {
             return null;
         }
-        return baseUrl + "/files/" + filePath;
+        // Already an absolute URL (e.g. external/social avatar) — return as-is.
+        if (filePath.startsWith("http://") || filePath.startsWith("https://")) {
+            return filePath;
+        }
+        // Already root-relative.
+        if (filePath.startsWith("/")) {
+            return filePath;
+        }
+        // Return a ROOT-RELATIVE URL (no host) so uploaded images resolve against
+        // whatever origin serves the app (localhost, a tunnel, any domain) via the
+        // Nginx /files/ proxy. This avoids baking a stale absolute host (e.g. an old
+        // tunnel URL) into responses. Note: baseUrl is still used for server-to-server
+        // needs (e.g. Mux) that require a fully-qualified URL.
+        return "/files/" + filePath;
     }
 
     private boolean isAllowedExtension(String extension) {

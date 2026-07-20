@@ -140,7 +140,7 @@ const InstructorPayout = () => {
             >
               <div style={{ width: '100%', maxWidth: 460, background: 'rgba(255, 255, 255, 0.92)', backdropFilter: 'blur(32px)', borderRadius: 'var(--lx-radius-lg)', border: '1px solid rgba(107, 29, 42, 0.1)', boxShadow: '0 24px 48px rgba(44, 24, 16, 0.15)' }}>
                 <div style={{ padding: '20px 24px', borderBottom: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Withdrawal Request</h5>
+                  <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Demande de retrait</h5>
                   <button onClick={() => setShowWithdraw(false)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--lx-text-muted)' }}>
                     <i className="isax isax-close-circle" />
                   </button>
@@ -148,13 +148,13 @@ const InstructorPayout = () => {
                 <div style={{ padding: 24 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, padding: 16, borderRadius: 'var(--lx-radius)', background: 'rgba(107, 29, 42, 0.02)', border: '1px solid rgba(107, 29, 42, 0.04)', marginBottom: 20 }}>
                     <div>
-                      <p style={{ margin: '0 0 4px', fontSize: 12, color: 'var(--lx-text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Withdrawal Balance</p>
+                      <p style={{ margin: '0 0 4px', fontSize: 12, color: 'var(--lx-text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Solde disponible</p>
                       <h6 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--lx-text)' }}>
                         ${dashboardData?.pendingPayout?.toFixed(2) ?? '0.00'}
                       </h6>
                     </div>
                     <div>
-                      <p style={{ margin: '0 0 4px', fontSize: 12, color: 'var(--lx-text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Selected</p>
+                      <p style={{ margin: '0 0 4px', fontSize: 12, color: 'var(--lx-text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Sélectionné</p>
                       <h6 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--lx-text)' }}>{paymentMethod === 'paypal' ? 'PayPal' : 'Bank Transfer'}</h6>
                     </div>
                   </div>
@@ -169,8 +169,8 @@ const InstructorPayout = () => {
                   </div>
                 </div>
                 <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                  <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowWithdraw(false)}>Cancel</button>
-                  <button type="button" className="lx-btn lx-btn-gold">Submit</button>
+                  <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowWithdraw(false)}>Annuler</button>
+                  <button type="button" className="lx-btn lx-btn-gold">Soumettre</button>
                 </div>
               </div>
             </div>

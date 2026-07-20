@@ -62,7 +62,7 @@ const InstructorChangePassoword = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
 
@@ -91,7 +91,7 @@ const InstructorChangePassoword = () => {
                     <input
                       type={currentPwVisible ? 'text' : 'password'}
                       style={inputStyle}
-                      placeholder="Enter current password"
+                      placeholder="Saisir le mot de passe actuel"
                       onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.3)'; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.12)'; }}
                     />
@@ -110,7 +110,7 @@ const InstructorChangePassoword = () => {
                     <input
                       type={newPwVisible ? 'text' : 'password'}
                       style={inputStyle}
-                      placeholder="Enter new password"
+                      placeholder="Saisir le nouveau mot de passe"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.3)'; }}
@@ -153,7 +153,7 @@ const InstructorChangePassoword = () => {
                     <input
                       type={confirmPwVisible ? 'text' : 'password'}
                       style={inputStyle}
-                      placeholder="Confirm new password"
+                      placeholder="Confirmer le nouveau mot de passe"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.3)'; }}
@@ -195,7 +195,7 @@ const InstructorChangePassoword = () => {
                 <input
                   type="email"
                   style={{ ...inputStyle, paddingRight: 14 }}
-                  placeholder="Enter new email address"
+                  placeholder="Saisir la nouvelle adresse e-mail"
                   onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.3)'; }}
                   onBlur={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 29, 42, 0.12)'; }}
                 />

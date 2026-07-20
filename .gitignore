@@ -1,0 +1,7 @@
+# Real server credentials — never commit this file
+.env.docker
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

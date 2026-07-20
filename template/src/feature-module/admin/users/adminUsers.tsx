@@ -15,8 +15,6 @@ import { fetchUsers, banUser, unbanUser, deleteUser } from '../../../core/redux/
 import adminService from '../../../services/api/admin.service';
 import { extractApiError } from '../../../services/api/error.utils';
 import { getFileUrl } from '../../../environment';
-import BadgeAvatar from '../../../components/BadgeAvatar';
-import { getBadgeFromRole } from '../../../config/badges';
 
 const { Search } = Input;
 
@@ -76,7 +74,7 @@ const AdminUsers: React.FC = () => {
 
   // Create user state
   const [createModal, setCreateModal] = useState(false);
-  const [createForm, setCreateForm] = useState({ fullName: '', email: '', role: 'STUDENT' as 'STUDENT' | 'INSTRUCTOR' | 'ADMIN' });
+  const [createForm, setCreateForm] = useState({ fullName: '', email: '', role: 'STUDENT' as string });
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
   const [createSuccess, setCreateSuccess] = useState(false);
@@ -134,7 +132,7 @@ const AdminUsers: React.FC = () => {
   };
 
   const openCreateModal = () => {
-    setCreateForm({ fullName: '', email: '', role: 'STUDENT' });
+    setCreateForm({ fullName: '', email: '', role: 'STUDENT' as string });
     setCreateError(null);
     setCreateSuccess(false);
     setCreateModal(true);
@@ -164,9 +162,12 @@ const AdminUsers: React.FC = () => {
 
   const getRoleBadge = (role: string) => {
     const map: Record<string, { cls: string; label: string }> = {
-      ADMIN:      { cls: 'badge-danger',  label: t('common.admin', 'Admin') },
-      INSTRUCTOR: { cls: 'badge-success', label: t('common.instructor', 'Instructor') },
-      STUDENT:    { cls: 'badge-warning', label: t('common.student', 'Student') },
+      ADMIN:           { cls: 'badge-danger',  label: 'Admin' },
+      INSTRUCTOR:      { cls: 'badge-success', label: 'Formateur' },
+      STUDENT:         { cls: 'badge-warning', label: 'Apprenant' },
+      COORDINATEUR:    { cls: 'badge-info',    label: 'Coordinateur' },
+      CHEF_DE_MATIERE: { cls: 'badge-info',    label: 'Chef Matière' },
+      CHEF_DE_PROJET:  { cls: 'badge-info',    label: 'Chef Projet' },
     };
     const b = map[role] || { cls: 'badge-info', label: role };
     return <span className={`lx-badge ${b.cls}`}>{b.label}</span>;
@@ -182,20 +183,26 @@ const AdminUsers: React.FC = () => {
     ? users.filter((user: User) => user.role === roleFilter)
     : users;
 
-  const studentCount = users.filter((u: User) => u.role === 'STUDENT').length;
-  const instructorCount = users.filter((u: User) => u.role === 'INSTRUCTOR').length;
-  const adminCount = users.filter((u: User) => u.role === 'ADMIN').length;
+  const studentCount        = users.filter((u: User) => u.role === 'STUDENT').length;
+  const instructorCount     = users.filter((u: User) => u.role === 'INSTRUCTOR').length;
+  const adminCount          = users.filter((u: User) => u.role === 'ADMIN').length;
+  const coordinateurCount   = users.filter((u: User) => u.role === 'COORDINATEUR').length;
+  const chefMatiereCount    = users.filter((u: User) => u.role === 'CHEF_DE_MATIERE').length;
+  const chefProjetCount     = users.filter((u: User) => u.role === 'CHEF_DE_PROJET').length;
 
   return (
     <LuxuryDashboardLayout>
       {/* ── Stats Cards ── */}
       <div className="row g-4 mb-4">
         {[
-          { label: t('admin.users.students', 'Students'),       value: studentCount,    icon: 'isax isax-user',        color: 'gold'  },
-          { label: t('admin.users.instructors', 'Instructors'), value: instructorCount, icon: 'isax isax-teacher',     color: 'sage'  },
-          { label: t('admin.users.admins', 'Admins'),           value: adminCount,      icon: 'isax isax-shield-tick', color: 'rose'  },
+          { label: 'Apprenants',      value: studentCount,      icon: 'isax isax-user',          color: 'gold'  },
+          { label: 'Formateurs',      value: instructorCount,   icon: 'isax isax-teacher',        color: 'sage'  },
+          { label: 'Coordinateurs',   value: coordinateurCount, icon: 'isax isax-people',         color: 'rose'  },
+          { label: 'Chefs Matière',   value: chefMatiereCount,  icon: 'isax isax-book',           color: 'amber' },
+          { label: 'Chefs Projet',    value: chefProjetCount,   icon: 'isax isax-briefcase',      color: 'slate' },
+          { label: 'Admins',          value: adminCount,        icon: 'isax isax-shield-tick',    color: 'rose'  },
         ].map((s, i) => (
-          <div key={i} className="col-md-4">
+          <div key={i} className="col-md-4 col-xl-2">
             <div className="lx-stat-card">
               <div className={`stat-icon ${s.color}`}>
                 <i className={s.icon} />
@@ -226,9 +233,12 @@ const AdminUsers: React.FC = () => {
               style={{ width: 150 }}
               onChange={(value) => setRoleFilter(value || '')}
               options={[
-                { value: 'STUDENT', label: t('admin.users.students', 'Students') },
-                { value: 'INSTRUCTOR', label: t('admin.users.instructors', 'Instructors') },
-                { value: 'ADMIN', label: t('admin.users.admins', 'Admins') },
+                { value: 'STUDENT',         label: 'Apprenants' },
+                { value: 'INSTRUCTOR',      label: 'Formateurs' },
+                { value: 'COORDINATEUR',    label: 'Coordinateurs' },
+                { value: 'CHEF_DE_MATIERE', label: 'Chefs de Matière' },
+                { value: 'CHEF_DE_PROJET',  label: 'Chefs de Projet' },
+                { value: 'ADMIN',           label: 'Admins' },
               ]}
             />
             <button
@@ -272,12 +282,22 @@ const AdminUsers: React.FC = () => {
                     <tr key={user.id}>
                       <td>
                         <div className="d-flex align-items-center gap-2">
-                          <BadgeAvatar
-                            avatarUrl={user.avatarUrl ? (getFileUrl(user.avatarUrl) ?? user.avatarUrl) : undefined}
-                            name={user.fullName}
-                            badge={getBadgeFromRole(user.role)}
-                            size="sm"
-                          />
+                          {user.avatarUrl ? (
+                            <img
+                              src={getFileUrl(user.avatarUrl) ?? user.avatarUrl}
+                              alt={user.fullName}
+                              style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                            />
+                          ) : (
+                            <div style={{
+                              width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
+                              background: 'var(--lx-cream)', border: '1.5px solid var(--lx-cream-border)',
+                              display: 'flex', alignItems: 'center', justifyContent: 'center',
+                              fontSize: 13, fontWeight: 700, color: 'var(--lx-brown-mid)',
+                            }}>
+                              {user.fullName?.charAt(0).toUpperCase() || '?'}
+                            </div>
+                          )}
                           <div>
                             <p style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--lx-text)', margin: '0 0 1px' }}>
                               {user.fullName}
@@ -318,7 +338,7 @@ const AdminUsers: React.FC = () => {
                               className="lx-btn lx-btn-outline lx-btn-sm"
                               style={{ color: 'var(--lx-green)', borderColor: 'rgba(45, 95, 63, 0.20)' }}
                               onClick={() => handleUnbanUser(String(user.id))}
-                              title="Unban User"
+                              title="Débannir l'utilisateur"
                             >
                               <i className="isax isax-shield-tick" />
                             </button>
@@ -327,14 +347,14 @@ const AdminUsers: React.FC = () => {
                               className="lx-btn lx-btn-outline lx-btn-sm"
                               style={{ color: 'var(--lx-gold)', borderColor: 'rgba(124, 179, 66, 0.20)' }}
                               onClick={() => handleBanUser(String(user.id))}
-                              title="Ban User"
+                              title="Bannir l'utilisateur"
                               disabled={user.role === 'ADMIN'}
                             >
                               <i className="isax isax-shield-cross" />
                             </button>
                           )}
                           <Popconfirm
-                            title="Delete User"
+                            title="Supprimer l'utilisateur"
                             description="Are you sure? This action cannot be undone."
                             onConfirm={() => handleDeleteUser(String(user.id))}
                             okText="Yes, Delete"
@@ -348,7 +368,7 @@ const AdminUsers: React.FC = () => {
                                 color: '#8B2335',
                                 border: '1.5px solid rgba(139, 35, 53, 0.15)',
                               }}
-                              title="Delete User"
+                              title="Supprimer l'utilisateur"
                               disabled={user.role === 'ADMIN'}
                             >
                               <i className="isax isax-trash" />
@@ -424,7 +444,7 @@ const AdminUsers: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
                 <button type="button" className="lx-btn lx-btn-gold" onClick={() => {
                   setCreateSuccess(false);
-                  setCreateForm({ fullName: '', email: '', role: 'STUDENT' });
+                  setCreateForm({ fullName: '', email: '', role: 'STUDENT' as string });
                   setCreateError(null);
                 }}>
                   {t('admin.users.createAnother', 'Create Another')}
@@ -504,9 +524,12 @@ const AdminUsers: React.FC = () => {
                       cursor: 'pointer', appearance: 'auto',
                     }}
                   >
-                    <option value="STUDENT">{t('common.student', 'Student')}</option>
-                    <option value="INSTRUCTOR">{t('common.instructor', 'Instructor')}</option>
-                    <option value="ADMIN">{t('common.admin', 'Admin')}</option>
+                    <option value="STUDENT">Apprenant</option>
+                    <option value="INSTRUCTOR">Formateur</option>
+                    <option value="COORDINATEUR">Coordinateur</option>
+                    <option value="CHEF_DE_MATIERE">Chef de Matière</option>
+                    <option value="CHEF_DE_PROJET">Chef de Projet</option>
+                    <option value="ADMIN">Administrateur</option>
                   </select>
                 </div>
 

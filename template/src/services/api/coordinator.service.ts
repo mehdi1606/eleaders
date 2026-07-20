@@ -1,5 +1,5 @@
 import api from './axios.config';
-import { Page, StudentSummary, StudentDetail, StudentDocument } from './types';
+import { Page, StudentSummary, StudentDetail, StudentDocument, StudentQuizAttemptSummary } from './types';
 
 class CoordinatorService {
   async getStudents(params: { status?: string; search?: string; page?: number; size?: number }): Promise<Page<StudentSummary>> {
@@ -30,6 +30,15 @@ class CoordinatorService {
   async reject(studentId: string, reason?: string): Promise<StudentSummary> {
     const response = await api.post<StudentSummary>(`/coordinator/students/${studentId}/reject`, null, { params: { reason } });
     return response.data;
+  }
+
+  async getStudentAttempts(studentId: string): Promise<StudentQuizAttemptSummary[]> {
+    const response = await api.get<StudentQuizAttemptSummary[]>(`/coordinator/students/${studentId}/quiz-attempts`);
+    return response.data;
+  }
+
+  async grantAttempt(studentId: string, quizId: string): Promise<void> {
+    await api.post(`/coordinator/students/${studentId}/quizzes/${quizId}/grant-attempt`);
   }
 }
 

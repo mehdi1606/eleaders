@@ -144,18 +144,6 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     @Transactional
-    public void sendSubscriptionNotification(User user, String title, String message) {
-        createNotification(
-                user,
-                title,
-                message,
-                NotificationType.SUBSCRIPTION,
-                "/subscription"
-        );
-    }
-
-    @Override
-    @Transactional
     public void sendMessageNotification(User user, String senderName, String preview, UUID senderId) {
         createNotification(
                 user,

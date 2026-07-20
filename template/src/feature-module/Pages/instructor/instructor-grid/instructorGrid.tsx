@@ -25,7 +25,7 @@ const InstructorGrid = () => {
 
   return (
     <>
-      <Breadcrumb title="Instructor Grid" />
+      <Breadcrumb title="Grille des formateurs" />
       <>
         {/* Instructor */}
         <section className="course-content">
@@ -361,7 +361,7 @@ const InstructorGrid = () => {
                               <input
                                 type="text"
                                 className="form-control"
-                                placeholder="Search"
+                                placeholder="Rechercher"
                               />
                             </div>
                           </div>
@@ -416,7 +416,7 @@ const InstructorGrid = () => {
                               Rolands Granger
                             </Link>
                           </h3>
-                          <span className="designation">Developer</span>
+                          <span className="designation">Développeur</span>
                         </div>
                         <div className="d-flex justify-content-between align-items-center instructor-bottom">
                           <div className="d-flex align-items-center">
@@ -692,7 +692,7 @@ const InstructorGrid = () => {
                               Kevin Leonard
                             </Link>
                           </h3>
-                          <span className="designation">Developer</span>
+                          <span className="designation">Développeur</span>
                         </div>
                         <div className="d-flex justify-content-between align-items-center instructor-bottom">
                           <div className="d-flex align-items-center">

@@ -183,7 +183,7 @@ const AdminPendingCourses = () => {
                     <td>{levelBadge(course.level)}</td>
                     <td>
                       {!course.requiresPurchase ? (
-                        <span className="lx-badge badge-success">Free</span>
+                        <span className="lx-badge badge-success">Gratuit</span>
                       ) : (
                         <span style={{ fontWeight: 600, color: 'var(--lx-text)' }}>{formatCurrency(course.price)}</span>
                       )}
@@ -196,7 +196,7 @@ const AdminPendingCourses = () => {
                         <Link
                           to={`${all_routes.courseDetails}/${course.slug || course.id}`}
                           className="lx-btn lx-btn-outline lx-btn-sm"
-                          title="Preview Course"
+                          title="Aperçu du cours"
                         >
                           <i className="isax isax-eye" />
                         </Link>
@@ -204,7 +204,7 @@ const AdminPendingCourses = () => {
                           className="lx-btn lx-btn-sm"
                           style={{ background: 'rgba(45, 95, 63, 0.1)', color: '#2F6F8F', border: '1px solid rgba(45, 95, 63, 0.15)' }}
                           onClick={() => handleApproveCourse(course.id)}
-                          title="Approve & Publish"
+                          title="Approuver et publier"
                         >
                           <i className="isax isax-tick-circle" />
                         </button>
@@ -212,7 +212,7 @@ const AdminPendingCourses = () => {
                           className="lx-btn lx-btn-sm"
                           style={{ background: 'rgba(139, 35, 53, 0.08)', color: '#8B2335', border: '1px solid rgba(139, 35, 53, 0.12)' }}
                           onClick={() => handleRejectCourse(course.id)}
-                          title="Reject"
+                          title="Rejeter"
                         >
                           <i className="isax isax-close-circle" />
                         </button>

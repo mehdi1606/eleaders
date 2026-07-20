@@ -3,53 +3,65 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { all_routes } from '../../router/all_routes'
 
+const FORMATION_LINKS = [
+  { label: 'Toutes les formations', to: 'courseList' },
+  { label: 'Programme Digital Skills', to: 'courseList' },
+  { label: 'Certification Stellantis', to: 'courseList' },
+  { label: 'Mon espace apprenant', to: 'studentDashboard' },
+]
+
+const APROPOS_LINKS = [
+  { label: 'JLM Alumni', to: 'about_us' },
+  { label: 'Nos partenaires', to: 'about_us' },
+  { label: 'Actualités', to: 'blogGrid' },
+  { label: 'Contact', to: 'contactUs' },
+]
+
+const LEGAL_LINKS = [
+  { label: "Conditions d'utilisation", to: 'termsConditions' },
+  { label: 'Politique de confidentialité', to: 'privacyPolicy' },
+]
+
 const Footer = () => {
     const { t } = useTranslation()
     const route = all_routes
 
     return (
         <footer className="sl-footer" style={{ position: 'relative', overflow: 'hidden' }}>
-            {/* Decorative toile cover as ultra-faint footer bg */}
-            <div
-                style={{
-                    position: 'absolute', inset: 0,
-                    backgroundImage: `url(${process.env.PUBLIC_URL}/assets/img/cover/A5 cover.jpg)`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center top',
-                    opacity: 0.03,
-                    pointerEvents: 'none',
-                    zIndex: 0,
-                }}
-            />
+            {/* Geometric pattern overlay */}
+            <div aria-hidden="true" style={{
+                position: 'absolute', inset: 0,
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='rgba(124,179,66,0.06)' stroke-width='1'/%3E%3Ccircle cx='100' cy='100' r='50' fill='none' stroke='rgba(124,179,66,0.04)' stroke-width='1'/%3E%3C/svg%3E")`,
+                backgroundRepeat: 'repeat',
+                backgroundSize: '200px 200px',
+                pointerEvents: 'none',
+                zIndex: 0,
+            }} />
 
             <div className="container" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="row row-gap-5">
 
                     {/* ── Brand column ── */}
                     <div className="col-lg-4">
-                        {/* E-leaders wordmark */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '0.5rem' }}>
-                            <div style={{
-                                width: 52, height: 52, borderRadius: 12, flexShrink: 0,
-                                background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                color: '#fff', fontWeight: 800, fontSize: 26, fontFamily: '"Montserrat", sans-serif',
-                            }}>E</div>
-                            <div>
-                                <div className="sl-footer__brand-name">E-leaders</div>
-                                <div className="sl-footer__brand-sub">by jlmalumni</div>
-                            </div>
+                        <div style={{ marginBottom: '0.5rem' }}>
+                            <img
+                                src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs-blanc.webp`}
+                                alt="E-Leaders by JLM Alumni"
+                                style={{ height: 44, width: 'auto', objectFit: 'contain' }}
+                                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                            />
                         </div>
 
                         <div className="sl-footer__divider" />
 
                         <p className="sl-footer__description">
-                            {t('footer.descriptionLong', "Plateforme de formation gratuite pour les étudiants : des cours encadrés, un suivi de progression et un accompagnement de proximité par les coordinateurs.")}
+                            {t('footer.descriptionLong', "Programme gratuit de formation aux compétences digitales pour les jeunes marocains — 120 bénéficiaires par an, en partenariat avec Stellantis et JLM Alumni.")}
                         </p>
                         <div className="sl-footer__tagline">former les leaders de demain</div>
 
                         <div className="sl-footer__social">
                             <a href="#" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
+                            <a href="#" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in" /></a>
                             <a href="#" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
                         </div>
                     </div>
@@ -58,31 +70,43 @@ const Footer = () => {
                     <div className="col-lg-8">
                         <div className="row row-gap-4">
                             <div className="col-6 col-md-4">
-                                <div className="sl-footer__heading">{t('footer.learn', 'Learn')}</div>
+                                <div className="sl-footer__heading">Formation</div>
                                 <ul className="sl-footer__links">
-                                    <li><Link to={route.courseList}>{t('footer.allCourses', 'All Courses')}</Link></li>
-                                    <li><Link to={route.instructorList}>{t('footer.instructors', 'Instructors')}</Link></li>
-                                    <li><Link to={route.courseGrid}>{t('student.certificates.title', 'Certificates')}</Link></li>
+                                    {FORMATION_LINKS.map(l => (
+                                        <li key={l.label}>
+                                            <Link to={(route as Record<string, string>)[l.to] || '#'}>{l.label}</Link>
+                                        </li>
+                                    ))}
                                 </ul>
                             </div>
                             <div className="col-6 col-md-4">
-                                <div className="sl-footer__heading">{t('footer.academy', 'Academy')}</div>
+                                <div className="sl-footer__heading">À propos</div>
                                 <ul className="sl-footer__links">
-                                    <li><Link to={route.about_us}>{t('footer.about', 'About Us')}</Link></li>
-                                    <li><Link to={route.instructorList}>{t('footer.ourArtists', 'Our Artists')}</Link></li>
-                                    <li><Link to={route.blogGrid}>{t('footer.journal', 'Journal')}</Link></li>
-                                    <li><Link to={route.FAQ}>{t('footer.faq', 'FAQs')}</Link></li>
-                                    <li><Link to={route.contactUs}>{t('footer.contact', 'Contact')}</Link></li>
+                                    {APROPOS_LINKS.map(l => (
+                                        <li key={l.label}>
+                                            <Link to={(route as Record<string, string>)[l.to] || '#'}>{l.label}</Link>
+                                        </li>
+                                    ))}
                                 </ul>
                             </div>
                             <div className="col-6 col-md-4">
-                                <div className="sl-footer__heading">{t('footer.legal', 'Legal')}</div>
+                                <div className="sl-footer__heading">Légal</div>
                                 <ul className="sl-footer__links">
-                                    <li><Link to={route.termsConditions}>{t('footer.termsOfUse', 'Terms of Use')}</Link></li>
-                                    <li><Link to={route.privacyPolicy}>{t('footer.privacy', 'Privacy Policy')}</Link></li>
-                                    <li><Link to="#">{t('footer.cookiePolicy', 'Cookie Policy')}</Link></li>
-                                    <li><Link to="#">{t('footer.refundPolicy', 'Refund Policy')}</Link></li>
+                                    {LEGAL_LINKS.map(l => (
+                                        <li key={l.label}>
+                                            <Link to={(route as Record<string, string>)[l.to] || '#'}>{l.label}</Link>
+                                        </li>
+                                    ))}
                                 </ul>
+                                <div style={{ marginTop: '1.5rem' }}>
+                                    <div className="sl-footer__heading" style={{ marginBottom: '0.75rem' }}>Partenaires</div>
+                                    <div style={{ color: 'rgba(245,246,248,0.5)', fontSize: 12, lineHeight: 1.9, letterSpacing: '0.02em' }}>
+                                        Stellantis<br />
+                                        JLM Alumni<br />
+                                        Mikafric<br />
+                                        INDH
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -91,18 +115,13 @@ const Footer = () => {
 
                 {/* ── Bottom bar ── */}
                 <div className="sl-footer__border" />
-                <div className="d-flex flex-column align-items-center gap-4">
-
-                    {/* Copyright + links row */}
-                    <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 w-100">
-                        <p className="sl-footer__copy mb-0">
-                            © {new Date().getFullYear()} E-leaders By jlmalumni. {t('footer.allRightsReserved', 'All rights reserved.')}
-                        </p>
-                        <div className="sl-footer__bottom-links">
-                            <Link to={route.termsConditions}>{t('footer.terms', 'Terms')}</Link>
-                            <Link to={route.privacyPolicy}>{t('footer.privacy', 'Privacy')}</Link>
-                            <Link to="#">{t('footer.cookies', 'Cookies')}</Link>
-                        </div>
+                <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 w-100 pb-4">
+                    <p className="sl-footer__copy mb-0">
+                        © {new Date().getFullYear()} E-leaders by JLM Alumni. Tous droits réservés.
+                    </p>
+                    <div className="sl-footer__bottom-links">
+                        <Link to={route.termsConditions}>Conditions</Link>
+                        <Link to={route.privacyPolicy}>Confidentialité</Link>
                     </div>
                 </div>
             </div>

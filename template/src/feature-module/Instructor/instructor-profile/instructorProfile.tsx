@@ -123,49 +123,49 @@ const InstructorProfile = () => {
           </h6>
           <div className="row g-4">
             <div className="col-md-4">
-              <FieldCard label="First Name">
+              <FieldCard label="Prénom">
                 <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>{nameParts.firstName}</span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Last Name">
+              <FieldCard label="Nom">
                 <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>{nameParts.lastName}</span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Registration Date">
+              <FieldCard label="Date d'inscription">
                 <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>{formatDate(user?.createdAt)}</span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Role">
+              <FieldCard label="Rôle">
                 <span className="lx-badge badge-success">{user?.role || 'INSTRUCTOR'}</span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Phone Number">
+              <FieldCard label="Numéro de téléphone">
                 <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>{user?.phone || 'Not provided'}</span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Email">
+              <FieldCard label="E-mail">
                 <span className="d-inline-flex align-items-center gap-2" style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>
                   {user?.email || 'N/A'}
                   {user?.isEmailVerified && (
-                    <i className="isax isax-verify5" style={{ color: 'var(--lx-green)', fontSize: 16 }} title="Verified" />
+                    <i className="isax isax-verify5" style={{ color: 'var(--lx-green)', fontSize: 16 }} title="Vérifié" />
                   )}
                 </span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Account Status">
+              <FieldCard label="Statut du compte">
                 <span className={`lx-badge ${user?.isEmailVerified ? 'badge-success' : 'badge-warning'}`}>
                   {user?.isEmailVerified ? 'Verified' : 'Pending Verification'}
                 </span>
               </FieldCard>
             </div>
             <div className="col-md-4">
-              <FieldCard label="Subscription Status">
+              <FieldCard label="Statut de l'abonnement">
                 <span
                   className={`lx-badge ${
                     user?.subscriptionStatus === 'ACTIVE' ? 'badge-success' :
@@ -179,7 +179,7 @@ const InstructorProfile = () => {
             </div>
             {user?.subscriptionEndDate && (
               <div className="col-md-4">
-                <FieldCard label="Subscription Ends">
+                <FieldCard label="Fin de l'abonnement">
                   <span style={{ fontSize: 14, color: 'var(--lx-text)', fontWeight: 500 }}>{formatDate(user.subscriptionEndDate)}</span>
                 </FieldCard>
               </div>

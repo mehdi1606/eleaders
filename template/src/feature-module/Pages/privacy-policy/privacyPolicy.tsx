@@ -38,12 +38,12 @@ const privacySections = [
     num: '01', icon: 'fa-building', title: 'Who We Are',
     content: (
       <>
-        <p style={bodyTxt}>This platform is operated by <strong style={{ color: BURG }}>Sara Cake Artist Academy</strong> — a premium online education platform dedicated to pastry arts, formation, and culinary science.</p>
+        <p style={bodyTxt}>This platform is operated by <strong style={{ color: BURG }}>E-Leaders by JLM Alumni</strong> — a digital skills programme for youth insertion, run by JLM Alumni in partnership with Stellantis.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 10 }}>
           {[
-            { icon: 'fa-building', label: 'Legal Entity', value: 'Sara Alaoui / E-leaders' },
-            { icon: 'fa-location-dot', label: 'Address', value: 'Available on request' },
-            { icon: 'fa-envelope', label: 'Email', value: 'contact@saralowe.com' },
+            { icon: 'fa-building', label: 'Operator', value: 'JLM Alumni — E-Leaders' },
+            { icon: 'fa-location-dot', label: 'Address', value: 'Complexe INDH, Sidi Maarouf, Casablanca' },
+            { icon: 'fa-envelope', label: 'Email', value: 'contact@e-leaders.ma' },
           ].map((item, i) => (
             <div key={i} style={{ padding: '12px 14px', borderRadius: 12, background: `rgba(24,24,24,0.03)`, border: `1px solid rgba(24,24,24,0.1)` }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
@@ -177,7 +177,7 @@ const privacySections = [
         <div style={{ ...alertBox, display: 'flex', alignItems: 'center', gap: 12 }}>
           <i className="fa-solid fa-envelope" style={{ color: GOLD, fontSize: 18, flexShrink: 0 }} />
           <p style={{ margin: 0, fontSize: 14, color: '#4b5563' }}>
-            To exercise your rights, contact us at: <strong style={{ color: BURG }}>contact@saralowe.com</strong>
+            To exercise your rights, contact us at: <strong style={{ color: BURG }}>contact@e-leaders.ma</strong>
           </p>
         </div>
       </>
@@ -273,7 +273,7 @@ const refundSections = [
         <div style={{ ...alertBox, display: 'flex', alignItems: 'center', gap: 12 }}>
           <i className="fa-solid fa-clock" style={{ color: GOLD, fontSize: 18, flexShrink: 0 }} />
           <p style={{ margin: 0, fontSize: 14, color: '#4b5563' }}>
-            Refund requests must be submitted <strong style={{ color: BURG }}>within 7 days</strong> to: <strong style={{ color: BURG }}>contact@saralowe.com</strong>
+            Refund requests must be submitted <strong style={{ color: BURG }}>within 7 days</strong> to: <strong style={{ color: BURG }}>contact@e-leaders.ma</strong>
           </p>
         </div>
       </>
@@ -374,7 +374,7 @@ const PrivacyPolicy: React.FC = () => {
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(197,145,62,0.12)', border: '1px solid rgba(197,145,62,0.25)', borderRadius: 30, padding: '6px 18px', marginBottom: 20 }}>
             <i className={`fa-solid ${isPrivacy ? 'fa-lock' : 'fa-rotate-left'}`} style={{ color: GOLD, fontSize: 12 }} />
-            <span style={{ color: GOLD_L, fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>Sara Cake Artist Academy</span>
+            <span style={{ color: GOLD_L, fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>E-Leaders by JLM Alumni</span>
           </div>
 
           <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,5vw,52px)', fontWeight: 800, color: '#fff', lineHeight: 1.2, marginBottom: 16, textShadow: '0 2px 24px rgba(0,0,0,0.4)', transition: 'all 0.3s' }}>
@@ -387,8 +387,8 @@ const PrivacyPolicy: React.FC = () => {
 
           {/* Tab switcher inside hero */}
           <div style={{ display: 'inline-flex', gap: 8, padding: '6px', borderRadius: 50, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', marginBottom: 28 }}>
-            <TabPill active={isPrivacy}  icon="fa-lock"         label="Privacy Policy" onClick={() => setActiveTab('privacy')} />
-            <TabPill active={!isPrivacy} icon="fa-rotate-left"  label="Refund Policy"  onClick={() => setActiveTab('refund')}  />
+            <TabPill active={isPrivacy}  icon="fa-lock"         label="Politique de confidentialité" onClick={() => setActiveTab('privacy')} />
+            <TabPill active={!isPrivacy} icon="fa-rotate-left"  label="Politique de remboursement"  onClick={() => setActiveTab('refund')}  />
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 16px', borderRadius: 20, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>

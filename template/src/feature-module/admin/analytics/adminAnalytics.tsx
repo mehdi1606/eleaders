@@ -1,177 +1,242 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ReactApexChart from 'react-apexcharts';
+import { ApexOptions } from 'apexcharts';
+import { Spin } from 'antd';
 import LuxuryDashboardLayout from '../../../components/LuxuryDashboardLayout';
+import { useAppDispatch, useAppSelector } from '../../../core/redux/hooks';
+import { fetchAdminDashboard } from '../../../core/redux/adminSlice';
 import { adminService } from '../../../services/api/admin.service';
-import { extractApiError } from '../../../services/api/error.utils';
 
-type Period = 'WEEK' | 'MONTH' | 'QUARTER' | 'YEAR';
-
-const STAT_CARDS = [
-  { key: 'totalRevenue',        label: 'Total Revenue',          icon: 'isax-dollar-circle',  color: '#C9A227' },
-  { key: 'totalUsers',          label: 'Total Users',            icon: 'isax-people',         color: '#3B82F6' },
-  { key: 'activeSubscriptions', label: 'Active Subscriptions',   icon: 'isax-medal-star',     color: '#10B981' },
-  { key: 'coursesSold',         label: 'Courses Sold',           icon: 'isax-book-1',         color: '#8B5CF6' },
-];
+type Period = 'week' | 'month' | 'quarter' | 'year';
 
 const AdminAnalytics: React.FC = () => {
-  const { t } = useTranslation()
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [period, setPeriod] = useState<Period>('MONTH');
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const { dashboard, isLoading } = useAppSelector((s) => s.admin);
+  const [period, setPeriod] = useState<Period>('month');
+  const [analytics, setAnalytics] = useState<any>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+
+  useEffect(() => { dispatch(fetchAdminDashboard()); }, [dispatch]);
 
   useEffect(() => {
     (async () => {
-      setLoading(true);
-      setError('');
+      setAnalyticsLoading(true);
       try {
-        const res = await adminService.getAnalytics(period);
-        setData(res);
-      } catch (err) {
-        setError(extractApiError(err));
+        const res = await adminService.getAnalytics(period.toUpperCase() as any);
+        setAnalytics(res);
+      } catch {
+        /* ignore */
       } finally {
-        setLoading(false);
+        setAnalyticsLoading(false);
       }
     })();
   }, [period]);
 
-  const revenueChart = data?.revenueByDay ? {
-    chart: { type: 'area' as const, height: 220, toolbar: { show: false }, sparkline: { enabled: false } },
-    dataLabels: { enabled: false },
-    stroke: { curve: 'smooth' as const, width: 2 },
-    fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
-    colors: ['#C9A227'],
-    xaxis: { categories: data.revenueByDay.map((d: any) => d.date), labels: { style: { fontSize: '11px' } } },
-    yaxis: { labels: { formatter: (v: number) => `${v.toFixed(0)}` } },
-    tooltip: { theme: 'dark' },
-    series: [{ name: 'Revenue', data: data.revenueByDay.map((d: any) => d.amount) }],
-  } : null;
+  /* ── Prefecture bar chart ── */
+  const prefLabels  = dashboard?.prefectureStats?.map((p) => p.prefectureName) || [];
+  const prefCounts  = dashboard?.prefectureStats?.map((p) => p.studentCount)   || [];
 
-  const usersChart = data?.usersByDay ? {
-    chart: { type: 'bar' as const, height: 220, toolbar: { show: false } },
+  const prefectureOptions: ApexOptions = {
+    chart:       { type: 'bar', height: 280, toolbar: { show: false }, background: 'transparent' },
+    colors:      ['#7CB342'],
+    plotOptions: { bar: { borderRadius: 5, columnWidth: '55%' } },
+    dataLabels:  { enabled: false },
+    xaxis: { categories: prefLabels, labels: { style: { colors: '#8B6D75', fontSize: '12px' }, rotate: -35 } },
+    yaxis: { labels: { style: { colors: '#8B6D75', fontSize: '12px' } } },
+    grid:  { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
+    tooltip: { y: { formatter: (v: number) => `${v} apprenants` } },
+  };
+  const prefectureSeries = [{ name: 'Apprenants', data: prefCounts }];
+
+  /* ── Enrollment trends area chart (from revenueHistory used for enrollment counts) ── */
+  const enrollMonths  = dashboard?.revenueHistory?.map((r) => r.month)                   || [];
+  const enrollCounts  = dashboard?.revenueHistory?.map((r) => r.enrollments ?? 0)        || [];
+
+  const enrollOptions: ApexOptions = {
+    chart:      { type: 'area', height: 240, toolbar: { show: false }, background: 'transparent' },
+    colors:     ['#F2A626'],
     dataLabels: { enabled: false },
-    colors: ['#3B82F6'],
-    xaxis: { categories: data.usersByDay.map((d: any) => d.date), labels: { style: { fontSize: '11px' } } },
-    series: [{ name: 'New Users', data: data.usersByDay.map((d: any) => d.count) }],
-    tooltip: { theme: 'dark' },
-  } : null;
+    stroke:     { curve: 'smooth', width: 2 },
+    fill: {
+      type: 'gradient',
+      gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05, stops: [0, 90, 100] },
+    },
+    xaxis: { categories: enrollMonths, labels: { style: { colors: '#8B6D75', fontSize: '11px' } } },
+    yaxis: { labels: { style: { colors: '#8B6D75', fontSize: '11px' } } },
+    grid:  { borderColor: 'rgba(24,24,24,0.08)', strokeDashArray: 4 },
+    tooltip: { y: { formatter: (v: number) => `${v} inscriptions` } },
+  };
+  const enrollSeries = [{ name: 'Inscriptions', data: enrollCounts }];
+
+  /* ── Users by role donut chart ── */
+  const roleLabels = ['Apprenants', 'Formateurs', 'Coordinateurs', 'Chefs Projet', 'Admins'];
+  const roleSeries = [
+    analytics?.totalStudents    ?? 0,
+    analytics?.totalInstructors ?? 0,
+    analytics?.totalCoordinators ?? 0,
+    analytics?.totalChefsProjets ?? 0,
+    analytics?.totalAdmins       ?? 0,
+  ];
+  const roleOptions: ApexOptions = {
+    chart:  { type: 'donut', height: 240, background: 'transparent' },
+    labels: roleLabels,
+    colors: ['#7CB342', '#2F6F8F', '#7B4F9E', '#C0392B', '#181818'],
+    legend: { position: 'bottom', fontSize: '12px' },
+    dataLabels: { enabled: true, formatter: (v: number) => `${v.toFixed(0)}%` },
+    plotOptions: { pie: { donut: { size: '65%' } } },
+    tooltip: { y: { formatter: (v: number) => `${v} utilisateurs` } },
+  };
+
+  const periodLabels: Record<Period, string> = {
+    week: 'Semaine',
+    month: 'Mois',
+    quarter: 'Trimestre',
+    year: 'Année',
+  };
+
+  const statCards = [
+    { label: 'Apprenants',              value: analytics?.totalStudents ?? dashboard?.totalUsers ?? 0,       icon: 'isax-user',         color: '#7CB342' },
+    { label: 'Nouvelles inscriptions',  value: analytics?.newEnrollments ?? 0,                               icon: 'isax-book-1',       color: '#F2A626' },
+    { label: 'Formateurs actifs',       value: analytics?.totalInstructors ?? 0,                             icon: 'isax-teacher',      color: '#2F6F8F' },
+    { label: 'Formations publiées',     value: analytics?.publishedCourses ?? dashboard?.totalCourses ?? 0,  icon: 'isax-award',        color: '#7B4F9E' },
+  ];
 
   return (
     <LuxuryDashboardLayout>
-      <div className="container-fluid py-4">
-        {/* Header */}
-        <div className="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
-          <div>
-            <h5 className="fw-bold mb-1">Analytics</h5>
-            <p className="text-muted fs-13 mb-0">Platform performance overview</p>
-          </div>
-          <div className="btn-group">
-            {(['WEEK', 'MONTH', 'QUARTER', 'YEAR'] as Period[]).map((p) => (
-              <button
-                key={p}
-                className={`btn btn-sm ${period === p ? 'btn-dark' : 'btn-outline-secondary'}`}
-                onClick={() => setPeriod(p)}
-              >
-                {p.charAt(0) + p.slice(1).toLowerCase()}
-              </button>
+      {/* ── Header ── */}
+      <div className="lx-dashboard-welcome">
+        <div className="welcome-text">
+          <p className="welcome-greeting">E-Leaders</p>
+          <h4>Analytique de la plateforme</h4>
+          <p>Vue d'ensemble des données de formation et d'inscription.</p>
+        </div>
+        <div className="btn-group">
+          {(['week', 'month', 'quarter', 'year'] as Period[]).map((p) => (
+            <button
+              key={p}
+              onClick={() => setPeriod(p)}
+              className={`lx-btn lx-btn-sm ${period === p ? 'lx-btn-gold' : 'lx-btn-outline'}`}
+              style={{ minWidth: 90 }}
+            >
+              {periodLabels[p]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {isLoading || analyticsLoading ? (
+        <div className="d-flex justify-content-center py-5"><Spin size="large" /></div>
+      ) : (
+        <>
+          {/* ── Stat Cards ── */}
+          <div className="row g-4 mb-4">
+            {statCards.map((s, i) => (
+              <div key={i} className="col-md-6 col-xl-3">
+                <div className="lx-stat-card">
+                  <div className="stat-icon" style={{ background: `${s.color}18`, color: s.color }}>
+                    <i className={`isax ${s.icon}`} />
+                  </div>
+                  <div className="stat-info">
+                    <p className="stat-label">{s.label}</p>
+                    <h3 className="stat-value">{s.value.toLocaleString()}</h3>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
 
-        {error && <div className="alert alert-danger py-2 mb-4">{error}</div>}
-
-        {loading ? (
-          <div className="d-flex justify-content-center py-5">
-            <div className="spinner-border" style={{ color: 'var(--lx-primary)' }} />
-          </div>
-        ) : (
-          <>
-            {/* Stat cards */}
-            <div className="row g-3 mb-4">
-              {STAT_CARDS.map(({ key, label, icon, color }) => (
-                <div key={key} className="col-6 col-xl-3">
-                  <div className="card border-0 shadow-sm h-100">
-                    <div className="card-body p-3 d-flex align-items-center gap-3">
-                      <div className="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                        style={{ width: 44, height: 44, background: `${color}18` }}>
-                        <i className={`isax ${icon} fs-20`} style={{ color }} />
-                      </div>
-                      <div>
-                        <p className="text-muted fs-12 mb-0">{label}</p>
-                        <h5 className="fw-bold mb-0">
-                          {key === 'totalRevenue'
-                            ? `${(data?.[key] ?? 0).toLocaleString()} MAD`
-                            : (data?.[key] ?? 0).toLocaleString()}
-                        </h5>
-                      </div>
+          {/* ── Row 1: Prefecture chart + Role donut ── */}
+          <div className="row g-4 mb-4">
+            <div className="col-lg-7">
+              <div className="lx-card h-100">
+                <div className="lx-card-header">
+                  <h6>Apprenants par préfecture</h6>
+                </div>
+                <div className="lx-card-body" style={{ paddingTop: 8 }}>
+                  {prefLabels.length ? (
+                    <ReactApexChart options={prefectureOptions} series={prefectureSeries} type="bar" height={280} />
+                  ) : (
+                    <div className="lx-empty-state">
+                      <div className="empty-icon"><i className="isax isax-location" /></div>
+                      <p>Aucune donnée de préfecture disponible.</p>
                     </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Charts */}
-            <div className="row g-3 mb-4">
-              <div className="col-lg-7">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body p-4">
-                    <h6 className="fw-bold mb-3">Revenue Over Time</h6>
-                    {revenueChart ? (
-                      <ReactApexChart options={revenueChart} series={revenueChart.series} type="area" height={220} />
-                    ) : (
-                      <p className="text-muted fs-14">No data available.</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-5">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body p-4">
-                    <h6 className="fw-bold mb-3">New Users Over Time</h6>
-                    {usersChart ? (
-                      <ReactApexChart options={usersChart} series={usersChart.series} type="bar" height={220} />
-                    ) : (
-                      <p className="text-muted fs-14">No data available.</p>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
 
-            {/* Top courses */}
-            {data?.topCourses?.length > 0 && (
-              <div className="card border-0 shadow-sm">
-                <div className="card-body p-4">
-                  <h6 className="fw-bold mb-3">Top Courses</h6>
-                  <div className="table-responsive">
-                    <table className="table table-hover mb-0">
-                      <thead>
-                        <tr>
-                          <th>Course</th>
-                          <th>Enrollments</th>
-                          <th>Revenue</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data.topCourses.map((c: any) => (
-                          <tr key={c.courseId}>
-                            <td className="fw-semibold fs-14">{c.title}</td>
-                            <td className="fs-14">{c.enrollments}</td>
-                            <td className="fs-14 fw-semibold" style={{ color: 'var(--lx-gold)' }}>
-                              {c.revenue?.toFixed(2)} MAD
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+            <div className="col-lg-5">
+              <div className="lx-card h-100">
+                <div className="lx-card-header">
+                  <h6>Répartition par rôle</h6>
+                </div>
+                <div className="lx-card-body" style={{ paddingTop: 8 }}>
+                  {roleSeries.some((v) => v > 0) ? (
+                    <ReactApexChart options={roleOptions} series={roleSeries} type="donut" height={240} />
+                  ) : (
+                    <div className="lx-empty-state">
+                      <div className="empty-icon"><i className="isax isax-profile-2user" /></div>
+                      <p>Aucune donnée disponible.</p>
+                    </div>
+                  )}
                 </div>
               </div>
-            )}
-          </>
-        )}
-      </div>
+            </div>
+          </div>
+
+          {/* ── Row 2: Enrollment Trends ── */}
+          <div className="lx-card mb-4">
+            <div className="lx-card-header">
+              <h6>Tendance des inscriptions (12 derniers mois)</h6>
+            </div>
+            <div className="lx-card-body" style={{ paddingTop: 8 }}>
+              {enrollMonths.length ? (
+                <ReactApexChart options={enrollOptions} series={enrollSeries} type="area" height={240} />
+              ) : (
+                <div className="lx-empty-state">
+                  <div className="empty-icon"><i className="isax isax-chart" /></div>
+                  <p>Aucune donnée d'inscription disponible.</p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* ── Row 3: Top Courses ── */}
+          {dashboard?.topCourses && dashboard.topCourses.length > 0 && (
+            <div className="lx-card">
+              <div className="lx-card-header">
+                <h6>Formations les plus suivies</h6>
+              </div>
+              <div className="lx-card-body" style={{ padding: 0 }}>
+                <table className="lx-table">
+                  <thead>
+                    <tr>
+                      <th>Formation</th>
+                      <th style={{ textAlign: 'center' }}>Inscrits</th>
+                      <th style={{ textAlign: 'right' }}>Note moyenne</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dashboard.topCourses.map((c, i) => (
+                      <tr key={i}>
+                        <td style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--lx-brown)' }}>
+                          {c.course?.title || '—'}
+                        </td>
+                        <td style={{ textAlign: 'center' }}>{c.enrollmentsCount}</td>
+                        <td style={{ textAlign: 'right', fontWeight: 700, color: '#F2A626' }}>
+                          ★ {c.averageRating?.toFixed(1) ?? '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </>
+      )}
     </LuxuryDashboardLayout>
   );
 };

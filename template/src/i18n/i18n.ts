@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import axios from 'axios';
 
+import fr from './locales/fr.json';
 import en from './locales/en.json';
 import ar from './locales/ar.json';
 
@@ -33,16 +34,20 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
+      fr: { translation: fr },
       en: { translation: en },
       ar: { translation: ar },
     },
-    fallbackLng: 'en',
-    supportedLngs: ['en', 'ar'],
+    fallbackLng: 'fr',               // French is the default language
+    supportedLngs: ['fr', 'en', 'ar'],
+    load: 'languageOnly',            // normalise 'fr-FR' → 'fr' so codes match the switcher
     interpolation: { escapeValue: false },
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
-      lookupLocalStorage: 'i18nextLng',
+      // New key so stale 'en'(=French) caches from the old setup are ignored,
+      // letting everyone restart on the French default.
+      lookupLocalStorage: 'eleaders_lang',
     },
   });
 

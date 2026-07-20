@@ -23,8 +23,6 @@ public interface NotificationService {
 
     void sendCourseNotification(UUID courseId, String title, String message);
 
-    void sendSubscriptionNotification(User user, String title, String message);
-
     void sendMessageNotification(User user, String senderName, String preview, UUID senderId);
 
     void cleanupOldNotifications();

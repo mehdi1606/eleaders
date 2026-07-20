@@ -288,12 +288,12 @@ class InstructorService {
     return response.data;
   }
 
-  // Upload video file to self-hosted streaming backend
+  // Upload video file to the instructor lesson endpoint
   async uploadVideo(lessonId: string, file: File, onProgress?: (percent: number) => void): Promise<void> {
     const formData = new FormData();
-    formData.append('video', file); // field name must be 'video' (VideoStreamingController)
+    formData.append('file', file);
 
-    await apiMultipart.post(`/videos/${lessonId}/upload`, formData, {
+    await apiMultipart.post(`/instructor/lessons/${lessonId}/video`, formData, {
       timeout: 0, // no timeout — large files can take minutes
       onUploadProgress: (progressEvent) => {
         if (onProgress && progressEvent.total) {

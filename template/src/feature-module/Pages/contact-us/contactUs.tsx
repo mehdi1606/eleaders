@@ -1,192 +1,60 @@
 /**
- * ContactUs — E-leaders Academy
- * Luxury public contact page — EN / AR bilingual, no maps
- * Messages submitted to POST /api/v1/public/contact (no auth required)
- * Messages appear in Admin → Support Tickets → Contact Messages tab
+ * ContactUs — E-Leaders by JLM Alumni
+ * Candidature & contact — adresse JLM Alumni, réseaux sociaux, formulaire de candidature
  */
 import React, { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { contactService, ContactMessagePayload } from '../../../services/api/ticket.service'
 
-// ── Palette (matches home / about pages) ────────────────────────────────────
-const BURGUNDY  = '#4E7D2C'
-const GOLD      = '#7CB342'
-const CREAM     = '#FAF6F0'
-const CREAM2    = '#EDE0D4'
-const TEXT      = '#2C1A10'
-const TEXT_MUTED = '#7A6555'
+const VERT    = '#4E7D2C'
+const VERT_B  = '#7CB342'
+const AMBRE   = '#F2A626'
+const INK     = '#181818'
+const CLOUD   = '#F5F6F8'
+const SLATE   = '#6C727F'
+const LINE    = '#E6E8EC'
 
-// ── Bilingual content ────────────────────────────────────────────────────────
-const content = {
-  en: {
-    hero: {
-      eyebrow:  'Get In Touch',
-      title:    'Contact E-leaders Academy',
-      subtitle: 'Have a question, a collaboration idea, or want to join our community? We\'d love to hear from you.',
-    },
-    info: [
-      {
-        icon: '✉',
-        label: 'Email',
-        value: 'contact@saralowe.com',
-        href:  'mailto:contact@saralowe.com',
-      },
-      {
-        icon: '📱',
-        label: 'WhatsApp',
-        value: '+212 600 000 000',
-        href:  'https://wa.me/212600000000',
-      },
-      {
-        icon: '📸',
-        label: 'Instagram',
-        value: '@saralowe.academy',
-        href:  'https://instagram.com/saralowe.academy',
-      },
-    ],
-    form: {
-      title:       'Send Us a Message',
-      subtitle:    'We typically respond within 24–48 hours.',
-      name:        'Full Name',
-      namePh:      'Chef Sara Alawi',
-      email:       'Email Address',
-      emailPh:     'you@example.com',
-      phone:       'Phone / WhatsApp (optional)',
-      phonePh:     '+212 6 00 00 00 00',
-      subject:     'Subject',
-      subjectPh:   'Course inquiry, collaboration…',
-      message:     'Your Message',
-      messagePh:   'Tell us how we can help you…',
-      send:        'Send Message',
-      sending:     'Sending…',
-      successTitle: 'Message Sent!',
-      successText:  'Thank you for reaching out. Our team will get back to you within 24–48 hours.',
-      sendAnother:  'Send Another Message',
-      required:     'Required field',
-      errorFill:    'Please fill in all required fields.',
-      errorFailed:  'Something went wrong. Please try again.',
-    },
-    promise: {
-      title:  'Our Promise to You',
-      items: [
-        { icon: '⏱', heading: 'Fast Response',    body: 'We reply to every message within 48 hours, guaranteed.' },
-        { icon: '🌍', heading: 'Arabic & English', body: 'Our team is fully bilingual — write to us in either language.' },
-        { icon: '🎂', heading: 'Expert Advice',    body: 'Questions about courses or pastry techniques get answered by Chef Sara herself.' },
-      ],
-    },
-  },
-  ar: {
-    hero: {
-      eyebrow:  'تواصل معنا',
-      title:    'تواصل مع أكاديمية E-leaders',
-      subtitle: 'هل لديك سؤال، أو فكرة للتعاون، أو ترغب في الانضمام إلى مجتمعنا؟ يسعدنا سماعك.',
-    },
-    info: [
-      {
-        icon: '✉',
-        label: 'البريد الإلكتروني',
-        value: 'contact@saralowe.com',
-        href:  'mailto:contact@saralowe.com',
-      },
-      {
-        icon: '📱',
-        label: 'واتساب',
-        value: '+212 600 000 000',
-        href:  'https://wa.me/212600000000',
-      },
-      {
-        icon: '📸',
-        label: 'إنستغرام',
-        value: '@saralowe.academy',
-        href:  'https://instagram.com/saralowe.academy',
-      },
-    ],
-    form: {
-      title:       'أرسل لنا رسالة',
-      subtitle:    'نرد عادةً في غضون 24-48 ساعة.',
-      name:        'الاسم الكامل',
-      namePh:      'الشيف سارة العلوي',
-      email:       'البريد الإلكتروني',
-      emailPh:     'you@example.com',
-      phone:       'الهاتف / واتساب (اختياري)',
-      phonePh:     '+212 6 00 00 00 00',
-      subject:     'الموضوع',
-      subjectPh:   'استفسار عن دورة، تعاون...',
-      message:     'رسالتك',
-      messagePh:   'أخبرنا كيف يمكننا مساعدتك...',
-      send:        'إرسال الرسالة',
-      sending:     'جارٍ الإرسال...',
-      successTitle: 'تم إرسال الرسالة!',
-      successText:  'شكراً لتواصلك معنا. سيرد فريقنا خلال 24-48 ساعة.',
-      sendAnother:  'إرسال رسالة أخرى',
-      required:     'حقل مطلوب',
-      errorFill:    'يرجى ملء جميع الحقول المطلوبة.',
-      errorFailed:  'حدث خطأ. يرجى المحاولة مرة أخرى.',
-    },
-    promise: {
-      title:  'وعدنا لك',
-      items: [
-        { icon: '⏱', heading: 'استجابة سريعة',        body: 'نرد على كل رسالة خلال 48 ساعة، مضمون.' },
-        { icon: '🌍', heading: 'عربي وإنجليزي',        body: 'فريقنا ثنائي اللغة بالكامل — راسلنا بأي لغة تشاء.' },
-        { icon: '🎂', heading: 'نصائح متخصصة',         body: 'تُجاب أسئلة الدورات وتقنيات المعجنات من الشيف سارة شخصياً.' },
-      ],
-    },
-  },
-}
-
-// ── Input style ──────────────────────────────────────────────────────────────
 const inputSt: React.CSSProperties = {
-  width: '100%',
-  padding: '13px 16px',
-  border: `1.5px solid rgba(24,24,24,0.15)`,
-  borderRadius: 10,
-  fontSize: 15,
-  outline: 'none',
-  background: '#fff',
-  color: TEXT,
-  fontFamily: 'inherit',
-  transition: 'border-color 0.2s',
-  boxSizing: 'border-box',
+  width: '100%', padding: '13px 16px',
+  border: `1.5px solid ${LINE}`,
+  borderRadius: 10, fontSize: 15, outline: 'none',
+  background: '#fff', color: INK, fontFamily: 'inherit',
+  transition: 'border-color 0.2s', boxSizing: 'border-box',
 }
 
-// ── Label style ──────────────────────────────────────────────────────────────
 const labelSt: React.CSSProperties = {
-  display: 'block',
-  fontSize: 13,
-  fontWeight: 600,
-  color: TEXT_MUTED,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  marginBottom: 7,
+  display: 'block', fontSize: 12, fontWeight: 700,
+  color: SLATE, letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 7,
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+interface CandidatureForm {
+  nom: string; prenom: string; age: string; telephone: string;
+  centre: string; filiere: string; motivation: string;
+}
+
+const INITIAL: CandidatureForm = {
+  nom: '', prenom: '', age: '', telephone: '',
+  centre: '', filiere: '', motivation: '',
+}
+
 const ContactUs: React.FC = () => {
-  const { i18n } = useTranslation()
-  const lang = i18n.language?.startsWith('ar') ? 'ar' : 'en'
-  const c    = content[lang]
-  const isAr = lang === 'ar'
-  const dir  = isAr ? 'rtl' : 'ltr'
-
-  const [form, setForm] = useState<ContactMessagePayload>({
-    name: '', email: '', phone: '', subject: '', message: '',
-  })
-  const [errors, setErrors] = useState<Record<string, boolean>>({})
-  const [submitError, setSubmitError] = useState('')
+  const [form, setForm]       = useState<CandidatureForm>(INITIAL)
+  const [errors, setErrors]   = useState<Partial<Record<keyof CandidatureForm, boolean>>>({})
   const [sending, setSending] = useState(false)
-  const [sent, setSent] = useState(false)
+  const [sent, setSent]       = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
-  const handleChange = (field: keyof ContactMessagePayload, val: string) => {
-    setForm(prev => ({ ...prev, [field]: val }))
-    if (errors[field]) setErrors(prev => ({ ...prev, [field]: false }))
+  const set = (f: keyof CandidatureForm, v: string) => {
+    setForm(p => ({ ...p, [f]: v }))
+    if (errors[f]) setErrors(p => ({ ...p, [f]: false }))
   }
 
   const validate = () => {
-    const e: Record<string, boolean> = {}
-    if (!form.name.trim())    e.name    = true
-    if (!form.email.trim())   e.email   = true
-    if (!form.subject.trim()) e.subject = true
-    if (!form.message.trim()) e.message = true
+    const e: Partial<Record<keyof CandidatureForm, boolean>> = {}
+    if (!form.nom.trim())         e.nom         = true
+    if (!form.prenom.trim())      e.prenom      = true
+    if (!form.telephone.trim())   e.telephone   = true
+    if (!form.centre.trim())      e.centre      = true
+    if (!form.filiere)            e.filiere     = true
+    if (!form.motivation.trim())  e.motivation  = true
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -194,124 +62,119 @@ const ContactUs: React.FC = () => {
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault()
     setSubmitError('')
-    if (!validate()) { setSubmitError(c.form.errorFill); return }
+    if (!validate()) { setSubmitError('Veuillez remplir tous les champs obligatoires.'); return }
     setSending(true)
     try {
-      await contactService.submit({
-        name:    form.name.trim(),
-        email:   form.email.trim(),
-        phone:   form.phone?.trim() || undefined,
-        subject: form.subject.trim(),
-        message: form.message.trim(),
+      // POST to backend contact endpoint (subject = candidature)
+      const res = await fetch('/api/v1/public/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:    `${form.prenom} ${form.nom}`.trim(),
+          email:   'candidature@e-leaders.ma',
+          subject: `Candidature — ${form.filiere} — ${form.centre}`,
+          message: `Âge : ${form.age || 'n/a'}\nTél : ${form.telephone}\nCentre/Ville : ${form.centre}\nFilière souhaitée : ${form.filiere}\n\nMotivation :\n${form.motivation}`,
+        }),
       })
+      if (!res.ok) throw new Error()
       setSent(true)
     } catch {
-      setSubmitError(c.form.errorFailed)
+      setSubmitError('Une erreur est survenue. Veuillez réessayer ou nous contacter directement.')
     } finally {
       setSending(false)
     }
   }
 
-  const resetForm = () => {
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' })
-    setErrors({})
-    setSubmitError('')
-    setSent(false)
-  }
+  const infoItems = [
+    {
+      icon: '📍',
+      label: 'Adresse',
+      value: 'Complexe Social INDH — Sidi Maarouf, Préfecture Aïn Chok, Casablanca',
+      href: 'https://maps.google.com/?q=Sidi+Maarouf+Casablanca',
+    },
+    {
+      icon: '📸',
+      label: 'Instagram',
+      value: '@jlm.alumni',
+      href: 'https://instagram.com/jlm.alumni',
+    },
+    {
+      icon: '💼',
+      label: 'LinkedIn',
+      value: 'JLM Alumni',
+      href: 'https://linkedin.com/company/jeunes-leaders-marocains-alumni-jlm-alumni',
+    },
+    {
+      icon: '👥',
+      label: 'Facebook',
+      value: 'AssociationJLM',
+      href: 'https://facebook.com/AssociationJLM',
+    },
+  ]
 
   return (
-    <div dir={dir} style={{ fontFamily: "'Inter', 'Segoe UI', sans-serif", background: CREAM }}>
+    <div style={{ fontFamily: "'Inter', 'Segoe UI', sans-serif", background: CLOUD }}>
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      {/* ── Hero ── */}
       <section style={{
-        background: `linear-gradient(135deg, ${BURGUNDY} 0%, #3d0f1a 100%)`,
-        padding: '90px 24px 80px',
-        textAlign: 'center',
-        position: 'relative',
-        overflow: 'hidden',
+        background: `linear-gradient(135deg, ${INK} 0%, #1a2e12 60%, #0d1a09 100%)`,
+        padding: '90px 24px 80px', textAlign: 'center', position: 'relative', overflow: 'hidden',
       }}>
-        {/* Background decoration */}
         <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(124,179,66,0.08) 0%, transparent 60%), radial-gradient(circle at 80% 50%, rgba(124,179,66,0.05) 0%, transparent 60%)',
-          pointerEvents: 'none',
+          position: 'absolute', inset: 0, pointerEvents: 'none',
+          backgroundImage: `radial-gradient(circle at 25% 50%, ${VERT_B}14 0%, transparent 55%)`,
+        }} />
+        <div style={{
+          position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+          background: `linear-gradient(90deg, transparent, ${VERT_B}, transparent)`,
         }} />
 
-        <div style={{ position: 'relative', maxWidth: 700, margin: '0 auto' }}>
-          {/* Gold eyebrow */}
+        <div style={{ position: 'relative', maxWidth: 720, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 20 }}>
-            <div style={{ width: 40, height: 1, background: GOLD, opacity: 0.6 }} />
-            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: 'italic', fontSize: 15, color: GOLD, letterSpacing: '0.1em' }}>
-              {c.hero.eyebrow}
+            <div style={{ width: 36, height: 1, background: VERT_B, opacity: 0.6 }} />
+            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: VERT_B }}>
+              Candidature & contact
             </span>
-            <div style={{ width: 40, height: 1, background: GOLD, opacity: 0.6 }} />
+            <div style={{ width: 36, height: 1, background: VERT_B, opacity: 0.6 }} />
           </div>
-
           <h1 style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            fontSize: 'clamp(2rem, 5vw, 3rem)',
-            fontWeight: 700,
-            color: '#fff',
-            margin: '0 0 20px',
-            lineHeight: 1.2,
+            fontFamily: "'Montserrat', sans-serif",
+            fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: '#fff', margin: '0 0 20px', lineHeight: 1.2,
           }}>
-            {c.hero.title}
+            Rejoindre E-Leaders
           </h1>
-
           <p style={{ fontSize: 17, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, margin: 0 }}>
-            {c.hero.subtitle}
+            Vous êtes jeune, motivé(e) et vous souhaitez développer vos compétences digitales ? Déposez votre candidature pour intégrer la prochaine cohorte Digital Skills For Future.
           </p>
         </div>
       </section>
 
-      {/* ── Info Cards ───────────────────────────────────────────────────── */}
+      {/* ── Info Cards ── */}
       <section style={{ padding: '0 24px', position: 'relative' }}>
-        <div style={{ maxWidth: 1000, margin: '0 auto', transform: 'translateY(-44px)' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
-            {c.info.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
+        <div style={{ maxWidth: 1060, margin: '0 auto', transform: 'translateY(-44px)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+            {infoItems.map(item => (
+              <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 16,
-                  background: '#fff',
-                  borderRadius: 14,
-                  padding: '22px 24px',
-                  boxShadow: '0 8px 32px rgba(44,26,16,0.09)',
-                  border: `1px solid rgba(24,24,24,0.07)`,
-                  textDecoration: 'none',
-                  transition: 'transform 0.2s, box-shadow 0.2s',
+                  display: 'flex', alignItems: 'center', gap: 14,
+                  background: '#fff', borderRadius: 14, padding: '20px 22px',
+                  boxShadow: '0 8px 32px rgba(24,24,24,0.09)', border: `1px solid ${LINE}`,
+                  textDecoration: 'none', transition: 'transform 0.2s',
                 }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)'
-                  ;(e.currentTarget as HTMLElement).style.boxShadow = '0 16px 40px rgba(44,26,16,0.14)'
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'
-                  ;(e.currentTarget as HTMLElement).style.boxShadow = '0 8px 32px rgba(44,26,16,0.09)'
-                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)' }}
               >
-                {/* Icon */}
                 <div style={{
-                  width: 50, height: 50, borderRadius: 12,
-                  background: `linear-gradient(135deg, ${BURGUNDY}18 0%, ${GOLD}12 100%)`,
-                  border: `1.5px solid ${GOLD}30`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 22, flexShrink: 0,
+                  width: 48, height: 48, borderRadius: 12, flexShrink: 0,
+                  background: `${VERT_B}18`, border: `1.5px solid ${VERT_B}30`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
                 }}>
                   {item.icon}
                 </div>
                 <div>
-                  <p style={{ margin: 0, fontSize: 11, fontWeight: 700, color: GOLD, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                  <p style={{ margin: 0, fontSize: 10, fontWeight: 700, color: VERT_B, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                     {item.label}
                   </p>
-                  <p style={{ margin: '3px 0 0', fontSize: 15, fontWeight: 600, color: BURGUNDY }}>
-                    {item.value}
-                  </p>
+                  <p style={{ margin: '3px 0 0', fontSize: 13.5, fontWeight: 600, color: INK }}>{item.value}</p>
                 </div>
               </a>
             ))}
@@ -319,233 +182,185 @@ const ContactUs: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Main: Form + Promise ─────────────────────────────────────────── */}
+      {/* ── Candidature form + Promise ── */}
       <section style={{ padding: '0 24px 80px', marginTop: -24 }}>
-        <div style={{ maxWidth: 1000, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 40, alignItems: 'start' }}>
+        <div style={{ maxWidth: 1060, margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 40, alignItems: 'start' }}>
 
-          {/* ── Contact Form ─────────────────────────────────────────────── */}
+          {/* ── Form ── */}
           <div style={{
-            background: '#fff',
-            borderRadius: 20,
-            padding: '44px 40px',
-            boxShadow: '0 16px 48px rgba(44,26,16,0.08)',
-            border: `1px solid rgba(24,24,24,0.07)`,
+            background: '#fff', borderRadius: 20, padding: '44px 40px',
+            boxShadow: '0 16px 48px rgba(24,24,24,0.08)', border: `1px solid ${LINE}`,
           }}>
-            {/* Gold top bar */}
-            <div style={{ width: 48, height: 3, background: `linear-gradient(90deg, ${GOLD}, ${BURGUNDY})`, borderRadius: 2, marginBottom: 24 }} />
-
-            <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 26, fontWeight: 700, color: BURGUNDY, margin: '0 0 6px' }}>
-              {c.form.title}
+            <div style={{ width: 44, height: 3, background: `linear-gradient(90deg, ${VERT_B}, ${VERT})`, borderRadius: 2, marginBottom: 24 }} />
+            <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: 24, fontWeight: 800, color: INK, margin: '0 0 6px' }}>
+              Formulaire de candidature
             </h2>
-            <p style={{ fontSize: 14, color: TEXT_MUTED, margin: '0 0 32px' }}>{c.form.subtitle}</p>
+            <p style={{ fontSize: 14, color: SLATE, margin: '0 0 32px' }}>
+              Remplissez ce formulaire pour rejoindre la prochaine cohorte Digital Skills For Future.
+            </p>
 
             {sent ? (
-              /* ── Success state ── */
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
                 <div style={{
                   width: 72, height: 72, borderRadius: '50%',
-                  background: `linear-gradient(135deg, ${BURGUNDY}15, ${GOLD}20)`,
-                  border: `2px solid ${GOLD}50`,
+                  background: `${VERT_B}18`, border: `2px solid ${VERT_B}55`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 32, margin: '0 auto 20px',
-                }}>
-                  ✓
-                </div>
-                <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", color: BURGUNDY, margin: '0 0 12px', fontSize: 22 }}>
-                  {c.form.successTitle}
+                  fontSize: 32, margin: '0 auto 20px', color: VERT_B,
+                }}>✓</div>
+                <h3 style={{ fontFamily: "'Montserrat', sans-serif", color: INK, margin: '0 0 12px', fontSize: 22 }}>
+                  Candidature envoyée !
                 </h3>
-                <p style={{ color: TEXT_MUTED, lineHeight: 1.6, margin: '0 0 28px', fontSize: 15 }}>
-                  {c.form.successText}
+                <p style={{ color: SLATE, lineHeight: 1.6, margin: '0 0 28px', fontSize: 15 }}>
+                  Merci pour votre intérêt. Notre équipe vous contactera dans les prochains jours pour la suite du processus de sélection.
                 </p>
                 <button
-                  onClick={resetForm}
+                  onClick={() => { setForm(INITIAL); setSent(false) }}
                   style={{
-                    background: 'transparent',
-                    border: `2px solid ${BURGUNDY}`,
-                    color: BURGUNDY,
-                    padding: '11px 28px',
-                    borderRadius: 10,
-                    fontSize: 14,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    letterSpacing: '0.04em',
+                    background: 'transparent', border: `2px solid ${VERT_B}`,
+                    color: VERT_B, padding: '11px 28px', borderRadius: 10,
+                    fontSize: 14, fontWeight: 600, cursor: 'pointer',
                   }}
                 >
-                  {c.form.sendAnother}
+                  Nouvelle candidature
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                {/* Row: Name + Email */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+                {/* Nom + Prénom */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                   <div>
-                    <label style={labelSt}>
-                      {c.form.name} <span style={{ color: '#c0392b' }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={c.form.namePh}
-                      value={form.name}
-                      onChange={e => handleChange('name', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.name ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
-                    />
+                    <label style={labelSt}>Nom <span style={{ color: '#c0392b' }}>*</span></label>
+                    <input type="text" placeholder="El Amrani" value={form.nom} onChange={e => set('nom', e.target.value)}
+                      style={{ ...inputSt, borderColor: errors.nom ? '#c0392b' : LINE }} />
                   </div>
                   <div>
-                    <label style={labelSt}>
-                      {c.form.email} <span style={{ color: '#c0392b' }}>*</span>
-                    </label>
-                    <input
-                      type="email"
-                      placeholder={c.form.emailPh}
-                      value={form.email}
-                      onChange={e => handleChange('email', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.email ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
-                    />
+                    <label style={labelSt}>Prénom <span style={{ color: '#c0392b' }}>*</span></label>
+                    <input type="text" placeholder="Youssef" value={form.prenom} onChange={e => set('prenom', e.target.value)}
+                      style={{ ...inputSt, borderColor: errors.prenom ? '#c0392b' : LINE }} />
                   </div>
                 </div>
 
-                {/* Row: Phone + Subject */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+                {/* Âge + Téléphone */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                   <div>
-                    <label style={labelSt}>{c.form.phone}</label>
-                    <input
-                      type="tel"
-                      placeholder={c.form.phonePh}
-                      value={form.phone}
-                      onChange={e => handleChange('phone', e.target.value)}
-                      style={inputSt}
-                    />
+                    <label style={labelSt}>Âge</label>
+                    <input type="number" placeholder="22" min={16} max={35} value={form.age} onChange={e => set('age', e.target.value)}
+                      style={inputSt} />
                   </div>
                   <div>
-                    <label style={labelSt}>
-                      {c.form.subject} <span style={{ color: '#c0392b' }}>*</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={c.form.subjectPh}
-                      value={form.subject}
-                      onChange={e => handleChange('subject', e.target.value)}
-                      style={{ ...inputSt, borderColor: errors.subject ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
-                    />
+                    <label style={labelSt}>Téléphone <span style={{ color: '#c0392b' }}>*</span></label>
+                    <input type="tel" placeholder="+212 6 00 00 00 00" value={form.telephone} onChange={e => set('telephone', e.target.value)}
+                      style={{ ...inputSt, borderColor: errors.telephone ? '#c0392b' : LINE }} />
                   </div>
                 </div>
 
-                {/* Message */}
+                {/* Centre/Ville */}
+                <div style={{ marginBottom: 14 }}>
+                  <label style={labelSt}>Centre / Ville <span style={{ color: '#c0392b' }}>*</span></label>
+                  <input type="text" placeholder="Centre Oasis, Casablanca" value={form.centre} onChange={e => set('centre', e.target.value)}
+                    style={{ ...inputSt, borderColor: errors.centre ? '#c0392b' : LINE }} />
+                </div>
+
+                {/* Filière */}
+                <div style={{ marginBottom: 14 }}>
+                  <label style={labelSt}>Filière souhaitée <span style={{ color: '#c0392b' }}>*</span></label>
+                  <select value={form.filiere} onChange={e => set('filiere', e.target.value)}
+                    style={{ ...inputSt, borderColor: errors.filiere ? '#c0392b' : LINE, appearance: 'auto' }}>
+                    <option value="">— Choisissez une filière —</option>
+                    <option value="Automatisation & IA">Automatisation & Intelligence Artificielle</option>
+                    <option value="Vente & Gestion des Stocks">Vente & Gestion des Stocks</option>
+                    <option value="Pas encore décidé(e)">Je n'ai pas encore décidé</option>
+                  </select>
+                </div>
+
+                {/* Motivation */}
                 <div style={{ marginBottom: 24 }}>
-                  <label style={labelSt}>
-                    {c.form.message} <span style={{ color: '#c0392b' }}>*</span>
-                  </label>
-                  <textarea
-                    rows={5}
-                    placeholder={c.form.messagePh}
-                    value={form.message}
-                    onChange={e => handleChange('message', e.target.value)}
-                    style={{ ...inputSt, resize: 'vertical', borderColor: errors.message ? '#c0392b' : 'rgba(24,24,24,0.15)' }}
-                  />
+                  <label style={labelSt}>Motivation <span style={{ color: '#c0392b' }}>*</span></label>
+                  <textarea rows={4} placeholder="Expliquez en quelques lignes pourquoi vous souhaitez rejoindre le programme Digital Skills For Future…"
+                    value={form.motivation} onChange={e => set('motivation', e.target.value)}
+                    style={{ ...inputSt, resize: 'vertical', borderColor: errors.motivation ? '#c0392b' : LINE }} />
                 </div>
 
-                {/* Error banner */}
                 {submitError && (
                   <div style={{
                     padding: '11px 16px', borderRadius: 10, marginBottom: 20,
-                    background: 'rgba(192,57,43,0.07)', border: '1px solid rgba(192,57,43,0.18)',
-                    color: '#c0392b', fontSize: 14,
+                    background: 'rgba(192,57,43,0.07)', border: '1px solid rgba(192,57,43,0.18)', color: '#c0392b', fontSize: 14,
                   }}>
                     {submitError}
                   </div>
                 )}
 
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={sending}
-                  style={{
-                    width: '100%',
-                    padding: '15px',
-                    background: sending
-                      ? 'rgba(24,24,24,0.5)'
-                      : `linear-gradient(135deg, ${BURGUNDY} 0%, #8B1A2E 100%)`,
-                    color: '#fff',
-                    border: 'none',
-                    borderRadius: 12,
-                    fontSize: 15,
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    cursor: sending ? 'not-allowed' : 'pointer',
-                    transition: 'opacity 0.2s',
-                  }}
-                >
-                  {sending ? c.form.sending : c.form.send}
+                <button type="submit" disabled={sending} style={{
+                  width: '100%', padding: '15px',
+                  background: sending ? SLATE : VERT_B,
+                  color: '#fff', border: 'none', borderRadius: 12,
+                  fontSize: 15, fontWeight: 700, letterSpacing: '0.06em',
+                  cursor: sending ? 'not-allowed' : 'pointer', transition: 'background 0.2s',
+                }}>
+                  {sending ? 'Envoi en cours…' : 'Envoyer ma candidature'}
                 </button>
               </form>
             )}
           </div>
 
-          {/* ── Promise Cards ─────────────────────────────────────────────── */}
+          {/* ── Promise / Programme cards ── */}
           <div>
-            <h3 style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: 22,
-              fontWeight: 700,
-              color: BURGUNDY,
-              margin: '0 0 28px',
-            }}>
-              {c.promise.title}
+            <h3 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: 20, fontWeight: 800, color: INK, margin: '0 0 24px' }}>
+              Pourquoi rejoindre E-Leaders ?
             </h3>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              {c.promise.items.map((item, i) => (
-                <div
-                  key={i}
-                  style={{
-                    display: 'flex',
-                    gap: 18,
-                    alignItems: 'flex-start',
-                    background: '#fff',
-                    borderRadius: 14,
-                    padding: '22px 24px',
-                    boxShadow: '0 4px 18px rgba(44,26,16,0.06)',
-                    border: `1px solid rgba(24,24,24,0.07)`,
-                  }}
-                >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              {[
+                {
+                  icon: '🎓',
+                  heading: '180 h de formation certifiante',
+                  body: 'Tronc commun + spécialisation + bootcamps. Certification officielle délivrée en partenariat avec Stellantis.',
+                },
+                {
+                  icon: '🤝',
+                  heading: 'Accompagnement tout au long du parcours',
+                  body: 'Suivi pédagogique individuel, bilans trimestriels et dispositifs anti-décrochage pour chaque bénéficiaire.',
+                },
+                {
+                  icon: '💼',
+                  heading: 'Insertion professionnelle garantie',
+                  body: '10 partenariats entreprises, 60 stages par an, Job Days et mise en relation directe avec les employeurs.',
+                },
+              ].map((item, i) => (
+                <div key={i} style={{
+                  display: 'flex', gap: 16, alignItems: 'flex-start',
+                  background: '#fff', borderRadius: 14, padding: '20px 22px',
+                  boxShadow: '0 4px 18px rgba(24,24,24,0.06)', border: `1px solid ${LINE}`,
+                }}>
                   <div style={{
-                    width: 46, height: 46, borderRadius: 12, flexShrink: 0,
-                    background: `linear-gradient(135deg, ${CREAM2}, ${CREAM})`,
-                    border: `1.5px solid ${GOLD}30`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 22,
+                    width: 44, height: 44, borderRadius: 12, flexShrink: 0,
+                    background: CLOUD, border: `1.5px solid ${VERT_B}30`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
                   }}>
                     {item.icon}
                   </div>
                   <div>
-                    <h4 style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700, color: TEXT }}>{item.heading}</h4>
-                    <p style={{ margin: 0, fontSize: 14, color: TEXT_MUTED, lineHeight: 1.6 }}>{item.body}</p>
+                    <h4 style={{ margin: '0 0 6px', fontSize: 15, fontWeight: 700, color: INK }}>{item.heading}</h4>
+                    <p style={{ margin: 0, fontSize: 14, color: SLATE, lineHeight: 1.6 }}>{item.body}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Decorative quote */}
+            {/* JLM Alumni quote */}
             <div style={{
-              marginTop: 32, padding: '24px 28px',
-              background: `linear-gradient(135deg, ${BURGUNDY} 0%, #4a0f1e 100%)`,
-              borderRadius: 16,
-              borderLeft: `4px solid ${GOLD}`,
+              marginTop: 28, padding: '22px 26px',
+              background: `linear-gradient(135deg, ${INK} 0%, #1a2e12 100%)`,
+              borderRadius: 16, borderLeft: `4px solid ${VERT_B}`,
             }}>
               <p style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontStyle: 'italic',
-                fontSize: 16,
-                color: 'rgba(255,255,255,0.88)',
-                lineHeight: 1.6,
-                margin: '0 0 12px',
+                fontFamily: "'Montserrat', sans-serif", fontStyle: 'italic',
+                fontSize: 15.5, color: 'rgba(255,255,255,0.88)', lineHeight: 1.6, margin: '0 0 12px',
               }}>
-                {lang === 'ar'
-                  ? '"تصميم الكعك ليس مجرد زينة — إنه سرد القصص بالسكر."'
-                  : '"formation is not decoration. It is storytelling in sugar."'}
+                "All we do is for our nation."
               </p>
-              <p style={{ margin: 0, fontSize: 12, color: GOLD, fontWeight: 600, letterSpacing: '0.1em' }}>
-                — Chef Sara Alawi, E-leaders Academy
+              <p style={{ margin: 0, fontSize: 12, color: VERT_B, fontWeight: 700, letterSpacing: '0.1em' }}>
+                — JLM Alumni · Programme Digital Skills For Future
               </p>
             </div>
           </div>

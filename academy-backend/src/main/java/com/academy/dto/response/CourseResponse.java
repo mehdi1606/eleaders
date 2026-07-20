@@ -27,6 +27,7 @@ public class CourseResponse {
     private String previewVideoUrl;
     private InstructorSummary instructor;
     private CategoryResponse category;
+    private PrefectureSummary prefecture;
     private Boolean isBeginner;
     private CourseType courseType;
     private Boolean requiresPurchase;
@@ -73,6 +74,16 @@ public class CourseResponse {
         private String bio;
     }
 
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PrefectureSummary {
+        private UUID id;
+        private String name;
+        private String code;
+    }
+
     public static CourseResponse fromEntity(Course course) {
         InstructorSummary instructor = InstructorSummary.builder()
                 .id(course.getInstructor().getId())
@@ -84,6 +95,15 @@ public class CourseResponse {
         CategoryResponse category = null;
         if (course.getCategory() != null) {
             category = CategoryResponse.fromEntity(course.getCategory());
+        }
+
+        PrefectureSummary prefecture = null;
+        if (course.getPrefecture() != null) {
+            prefecture = PrefectureSummary.builder()
+                    .id(course.getPrefecture().getId())
+                    .name(course.getPrefecture().getName())
+                    .code(course.getPrefecture().getCode())
+                    .build();
         }
 
         int modulesCount = course.getModules() != null ? course.getModules().size() : 0;
@@ -102,6 +122,7 @@ public class CourseResponse {
                 .previewVideoUrl(course.getPreviewVideoUrl())
                 .instructor(instructor)
                 .category(category)
+                .prefecture(prefecture)
                 .isBeginner(course.getIsBeginner())
                 .courseType(course.getCourseType())
                 .requiresPurchase(course.getRequiresPurchase())

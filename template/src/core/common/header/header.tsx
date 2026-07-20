@@ -22,7 +22,6 @@ const Header = () => {
 
   const dataTheme = useAppSelector((state) => state.themeSetting.dataTheme);
   const { isAuthenticated, user } = useAppSelector((state) => state.auth);
-  const cartCount = useAppSelector((state) => state.cart.items.length);
 
   const handleDataThemeChange = (theme: string) => {
     dispatch(setDataTheme(theme));
@@ -188,31 +187,34 @@ const Header = () => {
               {/* Logo */}
               <Link
                 to={all_routes.homeone}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 10,
-                  textDecoration: 'none',
-                }}
+                style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
               >
-                {/* E-leaders wordmark */}
+                <img
+                  src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs-blanc.webp`}
+                  alt="E-Leaders by JLM Alumni"
+                  style={{ height: 38, width: 'auto', objectFit: 'contain', display: 'block' }}
+                  onError={(e) => {
+                    const img = e.target as HTMLImageElement
+                    img.style.display = 'none'
+                    const fallback = img.nextElementSibling as HTMLElement
+                    if (fallback) fallback.style.display = 'flex'
+                  }}
+                />
+                {/* Text fallback shown if image fails */}
                 <div style={{
-                  width: 40, height: 40, borderRadius: 10, flexShrink: 0,
-                  background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#fff', fontWeight: 800, fontSize: 20, fontFamily: '"Montserrat", sans-serif',
+                  display: 'none', alignItems: 'center', gap: 6,
                 }}>
-                  E
-                </div>
-                <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
+                  <div style={{
+                    width: 30, height: 30, borderRadius: 7,
+                    background: 'linear-gradient(135deg, #7CB342, #4E7D2C)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: '#fff', fontWeight: 800, fontSize: 16, flexShrink: 0,
+                  }}>E</div>
                   <span style={{
-                    fontFamily: '"Montserrat", sans-serif',
-                    fontSize: 18, fontWeight: 700, color: '#fff', letterSpacing: '0.02em',
-                  }}>
-                    E-leaders
-                  </span>
-                  <span style={{ fontSize: 10, fontWeight: 500, color: '#7CB342', letterSpacing: '0.08em' }}>
-                    by jlmalumni
-                  </span>
-                </span>
+                    color: '#fff', fontWeight: 700, fontSize: 15,
+                    letterSpacing: '0.01em', lineHeight: 1,
+                  }}>E-Leaders</span>
+                </div>
               </Link>
             </div>
 
@@ -235,20 +237,20 @@ const Header = () => {
                 {t('nav.home')}
               </Link>
 
-              {/* Masterclasses */}
+              {/* Programme */}
               <Link
-                to={all_routes.masterclass}
+                to={all_routes.about_us}
                 style={{
                   padding: '8px 16px', borderRadius: 8,
-                  fontSize: 15, fontWeight: isActive('/masterclass') ? 600 : 500,
-                  color: isActive('/masterclass') ? '#7CB342' : 'rgba(255,255,255,0.85)',
+                  fontSize: 15, fontWeight: isActive('/pages/about-us') ? 600 : 500,
+                  color: isActive('/pages/about-us') ? '#7CB342' : 'rgba(255,255,255,0.85)',
                   textDecoration: 'none', transition: 'all 0.2s ease',
-                  background: isActive('/masterclass') ? 'rgba(124,179,66,0.08)' : 'transparent',
+                  background: isActive('/pages/about-us') ? 'rgba(124,179,66,0.08)' : 'transparent',
                 }}
-                onMouseEnter={e => { if (!isActive('/masterclass')) e.currentTarget.style.color = '#fff'; }}
-                onMouseLeave={e => { if (!isActive('/masterclass')) e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
+                onMouseEnter={e => { if (!isActive('/pages/about-us')) e.currentTarget.style.color = '#fff'; }}
+                onMouseLeave={e => { if (!isActive('/pages/about-us')) e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
               >
-                {t('nav.masterclasses')}
+                {t('nav.programme')}
               </Link>
 
               {/* Academy dropdown */}
@@ -275,7 +277,7 @@ const Header = () => {
                 {academyMenuOpen && (
                   <div style={{
                     position: 'absolute', top: '100%', left: 0,
-                    background: 'rgba(40, 8, 18, 0.97)',
+                    background: 'rgba(18, 18, 18, 0.97)',
                     border: '1px solid rgba(124,179,66,0.18)',
                     backdropFilter: 'blur(20px)',
                     WebkitBackdropFilter: 'blur(20px)',
@@ -287,6 +289,7 @@ const Header = () => {
                   }}>
                     {[
                       { label: t('nav.courses'), to: all_routes.courseList, icon: 'isax-book-1' },
+                      { label: t('nav.conferences', 'Conférences Live'), to: all_routes.conferences, icon: 'isax-video' },
                       { label: t('nav.community'), to: all_routes.blogGrid, icon: 'isax-people' },
                     ].map(item => (
                       <Link
@@ -339,71 +342,9 @@ const Header = () => {
                 <i className={`isax ${dataTheme === 'light' ? 'isax-moon' : 'isax-sun-1'}`} />
               </button>
 
-              {/* Cart */}
-              <Link
-                to={all_routes.courseCart}
-                style={{
-                  width: 38, height: 38, borderRadius: 10, textDecoration: 'none',
-                  background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  position: 'relative',
-                  fontSize: 18, transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.15)'; e.currentTarget.style.color = '#fff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.08)'; e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
-              >
-                <i className="isax isax-shopping-cart" />
-                {cartCount > 0 && (
-                  <span style={{
-                    position: 'absolute', top: 4, right: 4,
-                    minWidth: 15, height: 15, borderRadius: 8,
-                    background: '#7CB342', color: '#fff',
-                    fontSize: 9, fontWeight: 700,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    padding: '0 3px', lineHeight: 1,
-                    border: '1.5px solid rgba(107,29,42,0.8)',
-                  }}>
-                    {cartCount > 9 ? '9+' : cartCount}
-                  </span>
-                )}
-              </Link>
 
               {isAuthenticated && user ? (
                 <>
-                  {/* Premium Badge / Get Premium CTA */}
-                  {user.role !== 'ADMIN' && user.role !== 'INSTRUCTOR' && (
-                    user.subscriptionStatus === 'ACTIVE' ? (
-                      <span
-                        className="d-none d-md-inline-flex"
-                        style={{
-                          alignItems: 'center', gap: 5,
-                          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
-                          color: '#181818', fontWeight: 700, fontSize: 12,
-                          padding: '6px 14px', borderRadius: 20, marginLeft: 4,
-                          boxShadow: '0 2px 10px rgba(124, 179, 66, 0.4)',
-                        }}
-                      >
-                        <i className="isax isax-crown-1" style={{ fontSize: 14 }} />
-                        {t('nav.premium')}
-                      </span>
-                    ) : (
-                      <Link
-                        to={all_routes.pricingPlan}
-                        className="d-none d-md-inline-flex"
-                        style={{
-                          alignItems: 'center', gap: 5, textDecoration: 'none',
-                          background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
-                          color: '#181818', fontWeight: 600, fontSize: 12,
-                          padding: '7px 16px', borderRadius: 20, marginLeft: 4,
-                          boxShadow: '0 2px 8px rgba(124, 179, 66, 0.3)',
-                          transition: 'all 0.2s ease',
-                        }}
-                      >
-                        <i className="isax isax-crown-1" style={{ fontSize: 14 }} />
-                        {t('nav.getPremium')}
-                      </Link>
-                    )
-                  )}
 
                   {/* ── User Profile Dropdown ── */}
                   <div ref={dropdownRef} className="d-none d-lg-block" style={{ position: 'relative', marginLeft: 4 }}>
@@ -541,24 +482,6 @@ const Header = () => {
               ) : (
                 /* ── Not Authenticated ── */
                 <div className="d-none d-lg-flex" style={{ alignItems: 'center', gap: 8, marginLeft: 4 }}>
-                  {/* Get Premium — visible to guests so they discover the plans */}
-                  <Link
-                    to={all_routes.pricingPlan}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 5, textDecoration: 'none',
-                      background: 'linear-gradient(135deg, #7CB342 0%, #A5D26B 50%, #7CB342 100%)',
-                      color: '#181818', fontWeight: 600, fontSize: 13,
-                      padding: '7px 16px', borderRadius: 20,
-                      boxShadow: '0 2px 8px rgba(124,179,66,0.3)',
-                      transition: 'all 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(124,179,66,0.45)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(124,179,66,0.3)'; }}
-                  >
-                    <i className="isax isax-crown-1" style={{ fontSize: 14 }} />
-                    {t('nav.getPremium')}
-                  </Link>
-
                   <Link
                     to={all_routes.login}
                     style={{
@@ -614,13 +537,28 @@ const Header = () => {
             <div style={{ padding: '0 20px 20px', borderBottom: '1px solid rgba(255,255,255,0.06)', marginBottom: 8 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <img
+                    src={`${process.env.PUBLIC_URL}/assets/img/Logos/ledrs-blanc.webp`}
+                    alt="E-Leaders"
+                    style={{ height: 32, width: 'auto', objectFit: 'contain' }}
+                    onError={(e) => {
+                      const img = e.target as HTMLImageElement
+                      img.style.display = 'none'
+                      const fb = img.nextElementSibling as HTMLElement
+                      if (fb) fb.style.display = 'flex'
+                    }}
+                  />
                   <div style={{
-                    width: 32, height: 32, borderRadius: 8,
-                    background: 'linear-gradient(135deg, #7CB342 0%, #4E7D2C 100%)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: '#fff', fontWeight: 800, fontSize: 16, fontFamily: '"Montserrat", sans-serif',
-                  }}>E</div>
-                  <span style={{ fontFamily: '"Montserrat", sans-serif', fontSize: 16, fontWeight: 700, color: '#fff', letterSpacing: '0.02em' }}>E-leaders</span>
+                    display: 'none', alignItems: 'center', gap: 6,
+                  }}>
+                    <div style={{
+                      width: 28, height: 28, borderRadius: 6,
+                      background: 'linear-gradient(135deg, #7CB342, #4E7D2C)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      color: '#fff', fontWeight: 800, fontSize: 15,
+                    }}>E</div>
+                    <span style={{ color: '#fff', fontWeight: 700, fontSize: 14 }}>E-Leaders</span>
+                  </div>
                 </div>
                 <button
                   type="button" onClick={onhandleCloseMenu}
@@ -633,8 +571,9 @@ const Header = () => {
 
             {/* Mobile Nav Links */}
             {[
-              { label: t('nav.home'),          to: all_routes.homeone,      icon: 'isax-home' },
-              { label: t('nav.masterclasses'), to: all_routes.masterclass, icon: 'isax-video-play' },
+              { label: t('nav.home'),        to: all_routes.homeone,   icon: 'isax-home' },
+              { label: t('nav.programme'),   to: all_routes.about_us,  icon: 'isax-book-1' },
+              { label: t('nav.contact', 'Contact'), to: all_routes.contactUs, icon: 'isax-call' },
             ].map((link) => (
               <Link
                 key={link.label}
@@ -658,6 +597,7 @@ const Header = () => {
             </div>
             {[
               { label: t('nav.courses'),   to: all_routes.courseList, icon: 'isax-book' },
+              { label: t('nav.conferences', 'Conférences Live'), to: all_routes.conferences, icon: 'isax-video' },
               { label: t('nav.community'), to: all_routes.blogGrid,   icon: 'isax-people' },
             ].map((link) => (
               <Link
@@ -675,6 +615,30 @@ const Header = () => {
                 {link.label}
               </Link>
             ))}
+
+            {/* Language + Theme row inside drawer */}
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 12,
+              padding: '12px 24px',
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              borderBottom: '1px solid rgba(255,255,255,0.06)',
+              margin: '4px 0',
+            }}>
+              <LanguageSwitcher variant="dark" />
+              <button
+                type="button"
+                onClick={() => handleDataThemeChange(dataTheme === 'light' ? 'dark-mode' : 'light')}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 8,
+                  padding: '8px 14px', borderRadius: 10, border: 'none', cursor: 'pointer',
+                  background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.7)',
+                  fontSize: 13, fontWeight: 500,
+                }}
+              >
+                <i className={`isax ${dataTheme === 'light' ? 'isax-moon' : 'isax-sun-1'}`} style={{ fontSize: 16 }} />
+                {dataTheme === 'light' ? 'Mode sombre' : 'Mode clair'}
+              </button>
+            </div>
 
             {/* Divider + Auth Links */}
             <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', margin: '8px 20px' }} />
@@ -715,19 +679,6 @@ const Header = () => {
               </>
             ) : (
               <>
-                {/* Get Premium — mobile guest */}
-                <Link
-                  to={all_routes.pricingPlan}
-                  onClick={onhandleCloseMenu}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 12,
-                    padding: '14px 24px', color: '#7CB342',
-                    textDecoration: 'none', fontSize: 15, fontWeight: 700,
-                  }}
-                >
-                  <i className="isax isax-crown-1" style={{ fontSize: 18, width: 20, textAlign: 'center' }} />
-                  {t('nav.getPremium')}
-                </Link>
                 <Link
                   to={all_routes.login}
                   onClick={onhandleCloseMenu}

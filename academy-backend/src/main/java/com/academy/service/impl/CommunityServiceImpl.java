@@ -7,7 +7,6 @@ import com.academy.dto.response.PageResponse;
 import com.academy.dto.response.PostResponse;
 import com.academy.entity.*;
 import com.academy.entity.enums.PostType;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import com.academy.exception.BadRequestException;
 import com.academy.exception.ForbiddenException;
@@ -40,7 +39,6 @@ public class CommunityServiceImpl implements CommunityService {
     private final CommunityCommentRepository commentRepository;
     private final PostLikeRepository postLikeRepository;
     private final CommentLikeRepository commentLikeRepository;
-    private final SubscriptionRepository subscriptionRepository;
     private final UserService userService;
     private final NotificationService notificationService;
     private final ObjectMapper objectMapper;
@@ -85,7 +83,7 @@ public class CommunityServiceImpl implements CommunityService {
     @Transactional
     public PostResponse createPost(CreatePostRequest request) {
         User currentUser = getCurrentUser();
-        verifySubscriptionAccess(currentUser);
+        // free platform — all authenticated users can post/like
 
         // Only instructors/admins may create CHALLENGE posts; students can only reply.
         // Enforced here too so the rule holds even if the request bypasses the UI.
@@ -174,7 +172,7 @@ public class CommunityServiceImpl implements CommunityService {
     @Transactional
     public void likePost(UUID postId) {
         User currentUser = getCurrentUser();
-        verifySubscriptionAccess(currentUser);
+        // free platform — all authenticated users can post/like
 
         CommunityPost post = findPostById(postId);
 
@@ -274,7 +272,7 @@ public class CommunityServiceImpl implements CommunityService {
     @Transactional
     public CommentResponse createComment(UUID postId, CreateCommentRequest request) {
         User currentUser = getCurrentUser();
-        verifySubscriptionAccess(currentUser);
+        // free platform — all authenticated users can post/like
 
         CommunityPost post = findPostById(postId);
 
@@ -376,7 +374,7 @@ public class CommunityServiceImpl implements CommunityService {
     @Transactional
     public void likeComment(UUID commentId) {
         User currentUser = getCurrentUser();
-        verifySubscriptionAccess(currentUser);
+        // free platform — all authenticated users can post/like
 
         CommunityComment comment = findCommentById(commentId);
 
@@ -453,20 +451,6 @@ public class CommunityServiceImpl implements CommunityService {
         return commentRepository.findById(id)
                 .filter(c -> !c.getIsDeleted())
                 .orElseThrow(() -> new ResourceNotFoundException("Comment", "id", id));
-    }
-
-    private void verifySubscriptionAccess(User user) {
-        if (user.getRole() == UserRole.ADMIN || user.getRole() == UserRole.INSTRUCTOR) {
-            return;
-        }
-        // Check both the Subscription entity AND the denormalised status field on User
-        // (the latter handles dev/test cases where the User field is set directly)
-        boolean hasActiveSubscription =
-                user.getSubscriptionStatus() == SubscriptionStatus.ACTIVE ||
-                subscriptionRepository.findByUserAndStatus(user, SubscriptionStatus.ACTIVE).isPresent();
-        if (!hasActiveSubscription) {
-            throw new ForbiddenException("Active subscription required to post in the community");
-        }
     }
 
     private void verifyOwnerOrAdmin(User owner, User currentUser) {

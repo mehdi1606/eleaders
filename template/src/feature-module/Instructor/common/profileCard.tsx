@@ -42,7 +42,7 @@ const ProfileCard = () => {
                 <i className="isax isax-edit-2" />
               </Link>
             </h5>
-            <p className="text-light">Instructor</p>
+            <p className="text-light">Formateur</p>
           </div>
         </div>
       </div>

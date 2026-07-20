@@ -17,6 +17,11 @@ const RoleGuard = ({ children, allowedRoles }: RoleGuardProps) => {
         return <Navigate to={all_routes.login} state={{ from: location }} replace />;
     }
 
+    // Students with non-ACTIVE accounts can only access the onboarding page
+    if (user?.role === 'STUDENT' && user.accountStatus && user.accountStatus !== 'ACTIVE') {
+        return <Navigate to={all_routes.onboardingDocuments} replace />;
+    }
+
     if (user && !allowedRoles.includes(user.role)) {
         if (user.role === 'ADMIN') return <Navigate to={all_routes.adminDashboard} replace />;
         if (user.role === 'INSTRUCTOR') return <Navigate to={all_routes.instructorDashboard} replace />;

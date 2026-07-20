@@ -40,7 +40,7 @@ const InstructorWithdraw = () => {
   return (
     <LuxuryDashboardLayout>
       <div className="lx-section-header" style={{ marginBottom: 20 }}>
-        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Settings</h5>
+        <h5 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--lx-text)' }}>Paramètres</h5>
       </div>
       <InstructorSettingsLink />
 
@@ -116,23 +116,23 @@ const InstructorWithdraw = () => {
               }}>
                 <div>
                   <label style={labelStyle}>Account Name <span style={{ color: '#8B2335' }}>*</span></label>
-                  <input type="text" style={inputStyle} placeholder="Full account name" {...focusHandlers} />
+                  <input type="text" style={inputStyle} placeholder="Nom complet du compte" {...focusHandlers} />
                 </div>
                 <div>
                   <label style={labelStyle}>Account Number <span style={{ color: '#8B2335' }}>*</span></label>
-                  <input type="text" style={inputStyle} placeholder="Account number" {...focusHandlers} />
+                  <input type="text" style={inputStyle} placeholder="Numéro de compte" {...focusHandlers} />
                 </div>
                 <div>
                   <label style={labelStyle}>Bank Name <span style={{ color: '#8B2335' }}>*</span></label>
-                  <input type="text" style={inputStyle} placeholder="Bank name" {...focusHandlers} />
+                  <input type="text" style={inputStyle} placeholder="Nom de la banque" {...focusHandlers} />
                 </div>
                 <div>
                   <label style={labelStyle}>IBAN <span style={{ color: '#8B2335' }}>*</span></label>
-                  <input type="text" style={inputStyle} placeholder="International Bank Account Number" {...focusHandlers} />
+                  <input type="text" style={inputStyle} placeholder="Numéro de compte bancaire international (IBAN)" {...focusHandlers} />
                 </div>
                 <div>
                   <label style={labelStyle}>BIC / SWIFT <span style={{ color: '#8B2335' }}>*</span></label>
-                  <input type="text" style={inputStyle} placeholder="BIC or SWIFT code" {...focusHandlers} />
+                  <input type="text" style={inputStyle} placeholder="Code BIC ou SWIFT" {...focusHandlers} />
                 </div>
               </div>
               <button className="lx-btn lx-btn-gold" type="submit">

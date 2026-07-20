@@ -19,7 +19,9 @@
     "categories": "Categories",
     "myCourses": "My Courses",
     "wishlist": "Wishlist",
-    "toggleSidebar": "Toggle sidebar"
+    "toggleSidebar": "Toggle sidebar",
+    "programme": "The Programme",
+    "conferences": "Live Conferences"
   },
   "common": {
     "search": "Search",
@@ -163,7 +165,8 @@
     "coupons": "Coupons",
     "siteSettings": "Site Settings",
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "conferences": "Live Conferences"
   },
   "auth": {
     "comingSoon": {
@@ -1353,7 +1356,7 @@
     "couturePastry": "formation de haut niveau · Academy Est. 2010",
     "theArtOfCake": "The Art of Cake",
     "academySubtitle": "Academy of Formation E-leaders",
-    "description": "Master the world's most coveted sugar art techniques under elite apprenants. Bespoke programmes, lifetime access, and certificates recognised by luxury hospitality brands globally.",
+    "description": "E-Leaders is the platform of the Digital Skills For Future programme: 180 hours of digital skills training for 120 young people per year, led by JLM Alumni in partnership with Stellantis in Casablanca.",
     "allDisciplines": "All Disciplines",
     "searchPlaceholder": "Search courses, techniques…",
     "exploreCourses": "Explore Courses",
@@ -1363,7 +1366,19 @@
     "expertTutors": "Expert Tutors",
     "industryRecognised": "Industry Recognised",
     "certificatesEst": "Certificates · Est. 2010",
-    "loading": "— Loading —"
+    "loading": "— Loading —",
+    "badge": "Digital Skills For Future Programme · JLM Alumni × Stellantis",
+    "tagline": "Train. Support.",
+    "title": "Integrate.",
+    "sub": "E-Leaders — Digital Skills For Future",
+    "joinCohort": "Join the next cohort",
+    "discoverProgram": "Discover the programme",
+    "stat1": "youth trained",
+    "stat2": "of training",
+    "stat3": "women",
+    "stat4": "placed in internships",
+    "certifiedBy": "Certified by Stellantis",
+    "jlmCasa": "JLM Alumni · Casablanca"
   },
   "brandGallery": {
     "ornament": "The brand",
@@ -2378,6 +2393,213 @@
       "next": "Next",
       "skip": "Skip to my badge",
       "done": "Got it!"
+    }
+  },
+  "chef": {
+    "pending": {
+      "approve": "Approve",
+      "approveSuccess": "\"{{title}}\" published successfully",
+      "errorApprove": "Approval failed",
+      "errorLoad": "Loading error",
+      "errorReject": "Rejection failed",
+      "loadMore": "Load More",
+      "noPending": "No courses pending",
+      "noPendingDesc": "All submitted courses have been processed.",
+      "reject": "Reject",
+      "rejectPlaceholder": "Reason for rejection…",
+      "rejectReason": "Explain why this course is rejected (optional):",
+      "rejectSuccess": "\"{{title}}\" rejected",
+      "rejectTitle": "Reject: {{title}}",
+      "statInstructors": "Instructors",
+      "statLoaded": "Loaded",
+      "statPending": "Pending",
+      "subtitle": "Approve or reject courses submitted by instructors.",
+      "title": "Course Approvals"
+    }
+  },
+  "coordinator": {
+    "students": {
+      "activate": "Activate account",
+      "activatedSuccess": "Student activated",
+      "attempts": "{{count}}/{{max}} attempt(s)",
+      "colAction": "Action",
+      "colDocuments": "Documents",
+      "colPrefecture": "Prefecture",
+      "colStatus": "Status",
+      "colStudent": "Student",
+      "docApproved": "Approved",
+      "docPending": "Pending",
+      "docRejected": "Rejected",
+      "failActivate": "Activation failed",
+      "failGeneric": "Failed",
+      "failLoad": "Loading failed",
+      "filterActive": "Active",
+      "filterAll": "All",
+      "filterPending": "To validate",
+      "filterRejected": "Rejected",
+      "filterStatus": "Filter by status",
+      "grantAttempt": "+ Attempt",
+      "grantConfirm": "Grant an extra attempt for \"{{quiz}}\" to {{name}}?",
+      "grantedSuccess": "Attempt granted",
+      "loading2": "Loading…",
+      "noDocuments": "No documents uploaded.",
+      "noStudents": "No students found",
+      "noStudentsDesc": "No records match the selected filter.",
+      "openDoc": "Unable to open document",
+      "passed": "Passed at {{pct}}%",
+      "quizAttempts": "Quiz attempts",
+      "rejectAccount": "Reject account",
+      "rejectAccountPrompt": "Reason for rejecting the account:",
+      "rejectDoc": "Reject",
+      "rejectDocPrompt": "Reason for rejection (optional):",
+      "rejectedSuccess": "Account rejected",
+      "rejectionNote": "Reason: {{note}}",
+      "statusActive": "Active",
+      "statusPendingEmail": "Email not confirmed",
+      "statusPendingValidation": "To validate",
+      "statusRejected": "Rejected",
+      "statusSuspended": "Suspended",
+      "subtitle": "Review documents then activate or reject accounts.",
+      "title": "Student Records",
+      "validate": "Validate",
+      "view": "View",
+      "viewFile": "View file",
+      "years": "yrs"
+    }
+  },
+  "approche": {
+    "eyebrow": "Our integrated approach",
+    "title": "Train, support and",
+    "titleHighlight": "integrate.",
+    "desc": "The Digital Skills For Future programme is built on a three-level impact logic: train 120 young people per year, retain 90% of participants to the end, and place at least 50% in an internship or job.",
+    "joinCohort": "Join the cohort",
+    "discoverProgram": "Discover the programme",
+    "badgeFormer": "TRAIN",
+    "badgeRetain": "RETAIN",
+    "badgeInsert": "INTEGRATE",
+    "card1Title": "Recruitment & Selection",
+    "card1Desc": "Multi-channel sourcing through our partner centres (Centre Oasis, École 2ème Chance Aïn Chok & Nouaceur). Rigorous selection with at least 30% women per cohort.",
+    "card2Title": "180-hour Training",
+    "card2Desc": "Common core 90h · Specialisation 60h (Automation & AI or Sales & Stock) · Bootcamps & workshops 30h. Attendance sheets signed at every session.",
+    "card3Title": "Educational Follow-up",
+    "card3Desc": "Quarterly reviews, individual records, anti-dropout measures. Target: ≥ 90% retention, ≤ 6 dropouts per semester.",
+    "card4Title": "Professional Integration",
+    "card4Desc": "10 company partnerships, 60 internships & immersions per year, Job Days, and a certification ceremony with Stellantis. Target: ≥ 50% placed in internships."
+  },
+  "conferences": {
+    "eyebrow": "Live sessions",
+    "title": "Live Conferences",
+    "subtitle": "Watch live sessions, join ongoing conferences and catch up on past ones.",
+    "join": "Join Conference",
+    "viewDetails": "View details",
+    "finishedCta": "View summary",
+    "startsIn": "Starts in",
+    "status": {
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "finished": "Finished",
+      "cancelled": "Cancelled"
+    },
+    "tabs": {
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "finished": "Finished"
+    },
+    "filter": {
+      "all": "All"
+    },
+    "visibility": {
+      "public": "Public",
+      "enrolled": "Enrolled students",
+      "private": "Private"
+    },
+    "empty": {
+      "title": "No conferences",
+      "live": "No live conference right now.",
+      "upcoming": "No scheduled conference yet.",
+      "finished": "No past conference."
+    },
+    "room": {
+      "you": "You",
+      "notFound": "Conference not found",
+      "back": "Back",
+      "leave": "Leave",
+      "togglePanel": "Panel",
+      "videoPlaceholder": "Live video stream",
+      "videoTodo": "Video streaming will be enabled here once the SDK is integrated.",
+      "mic": "Mic",
+      "cam": "Camera",
+      "chat": "Chat",
+      "participants": "Participants",
+      "info": "Info",
+      "online": "online",
+      "host": "HOST",
+      "noParticipants": "No participants.",
+      "noMessages": "No messages yet.",
+      "messagePlaceholder": "Type a message…",
+      "send": "Send",
+      "waitingTitle": "The conference hasn’t started yet",
+      "waitingDesc": "Stay on this page — you’ll join automatically once it starts.",
+      "days": "days",
+      "hours": "hours",
+      "minutes": "min",
+      "seconds": "sec",
+      "endedTitle": "The conference has ended",
+      "cancelledTitle": "Conference cancelled",
+      "endedDesc": "Thanks for attending. The replay will be available soon.",
+      "backToList": "Back to conferences"
+    },
+    "form": {
+      "title": "Title",
+      "course": "Course",
+      "instructor": "Instructor",
+      "startDate": "Date",
+      "startTime": "Time",
+      "duration": "Duration (min)",
+      "visibility": "Visibility",
+      "thumbnail": "Thumbnail (URL)",
+      "status": "Status",
+      "description": "Description",
+      "titlePh": "Conference title",
+      "descPh": "Describe the session content…",
+      "selectCourse": "— Select —",
+      "selectInstructor": "— Select —",
+      "editTitle": "Edit conference",
+      "createTitle": "New conference",
+      "errTitle": "Title is required.",
+      "errInstructor": "Instructor is required.",
+      "errDate": "Date is required.",
+      "errTime": "Time is required.",
+      "errDuration": "Invalid duration."
+    },
+    "manage": {
+      "title": "Live Conferences",
+      "subtitle": "Plan and manage your live sessions.",
+      "create": "New conference",
+      "search": "Search a conference…",
+      "confirmDelete": "Delete this conference?",
+      "emptyTitle": "No conferences",
+      "emptyDesc": "Create your first live conference."
+    },
+    "details": {
+      "title": "Conference details",
+      "participants": "Participants",
+      "noParticipants": "No participant recorded."
+    },
+    "widget": {
+      "liveNow": "Live now",
+      "nextConference": "Next conference",
+      "upcoming": "Upcoming conferences",
+      "noUpcoming": "No scheduled conference."
+    },
+    "notif": {
+      "startingSoon": "Conference soon",
+      "live": "Conference live",
+      "cancelled": "Conference cancelled",
+      "soon": "soon",
+      "startingSoonMsg": "“{{title}}” starts {{time}}.",
+      "liveMsg": "“{{title}}” is now live.",
+      "cancelledMsg": "“{{title}}” has been cancelled."
     }
   }
 }

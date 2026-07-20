@@ -19,7 +19,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/instructor/quizzes")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
+@PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN', 'CHEF_DE_MATIERE')")
 @Tag(name = "Quiz", description = "Instructor quiz management endpoints")
 public class QuizController {
 

@@ -108,6 +108,8 @@ export interface Prefecture {
   code: string;
   region?: string;
   hasGuide: boolean;
+  isActive?: boolean;
+  orderIndex?: number;
   requiredDocuments?: RequiredDocument[];
 }
 
@@ -143,6 +145,18 @@ export interface StudentDetail {
   student: StudentSummary;
   rejectionReason?: string;
   documents: StudentDocument[];
+}
+
+export interface StudentQuizAttemptSummary {
+  quizId: string;
+  quizTitle: string;
+  courseTitle?: string;
+  attemptCount: number;
+  maxAttempts: number;
+  allowRetake: boolean;
+  passed: boolean;
+  bestPercentage: number;
+  maxed: boolean;
 }
 
 export interface Page<T> {
@@ -645,6 +659,12 @@ export interface MonthlyRevenue {
   enrollments: number;
 }
 
+export interface PrefectureStat {
+  prefectureId: string;
+  prefectureName: string;
+  studentCount: number;
+}
+
 export interface AdminDashboard {
   totalUsers: number;
   totalStudents: number;
@@ -659,6 +679,8 @@ export interface AdminDashboard {
   topCourses: CourseStats[];
   topInstructors: UserStats[];
   revenueHistory: MonthlyRevenue[];
+  prefectureStats?: PrefectureStat[];
+  totalPrefectures?: number;
   userGrowthChart: {
     date: string;
     users: number;
@@ -864,4 +886,77 @@ export interface Submission {
   gradedAt?: string;
   gradedByName?: string;
   submittedAt: string;
+}
+
+// ============================================
+// Live Conference Types
+// ============================================
+
+export type ConferenceStatus = 'UPCOMING' | 'LIVE' | 'FINISHED' | 'CANCELLED';
+export type ConferenceVisibility = 'PUBLIC' | 'ENROLLED' | 'PRIVATE';
+
+export interface ConferenceParticipant {
+  id: string;
+  fullName: string;
+  avatarUrl?: string;
+  role: UserRole;
+  isHost?: boolean;
+}
+
+/** Chat message inside a conference room (placeholder — no realtime backend yet) */
+export interface ConferenceMessage {
+  id: string;
+  userId: string;
+  fullName: string;
+  avatarUrl?: string;
+  message: string;
+  sentAt: string;
+}
+
+export interface Conference {
+  id: string;
+  title: string;
+  description: string;
+  courseId?: string;
+  courseName?: string;
+  instructorId: string;
+  instructorName: string;
+  instructorAvatar?: string;
+  startDateTime: string;      // ISO date-time
+  durationMinutes: number;
+  status: ConferenceStatus;
+  visibility: ConferenceVisibility;
+  thumbnailUrl?: string;
+  participantsCount?: number;
+  /** Populated only when a room is joined — future SDK meeting handle */
+  meetingUrl?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface ConferenceDetail extends Conference {
+  participants: ConferenceParticipant[];
+  messages: ConferenceMessage[];
+}
+
+export interface CreateConferenceRequest {
+  title: string;
+  description: string;
+  courseId?: string;
+  instructorId: string;
+  startDate: string;          // yyyy-MM-dd
+  startTime: string;          // HH:mm
+  durationMinutes: number;
+  visibility: ConferenceVisibility;
+  thumbnailUrl?: string;
+  status?: ConferenceStatus;
+}
+
+export type UpdateConferenceRequest = Partial<CreateConferenceRequest>;
+
+export interface ConferenceQueryParams extends PaginationParams {
+  status?: ConferenceStatus;
+  courseId?: string;
+  instructorId?: string;
+  search?: string;
 }

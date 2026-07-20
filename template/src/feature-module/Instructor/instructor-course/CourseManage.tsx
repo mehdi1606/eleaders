@@ -99,7 +99,7 @@ const RichToolbar: React.FC<RichToolbarProps> = ({ editorRef }) => {
       {btn('fa-align-right',  'justifyRight',  'Align Right')}
       {sep()}
       <button
-        type="button" title="Insert Link"
+        type="button" title="Insérer un lien"
         onMouseDown={(e) => {
           e.preventDefault();
           const url = window.prompt('Enter URL:', 'https://');
@@ -196,7 +196,7 @@ const ConfirmModal = ({
         <h5 style={{ margin: '0 0 8px', fontWeight: 700, color: 'var(--lx-text)' }}>{title}</h5>
         <p style={{ margin: '0 0 24px', fontSize: 14, color: 'var(--lx-text-mid)' }}>{text}</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-          <button type="button" className="lx-btn lx-btn-outline" onClick={onClose}>Cancel</button>
+          <button type="button" className="lx-btn lx-btn-outline" onClick={onClose}>Annuler</button>
           <button
             type="button" className="lx-btn" disabled={loading}
             style={{
@@ -750,8 +750,8 @@ const CourseManage: React.FC = () => {
                   >
                     <i className="isax isax-add" style={{ fontSize: 13 }} /> Add Lesson
                   </button>
-                  <ActionBtn icon="isax-edit-2" title="Edit" onClick={(e) => { e.stopPropagation(); handleEditModule(module); }} />
-                  <ActionBtn icon="isax-trash" title="Delete" danger onClick={() => handleDeleteModule(module.id)} />
+                  <ActionBtn icon="isax-edit-2" title="Modifier" onClick={(e) => { e.stopPropagation(); handleEditModule(module); }} />
+                  <ActionBtn icon="isax-trash" title="Supprimer" danger onClick={() => handleDeleteModule(module.id)} />
                 </div>
               </div>
 
@@ -842,8 +842,8 @@ const CourseManage: React.FC = () => {
                               <i className="isax isax-award" style={{ fontSize: 13 }} /> Manage Quiz
                             </button>
                           )}
-                          <ActionBtn icon="isax-edit-2" title="Edit" onClick={() => handleEditLesson(lesson, module.id)} />
-                          <ActionBtn icon="isax-trash" title="Delete" danger onClick={() => handleDeleteLesson(lesson.id)} />
+                          <ActionBtn icon="isax-edit-2" title="Modifier" onClick={() => handleEditLesson(lesson, module.id)} />
+                          <ActionBtn icon="isax-trash" title="Supprimer" danger onClick={() => handleDeleteLesson(lesson.id)} />
                         </div>
                       </div>
                     ))
@@ -874,7 +874,7 @@ const CourseManage: React.FC = () => {
           <div style={{ marginBottom: 20 }}>
             <label style={labelStyle}>Description <span style={{ color: 'var(--lx-text-muted)', fontWeight: 400 }}>(optional)</span></label>
             <textarea
-              style={textareaStyle} placeholder="Brief description of this module" rows={3}
+              style={textareaStyle} placeholder="Brève description de ce module" rows={3}
               value={moduleDesc} onChange={(e) => setModuleDesc(e.target.value)}
               {...focusHandlers}
             />
@@ -908,7 +908,7 @@ const CourseManage: React.FC = () => {
           <div style={{ marginBottom: 16 }}>
             <label style={labelStyle}>Description <span style={{ color: 'var(--lx-text-muted)', fontWeight: 400 }}>(optional)</span></label>
             <textarea
-              style={textareaStyle} placeholder="Brief description of this lesson" rows={3}
+              style={textareaStyle} placeholder="Brève description de cette leçon" rows={3}
               value={lessonDesc} onChange={(e) => setLessonDesc(e.target.value)}
               {...focusHandlers}
             />
@@ -955,7 +955,7 @@ const CourseManage: React.FC = () => {
       <GlassModal
         open={videoModalVisible}
         onClose={handleCloseVideoModal}
-        title="Upload Lesson Video"
+        title="Téléverser la vidéo de la leçon"
         maxWidth={560}
         closable={!uploading}
       >
@@ -1237,7 +1237,7 @@ const CourseManage: React.FC = () => {
                           <a
                             href={getFileUrl(res.url) ?? res.url}
                             target="_blank" rel="noopener noreferrer"
-                            title="Preview / Download"
+                            title="Aperçu / Télécharger"
                             style={{
                               width: 30, height: 30, borderRadius: 7,
                               background: 'rgba(59,130,246,0.06)',
@@ -1250,7 +1250,7 @@ const CourseManage: React.FC = () => {
                           </a>
                           <button
                             type="button"
-                            title="Remove"
+                            title="Retirer"
                             onClick={() => handleDeleteResource(res.id, res.name)}
                             style={{
                               width: 30, height: 30, borderRadius: 7, border: 'none',

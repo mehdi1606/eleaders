@@ -143,14 +143,14 @@ const InstructorStatement: React.FC = () => {
             <table className="lx-table">
               <thead>
                 <tr>
-                  <th>Order ID</th>
-                  <th>Course</th>
+                  <th>N° de commande</th>
+                  <th>Cours</th>
                   <th>Date</th>
                   <th>Type</th>
                   <th style={{ textAlign: 'right' }}>Gross</th>
                   <th style={{ textAlign: 'right' }}>Platform Fee</th>
                   <th style={{ textAlign: 'right' }}>Net Earned</th>
-                  <th>Status</th>
+                  <th>Statut</th>
                   <th style={{ textAlign: 'center' }}>Actions</th>
                 </tr>
               </thead>
@@ -174,7 +174,7 @@ const InstructorStatement: React.FC = () => {
                     <td style={{ textAlign: 'right', fontWeight: 600, color: '#2F6F8F' }}>{formatAmount(item.netAmount, item.currency)}</td>
                     <td><PayoutStatusBadge status={item.payoutStatus} /></td>
                     <td style={{ textAlign: 'center' }}>
-                      <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="View details" onClick={() => openModal(item)}>
+                      <button type="button" className="lx-btn lx-btn-outline lx-btn-sm" title="Voir les détails" onClick={() => openModal(item)}>
                         <i className="isax isax-eye" />
                       </button>
                     </td>
@@ -233,7 +233,7 @@ const InstructorStatement: React.FC = () => {
 
               {selected.courseName && (
                 <div style={{ paddingBottom: 16, marginBottom: 16, borderBottom: '1px solid rgba(107, 29, 42, 0.06)' }}>
-                  <p style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--lx-text-muted)', margin: '0 0 4px' }}>Course</p>
+                  <p style={{ fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--lx-text-muted)', margin: '0 0 4px' }}>Cours</p>
                   <p style={{ margin: 0, fontWeight: 600, color: 'var(--lx-text)' }}>{selected.courseName}</p>
                 </div>
               )}
@@ -280,7 +280,7 @@ const InstructorStatement: React.FC = () => {
             </div>
 
             <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end' }}>
-              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Close</button>
+              <button type="button" className="lx-btn lx-btn-outline" onClick={closeModal}>Fermer</button>
             </div>
           </div>
         </div>

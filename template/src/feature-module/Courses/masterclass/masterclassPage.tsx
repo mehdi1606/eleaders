@@ -689,7 +689,7 @@ const MasterclassPage: React.FC = () => {
                 className="sl-cl-pagination__arrow"
                 onClick={() => setCurrentPage(p => Math.max(0, p - 1))}
                 disabled={currentPage === 0}
-                aria-label="Previous"
+                aria-label="Précédent"
               >
                 <i className="fa-solid fa-chevron-left" />
               </button>
@@ -710,7 +710,7 @@ const MasterclassPage: React.FC = () => {
                 className="sl-cl-pagination__arrow"
                 onClick={() => setCurrentPage(p => Math.min(totalPages - 1, p + 1))}
                 disabled={currentPage === totalPages - 1}
-                aria-label="Next"
+                aria-label="Suivant"
               >
                 <i className="fa-solid fa-chevron-right" />
               </button>

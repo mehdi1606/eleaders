@@ -8,7 +8,6 @@ import com.academy.entity.Prefecture;
 import com.academy.entity.RefreshToken;
 import com.academy.entity.User;
 import com.academy.entity.enums.AccountStatus;
-import com.academy.entity.enums.SubscriptionStatus;
 import com.academy.entity.enums.UserRole;
 import com.academy.exception.BadRequestException;
 import com.academy.exception.ResourceNotFoundException;
@@ -88,7 +87,6 @@ public class AuthServiceImpl implements AuthService {
                 .emailConfirmationCode(code)
                 .emailConfirmationCodeExpiresAt(LocalDateTime.now().plusMinutes(CODE_EXPIRY_MINUTES))
                 .emailConfirmationAttempts(0)
-                .subscriptionStatus(SubscriptionStatus.NONE)
                 .isBanned(false)
                 .build();
 

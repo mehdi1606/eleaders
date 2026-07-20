@@ -24,10 +24,10 @@ interface CourseFormData {
   // Step 1 - Basic Info
   title: string;
   category: string;
+  prefectureId: string;
   level: string;
   language: string;
   maxStudents: string;
-  courseType: string;
   shortDescription: string;
   description: string;
   learningObjectives: string[];
@@ -38,13 +38,6 @@ interface CourseFormData {
   thumbnailPreview: string;
   videoType: string;
   videoUrl: string;
-  // Step 5 - Pricing
-  isFree: boolean;
-  price: string;
-  hasDiscount: boolean;
-  discountPrice: string;
-  expiryType: 'lifetime' | 'limited';
-  expiryMonths: string;
 }
 
 const AddNewCourse = () => {
@@ -74,7 +67,11 @@ const AddNewCourse = () => {
   const [categoryOptions, setCategoryOptions] = useState<{ label: string; value: string }[]>([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
 
-  // Fetch categories on mount
+  // Dynamic prefectures from API
+  const [prefectureOptions, setPrefectureOptions] = useState<{ label: string; value: string }[]>([]);
+  const [loadingPrefectures, setLoadingPrefectures] = useState(true);
+
+  // Fetch categories and prefectures on mount
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -92,7 +89,19 @@ const AddNewCourse = () => {
         setLoadingCategories(false);
       }
     };
+    const fetchPrefectures = async () => {
+      try {
+        const res = await import('../../../services/api/axios.config').then(m => m.default.get('/prefectures'));
+        const data = res.data?.data ?? res.data ?? [];
+        setPrefectureOptions(data.map((p: any) => ({ label: p.name, value: p.id })));
+      } catch {
+        setPrefectureOptions([]);
+      } finally {
+        setLoadingPrefectures(false);
+      }
+    };
     fetchCategories();
+    fetchPrefectures();
   }, []);
 
   // Debug log for CourseLevel
@@ -103,10 +112,10 @@ const AddNewCourse = () => {
   const [formData, setFormData] = useState<CourseFormData>({
     title: '',
     category: '',
+    prefectureId: '',
     level: '',
     language: '',
     maxStudents: '',
-    courseType: '',
     shortDescription: '',
     description: '',
     learningObjectives: [''],
@@ -116,12 +125,6 @@ const AddNewCourse = () => {
     thumbnailPreview: '',
     videoType: '',
     videoUrl: '',
-    isFree: true,
-    price: '',
-    hasDiscount: false,
-    discountPrice: '',
-    expiryType: 'lifetime',
-    expiryMonths: '',
   });
 
   // Validation errors state
@@ -139,7 +142,6 @@ const AddNewCourse = () => {
       category: true,
       level: true,
       language: true,
-      courseType: true,
       shortDescription: true,
       description: true,
     }));
@@ -160,10 +162,6 @@ const AddNewCourse = () => {
 
     if (!formData.language) {
       newErrors.language = 'Please select a language';
-    }
-
-    if (!formData.courseType) {
-      newErrors.courseType = 'Please select a course type';
     }
 
     if (!formData.shortDescription.trim()) {
@@ -195,40 +193,8 @@ const AddNewCourse = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Validate Step 5 (Pricing)
-  const validateStep5 = (): boolean => {
-    const newErrors: Record<string, string> = {};
-
-    // Only MASTERCLASS requires a price — PLAN courses are subscription-based (no individual payment)
-    if (formData.courseType === 'MASTERCLASS') {
-      if (!formData.price.trim()) {
-        newErrors.price = 'Please enter a course price';
-      } else if (isNaN(Number(formData.price)) || Number(formData.price) <= 0) {
-        newErrors.price = 'Please enter a valid price';
-      }
-
-      if (formData.hasDiscount) {
-        if (!formData.discountPrice.trim()) {
-          newErrors.discountPrice = 'Please enter a discount price';
-        } else if (isNaN(Number(formData.discountPrice)) || Number(formData.discountPrice) <= 0) {
-          newErrors.discountPrice = 'Please enter a valid discount price';
-        } else if (Number(formData.discountPrice) >= Number(formData.price)) {
-          newErrors.discountPrice = 'Discount price must be less than original price';
-        }
-      }
-    }
-
-    if (formData.expiryType === 'limited') {
-      if (!formData.expiryMonths.trim()) {
-        newErrors.expiryMonths = 'Please enter number of months';
-      } else if (isNaN(Number(formData.expiryMonths)) || Number(formData.expiryMonths) <= 0) {
-        newErrors.expiryMonths = 'Please enter a valid number of months';
-      }
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  // Validate Step 5 — all courses are free PLAN, nothing to validate
+  const validateStep5 = (): boolean => true;
 
   // Check if current step is valid
   const isStepValid = useMemo(() => {
@@ -238,12 +204,11 @@ const AddNewCourse = () => {
         const categoryValid = !!formData.category;
         const levelValid = !!formData.level;
         const languageValid = !!formData.language;
-        const courseTypeValid = !!formData.courseType;
         const shortDescValid = formData.shortDescription.trim().length >= 20;
         const descriptionText = formData.description.replace(/<[^>]*>/g, '').trim();
         const descriptionValid = descriptionText.length >= 50;
 
-        return titleValid && categoryValid && levelValid && languageValid && courseTypeValid && shortDescValid && descriptionValid;
+        return titleValid && categoryValid && levelValid && languageValid && shortDescValid && descriptionValid;
       case 2:
         return true; // Media step is optional
       case 3:
@@ -251,18 +216,7 @@ const AddNewCourse = () => {
       case 4:
         return true; // Additional info is optional
       case 5:
-        // PLAN = subscription, no price required. MASTERCLASS = must set a price.
-        if (formData.courseType === 'PLAN') {
-          const expiryOk = formData.expiryType === 'lifetime' ||
-            (formData.expiryMonths && Number(formData.expiryMonths) > 0);
-          return Boolean(expiryOk);
-        }
-        const priceValid = formData.price && !isNaN(Number(formData.price)) && Number(formData.price) > 0;
-        const discountValid = !formData.hasDiscount ||
-          (formData.discountPrice && Number(formData.discountPrice) > 0 && Number(formData.discountPrice) < Number(formData.price));
-        const expiryValid = formData.expiryType === 'lifetime' ||
-          (formData.expiryMonths && Number(formData.expiryMonths) > 0);
-        return Boolean(priceValid && discountValid && expiryValid);
+        return true; // All courses are free PLAN — no pricing required
       default:
         return false;
     }
@@ -397,30 +351,12 @@ const AddNewCourse = () => {
     if (!formData.language) {
       validationErrors.push('Please select a language');
     }
-    if (!formData.courseType) {
-      validationErrors.push('Please select a course type (Plan or Masterclass)');
-    }
     if (!formData.shortDescription.trim() || formData.shortDescription.trim().length < 20) {
       validationErrors.push('Short description is required (min 20 characters)');
     }
     const descriptionText = formData.description.replace(/<[^>]*>/g, '').trim();
     if (descriptionText.length < 50) {
       validationErrors.push('Description is required (min 50 characters)');
-    }
-
-    // Pricing validation (only if not free)
-    if (!formData.isFree) {
-      if (!formData.price || isNaN(Number(formData.price)) || Number(formData.price) <= 0) {
-        validationErrors.push('Please enter a valid course price');
-      }
-      if (formData.hasDiscount) {
-        if (!formData.discountPrice || Number(formData.discountPrice) <= 0 || Number(formData.discountPrice) >= Number(formData.price)) {
-          validationErrors.push('Discount price must be greater than 0 and less than the regular price');
-        }
-      }
-      if (formData.expiryType === 'limited' && (!formData.expiryMonths || Number(formData.expiryMonths) <= 0)) {
-        validationErrors.push('Please enter a valid expiry period');
-      }
     }
 
     if (validationErrors.length > 0) {
@@ -431,26 +367,22 @@ const AddNewCourse = () => {
     setIsSubmitting(true);
     try {
       // Prepare the course data - match backend CreateCourseRequest fields
-      const isMasterclass = formData.courseType === 'MASTERCLASS';
-      const isPlan = formData.courseType === 'PLAN';
       const courseData = {
         title: formData.title,
         shortDescription: formData.shortDescription,
         description: formData.description,
         categoryId: formData.category,
+        prefectureId: formData.prefectureId || undefined,
         level: formData.level as CourseLevelType,
         language: formData.language || 'fr',
-        courseType: formData.courseType,
-        // PLAN = subscription access, price=0, no purchase required
-        // MASTERCLASS = paid individually, use entered price
-        price: isPlan ? 0 : (formData.hasDiscount ? parseFloat(formData.discountPrice) : parseFloat(formData.price || '0')),
-        originalPrice: isMasterclass && formData.hasDiscount ? parseFloat(formData.price) : undefined,
-        requiresPurchase: isMasterclass,
+        courseType: 'PLAN',
+        price: 0,
+        requiresPurchase: false,
+        originalPrice: undefined,
         requirements: formData.requirements.filter(r => r.trim() !== '').join('\n'),
         whatYouWillLearn: formData.learningObjectives.filter(o => o.trim() !== '').join('\n'),
         tags: Array.isArray(value1) ? value1.join(',') : (value1 || ''),
         // Translation fields — populated by "Auto-translate" button
-        // titleEn/descriptionEn are only sent when the course is authored in AR or FR
         titleEn: translations.titleEn,
         descriptionEn: translations.descriptionEn,
         titleAr: translations.titleAr,
@@ -724,106 +656,25 @@ const AddNewCourse = () => {
                           <div className="col-md-12">
                             <div className="input-block">
                               <label className="form-label">
-                                {t('addCourse.step1.courseType')}<span className="text-danger ms-1">*</span>
+                                Préfecture
                               </label>
-                              <p className="text-muted small mb-3">
-                                {t('addCourse.step1.courseTypeHelp')}
-                              </p>
-                              <div className="row g-3">
-                                {/* Plan card */}
-                                <div className="col-md-6">
-                                  <div
-                                    onClick={() => handleInputChange('courseType', 'PLAN')}
-                                    style={{
-                                      border: `2px solid ${formData.courseType === 'PLAN' ? '#4E7D2C' : 'rgba(24,24,24,0.15)'}`,
-                                      borderRadius: 12,
-                                      padding: '20px 22px',
-                                      cursor: 'pointer',
-                                      background: formData.courseType === 'PLAN' ? 'rgba(24,24,24,0.04)' : '#fff',
-                                      transition: 'all 0.2s ease',
-                                      position: 'relative',
-                                    }}
-                                  >
-                                    {formData.courseType === 'PLAN' && (
-                                      <span style={{
-                                        position: 'absolute', top: 12, right: 14,
-                                        width: 20, height: 20, borderRadius: '50%',
-                                        background: '#4E7D2C',
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                      }}>
-                                        <i className="fa-solid fa-check" style={{ fontSize: 10, color: '#fff' }} />
-                                      </span>
-                                    )}
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-                                      <span style={{
-                                        width: 44, height: 44, borderRadius: 10,
-                                        background: 'rgba(24,24,24,0.08)',
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                                      }}>
-                                        <i className="isax isax-book-1" style={{ fontSize: 22, color: '#4E7D2C' }} />
-                                      </span>
-                                      <div>
-                                        <h6 style={{ margin: 0, fontWeight: 700, color: '#4E7D2C', fontSize: 15 }}>{t('addCourse.step1.planCourseTitle')}</h6>
-                                        <span style={{ fontSize: 12, color: 'rgba(58,30,32,0.55)', fontWeight: 400 }}>{t('addCourse.step1.planCourseSubtitle')}</span>
-                                      </div>
-                                    </div>
-                                    <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'rgba(58,30,32,0.65)', lineHeight: 1.8 }}>
-                                      <li>{t('addCourse.step1.planBullet1')}</li>
-                                      <li>{t('addCourse.step1.planBullet2')}</li>
-                                      <li>{t('addCourse.step1.planBullet3')}</li>
-                                    </ul>
-                                  </div>
+                              {loadingPrefectures ? (
+                                <div className="form-control d-flex align-items-center">
+                                  <Spin size="small" /><span className="ms-2">Chargement…</span>
                                 </div>
-                                {/* Masterclass card */}
-                                <div className="col-md-6">
-                                  <div
-                                    onClick={() => handleInputChange('courseType', 'MASTERCLASS')}
-                                    style={{
-                                      border: `2px solid ${formData.courseType === 'MASTERCLASS' ? '#7CB342' : 'rgba(124,179,66,0.2)'}`,
-                                      borderRadius: 12,
-                                      padding: '20px 22px',
-                                      cursor: 'pointer',
-                                      background: formData.courseType === 'MASTERCLASS' ? 'rgba(124,179,66,0.04)' : '#fff',
-                                      transition: 'all 0.2s ease',
-                                      position: 'relative',
-                                    }}
-                                  >
-                                    {formData.courseType === 'MASTERCLASS' && (
-                                      <span style={{
-                                        position: 'absolute', top: 12, right: 14,
-                                        width: 20, height: 20, borderRadius: '50%',
-                                        background: '#7CB342',
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                      }}>
-                                        <i className="fa-solid fa-check" style={{ fontSize: 10, color: '#fff' }} />
-                                      </span>
-                                    )}
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-                                      <span style={{
-                                        width: 44, height: 44, borderRadius: 10,
-                                        background: 'rgba(124,179,66,0.1)',
-                                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                                      }}>
-                                        <i className="isax isax-crown" style={{ fontSize: 22, color: '#7CB342' }} />
-                                      </span>
-                                      <div>
-                                        <h6 style={{ margin: 0, fontWeight: 700, color: '#9A6F1A', fontSize: 15 }}>{t('addCourse.step1.masterclassTitle')}</h6>
-                                        <span style={{ fontSize: 12, color: 'rgba(58,30,32,0.55)', fontWeight: 400 }}>{t('addCourse.step1.masterclassSubtitle')}</span>
-                                      </div>
-                                    </div>
-                                    <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'rgba(58,30,32,0.65)', lineHeight: 1.8 }}>
-                                      <li>{t('addCourse.step1.masterclassBullet1')}</li>
-                                      <li>{t('addCourse.step1.masterclassBullet2')}</li>
-                                      <li>{t('addCourse.step1.masterclassBullet3')}</li>
-                                    </ul>
-                                  </div>
-                                </div>
-                              </div>
-                              {!formData.courseType && errors.courseType && (
-                                <div className="text-danger small mt-2">
-                                  <i className="isax isax-warning-2 me-1" /> {t('addCourse.step1.selectCourseTypeError')}
-                                </div>
+                              ) : (
+                                <select
+                                  className="form-select"
+                                  value={formData.prefectureId}
+                                  onChange={(e) => handleInputChange('prefectureId', e.target.value)}
+                                >
+                                  <option value="">Toutes les préfectures (accès global)</option>
+                                  {prefectureOptions.map((opt) => (
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                  ))}
+                                </select>
                               )}
+                              <small className="text-muted">Laissez vide pour rendre la formation accessible à tous les apprenants.</small>
                             </div>
                           </div>
                           <div className="col-md-12">
@@ -1120,7 +971,7 @@ const AddNewCourse = () => {
                                       <div className="position-relative w-100 h-100">
                                         <img
                                           src={formData.thumbnailPreview}
-                                          alt="Thumbnail preview"
+                                          alt="Aperçu de la vignette"
                                           className="img-fluid rounded"
                                           style={{ maxHeight: '200px', objectFit: 'cover', width: '100%' }}
                                         />
@@ -1509,148 +1360,20 @@ const AddNewCourse = () => {
                     {currentStep === 5 && (
                       <fieldset className="form-inner wizard-form-card" style={{ display: 'block' }}>
                         <div className="title mb-4">
-                          <h5>{t('addCourse.step5.title')}</h5>
-                          {/* Course type context banner */}
-                          {formData.courseType === 'MASTERCLASS' ? (
-                            <div className="d-flex align-items-center gap-2 mt-2 p-3 rounded-3"
-                              style={{ background: 'rgba(124,179,66,0.07)', border: '1px solid rgba(124,179,66,0.2)' }}>
-                              <i className="isax isax-crown" style={{ fontSize: 18, color: '#7CB342' }} />
-                              <span style={{ fontSize: 13, color: '#7A5A0A', fontWeight: 500 }}>
-                                {t('addCourse.step5.masterclassBanner')}
-                              </span>
-                            </div>
-                          ) : formData.courseType === 'PLAN' ? (
-                            <div className="d-flex align-items-center gap-2 mt-2 p-3 rounded-3"
-                              style={{ background: 'rgba(45,95,63,0.06)', border: '1px solid rgba(45,95,63,0.18)' }}>
-                              <i className="isax isax-tick-circle" style={{ fontSize: 18, color: '#2F6F8F' }} />
-                              <span style={{ fontSize: 13, color: '#2F6F8F', fontWeight: 500 }}>
-                                {t('addCourse.step5.planBanner')}
-                              </span>
-                            </div>
-                          ) : null}
+                          <h5>Récapitulatif</h5>
                         </div>
-                        <div>
-                          {/* Price fields — only for MASTERCLASS (PLAN = subscription, no separate payment) */}
-                          {formData.courseType === 'MASTERCLASS' && (
-                            <>
-                              <div className="input-block mb-2">
-                                <label className="form-label">
-                                  {t('addCourse.step5.coursePrice')}<span className="text-danger ms-1">*</span>
-                                </label>
-                                <input
-                                  type="number"
-                                  className={`form-control ${errors.price ? 'is-invalid' : ''}`}
-                                  value={formData.price}
-                                  onChange={(e) => handleInputChange('price', e.target.value)}
-                                  placeholder={t('addCourse.step5.enterPrice')}
-                                  min="0"
-                                  step="0.01"
-                                />
-                                {errors.price && (
-                                  <div className="invalid-feedback d-block">{errors.price}</div>
-                                )}
-                              </div>
-                              <div className="d-flex align-items-center mb-3">
-                                <div className="form-check form-check-md d-flex align-items-center">
-                                  <input
-                                    className="form-check-input"
-                                    type="checkbox"
-                                    id="flexCheckChecked2"
-                                    checked={formData.hasDiscount}
-                                    onChange={(e) => handleInputChange('hasDiscount', e.target.checked)}
-                                  />
-                                  <label
-                                    className="form-check-label ms-2"
-                                    htmlFor="flexCheckChecked2"
-                                  >
-                                    {t('addCourse.step5.hasDiscount')}
-                                  </label>
-                                </div>
-                              </div>
-                              {formData.hasDiscount && (
-                                <div className="input-block mb-3">
-                                  <label className="form-label">
-                                    {t('addCourse.step5.discountPrice')}<span className="text-danger ms-1">*</span>
-                                  </label>
-                                  <input
-                                    type="number"
-                                    className={`form-control mb-1 ${errors.discountPrice ? 'is-invalid' : ''}`}
-                                    value={formData.discountPrice}
-                                    onChange={(e) => handleInputChange('discountPrice', e.target.value)}
-                                    placeholder={t('addCourse.step5.enterDiscountPrice')}
-                                    min="0"
-                                    step="0.01"
-                                  />
-                                  {errors.discountPrice && (
-                                    <div className="invalid-feedback d-block">{errors.discountPrice}</div>
-                                  )}
-                                  {formData.price && formData.discountPrice && Number(formData.discountPrice) < Number(formData.price) && (
-                                    <span className="text-success">
-                                      {t('addCourse.step5.discountPercent', { pct: Math.round((1 - Number(formData.discountPrice) / Number(formData.price)) * 100) })}
-                                    </span>
-                                  )}
-                                </div>
-                              )}
-                            </>
-                          )}
-                          <div className="mb-4">
-                            <label className="form-label mb-1">{t('addCourse.step5.expiryPeriod')}</label>
-                            <div className="d-flex align-items-center ">
-                              <div className="form-check me-3">
-                                <input
-                                  className="form-check-input"
-                                  type="radio"
-                                  name="expiryPeriod"
-                                  id="flexRadioDefault2"
-                                  checked={formData.expiryType === 'lifetime'}
-                                  onChange={() => handleInputChange('expiryType', 'lifetime')}
-                                />
-                                <label
-                                  className="form-check-label"
-                                  htmlFor="flexRadioDefault2"
-                                >
-                                  {t('addCourse.step5.lifetime')}
-                                </label>
-                              </div>
-                              <div className="form-check me-3">
-                                <input
-                                  className="form-check-input"
-                                  type="radio"
-                                  name="expiryPeriod"
-                                  id="flexRadioDefault3"
-                                  checked={formData.expiryType === 'limited'}
-                                  onChange={() => handleInputChange('expiryType', 'limited')}
-                                />
-                                <label
-                                  className="form-check-label"
-                                  htmlFor="flexRadioDefault3"
-                                >
-                                  {t('addCourse.step5.limitedTime')}
-                                </label>
-                              </div>
-                            </div>
+                        <div className="d-flex align-items-start gap-3 p-4 rounded-3 mb-4"
+                          style={{ background: 'rgba(45,95,63,0.06)', border: '1px solid rgba(45,95,63,0.18)' }}>
+                          <i className="isax isax-tick-circle mt-1" style={{ fontSize: 22, color: '#4E7D2C', flexShrink: 0 }} />
+                          <div>
+                            <p style={{ margin: 0, fontWeight: 600, fontSize: 14, color: '#2D5F3F' }}>
+                              Formation incluse dans l'abonnement E-leaders
+                            </p>
+                            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#5A7A5A' }}>
+                              Cette formation sera accessible gratuitement à tous les apprenants abonnés à la plateforme E-leaders.
+                              Aucun paiement individuel n'est requis.
+                            </p>
                           </div>
-                          {formData.expiryType === 'limited' && (
-                            <div className="input-block">
-                              <label className="form-label">
-                                {t('addCourse.step5.numberOfMonths')}<span className="text-danger ms-1">*</span>
-                              </label>
-                              <input
-                                type="number"
-                                className={`form-control mb-1 ${errors.expiryMonths ? 'is-invalid' : ''}`}
-                                value={formData.expiryMonths}
-                                onChange={(e) => handleInputChange('expiryMonths', e.target.value)}
-                                placeholder={t('addCourse.step5.enterMonths')}
-                                min="1"
-                              />
-                              {errors.expiryMonths && (
-                                <div className="invalid-feedback d-block">{errors.expiryMonths}</div>
-                              )}
-                              <span>
-                                {t('addCourse.step5.expiryAccessFor', { months: formData.expiryMonths || '...' })}
-                              </span>
-                            </div>
-                          )}
                         </div>
                         <div className="add-form-btn widget-next-btn submit-btn d-flex justify-content-between">
                           <div className="btn-left">
@@ -1712,7 +1435,7 @@ const AddNewCourse = () => {
                 type="button"
                 className="btn-close custom-btn-close"
                 data-bs-dismiss="modal"
-                aria-label="Close"
+                aria-label="Fermer"
                 onClick={() => setNewTopicTitle('')}
               >
                 <i className="isax isax-close-circle5" />
@@ -1767,7 +1490,7 @@ const AddNewCourse = () => {
                 type="button"
                 className="btn-close custom-btn-close"
                 data-bs-dismiss="modal"
-                aria-label="Close"
+                aria-label="Fermer"
                 onClick={() => { setNewLessonName(''); setNewLessonIsPreview(false); }}
               >
                 <i className="isax isax-close-circle5" />
@@ -1850,7 +1573,7 @@ const AddNewCourse = () => {
                 type="button"
                 className="btn-close custom-btn-close"
                 data-bs-dismiss="modal"
-                aria-label="Close"
+                aria-label="Fermer"
                 onClick={() => { setNewFaqQuestion(''); setNewFaqAnswer(''); }}
               >
                 <i className="isax isax-close-circle5" />

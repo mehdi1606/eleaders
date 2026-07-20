@@ -188,8 +188,8 @@ const InstructorTickets = () => {
           Page {page + 1} of {totalPages} ({totalElements} tickets)
         </span>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Previous</button>
-          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Next</button>
+          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page === 0} onClick={() => setPage(p => p - 1)}>Précédent</button>
+          <button className="lx-btn lx-btn-outline lx-btn-sm" disabled={page >= totalPages - 1} onClick={() => setPage(p => p + 1)}>Suivant</button>
         </div>
       </div>
     );
@@ -267,7 +267,7 @@ const InstructorTickets = () => {
                   <th>Subject</th>
                   <th>Category</th>
                   <th>Priority</th>
-                  <th>Status</th>
+                  <th>Statut</th>
                   <th>Date</th>
                   <th>Action</th>
                 </tr>
@@ -328,7 +328,7 @@ const InstructorTickets = () => {
                   <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--lx-text-mid)', marginBottom: 6 }}>
                     Subject <span style={{ color: '#8B2335' }}>*</span>
                   </label>
-                  <input type="text" style={inputStyle} placeholder="Brief description of the issue" value={createSubject} onChange={e => setCreateSubject(e.target.value)} required />
+                  <input type="text" style={inputStyle} placeholder="Brève description du problème" value={createSubject} onChange={e => setCreateSubject(e.target.value)} required />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <div>
@@ -358,11 +358,11 @@ const InstructorTickets = () => {
                   <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--lx-text-mid)', marginBottom: 6 }}>
                     Message <span style={{ color: '#8B2335' }}>*</span>
                   </label>
-                  <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={4} placeholder="Describe your issue in detail..." value={createMessage} onChange={e => setCreateMessage(e.target.value)} required />
+                  <textarea style={{ ...inputStyle, resize: 'vertical' as const }} rows={4} placeholder="Décrivez votre problème en détail..." value={createMessage} onChange={e => setCreateMessage(e.target.value)} required />
                 </div>
               </div>
               <div style={{ padding: '16px 24px', borderTop: '1px solid rgba(107, 29, 42, 0.08)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowCreate(false)}>Cancel</button>
+                <button type="button" className="lx-btn lx-btn-outline" onClick={() => setShowCreate(false)}>Annuler</button>
                 <button type="submit" className="lx-btn lx-btn-gold" disabled={creating || !createSubject.trim() || !createMessage.trim() || !createCategory || !createPriority}>
                   {creating ? (
                     <div style={{ width: 16, height: 16, borderRadius: '50%', border: '2px solid #fff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite', display: 'inline-block' }} />
@@ -449,7 +449,7 @@ const InstructorTickets = () => {
                 <textarea
                   style={{ ...inputStyle, resize: 'none' as const }}
                   rows={2}
-                  placeholder="Type your reply…"
+                  placeholder="Écrivez votre réponse…"
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleReply(); } }}
